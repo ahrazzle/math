@@ -541,10 +541,20 @@
         "HexagonForms.seed",
         "HexagonForms.bijection",
         "HexagonForms.identity",
-        "_private.Audit.0.expanded_identity"
+        "_private.Audit.0.expanded_identity",
+        "HexagonForms.reduced_representatives",
+        "HexagonForms.no_diag_mod_three",
+        "HexagonForms.diag_nine_descent",
+        "HexagonForms.bijection_reduced",
+        "HexagonForms.identity_reduced",
+        "_private.Audit.0.expanded_identity_reduced"
       ],
       "reduced_axioms": {
         "HexagonForms.coordinates": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HexagonForms.no_diag_mod_three": [
           "propext",
           "Quot.sound"
         ]

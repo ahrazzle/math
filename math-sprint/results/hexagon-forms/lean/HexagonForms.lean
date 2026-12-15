@@ -2,6 +2,7 @@ module
 public import HexagonForms.Lift
 public import HexagonForms.Content
 public import HexagonForms.Mass
+public import HexagonForms.Reduced
 
 /-!
 Direct correspondence for Kurz II.11 (5). The existence input is just
@@ -61,5 +62,19 @@ theorem identity {D : ℤ} {I : Type} [Fintype I] {F : I → Form}
     weight D * (Nat.card (All D) : ℚ) = 6 * hurwitz F := by
   obtain ⟨r,hp,rfl⟩ := seed pos res h9 diag
   exact weighted_identity hp pos rep
+
+/-- The bijection for the explicit finite list of Gauss reduced forms. -/
+theorem bijection_reduced {D : ℤ} (pos : 0 < D) (res : D%4=0 ∨ D%4=3) (h9 : ¬9 ∣ D)
+    (diag : ∃ x y z : ℤ, x^2+3*y^2+3*z^2=D) :
+    ∃ r, Prim r ∧ size r = D ∧
+      Function.Bijective (forget (r := r) (F := (Subtype.val : ReducedForm D → Form))) ∧
+      ∀ i : ReducedForm D, Nat.card (Targets r i.val) * Nat.card (Aut i.val) = 12 :=
+  bijection pos res h9 diag (reduced_representatives pos)
+
+/-- The counting identity summed over the Gauss reduced forms of discriminant −D. -/
+theorem identity_reduced {D : ℤ} (pos : 0 < D) (res : D%4=0 ∨ D%4=3) (h9 : ¬9 ∣ D)
+    (diag : ∃ x y z : ℤ, x^2+3*y^2+3*z^2=D) :
+    weight D * (Nat.card (All D) : ℚ) = 6 * hurwitz (Subtype.val : ReducedForm D → Form) :=
+  identity pos res h9 diag (reduced_representatives pos)
 
 end HexagonForms
