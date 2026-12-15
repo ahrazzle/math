@@ -1,6 +1,6 @@
 # Mathematical research notes
 
-Research drafts on convex hulls of polycubes, polyiamonds, regular polygons, equal disks and connected segments, by Shishir Pai. The proofs and Lean formalizations were produced with the AI system Astra 6.3. Each draft has a LaTeX paper, a Lean 4 project that checks part or all of the argument, and Python checks. None of the drafts has been peer reviewed. Each result's `REVIEW.md` states exactly what Lean checks and what is a paper argument.
+Research drafts on convex hulls of polycubes, polyiamonds, regular polygons, equal disks and connected segments, by Shishir Pai. The odd-polygon paper is also published at [shishirpai.com/math](https://shishirpai.com/math). To cite it, use [CITATION.cff](CITATION.cff) or DOI [10.5281/zenodo.25248163](https://doi.org/10.5281/zenodo.25248163). The proofs and Lean formalizations were produced with the AI system Astra 6.3. Each draft has a LaTeX paper, a Lean 4 project that checks part or all of the argument, and Python checks. None of the drafts has been peer reviewed. Each result's `REVIEW.md` states exactly what Lean checks and what is a paper argument.
 
 ## Projects
 
