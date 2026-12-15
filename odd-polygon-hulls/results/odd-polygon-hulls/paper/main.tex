@@ -1,0 +1,225 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Sharp asymptotic hull area for odd-sided regular polygons},pdfauthor={Shishir Pai}}
+% Colours used only inside the figure.
+\definecolor{navy}{HTML}{172F46}
+\definecolor{jade}{HTML}{00796D}
+\definecolor{rust}{HTML}{BA4A21}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\R}{\mathbb R}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{Sharp asymptotic hull area for\\odd-sided regular polygons}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Write $M_k(n)$ for the maximum area of the convex hull of the union of $n$ congruent regular $k$-gons joined edge to edge, divided by the area of one polygon. The interiors must be disjoint and the graph of full-side contacts must be connected. For every fixed odd $k\ge5$, as $n\to\infty$, we show that $M_k(n)=\alpha_k n^2+O_k(n)$ with $\alpha_k=\cos^2(\pi/(2k))\cot(\pi/k)\cot(\pi/(2k))/k^2$. This proves the asymptotic conjecture of Kurz. For pentagons this closes the gap between $0.15326$ and $0.16944$ in favor of the smaller coefficient. The accompanying Lean 4 project proves the main asymptotic theorem. The results of Section~\ref{sec:forces} are outside its scope.
+\end{abstract}
+
+\section{Introduction}
+How much area can a rubber band enclose around $n$ congruent regular $k$-gons joined edge to edge? The interiors must be disjoint and the graph of full-side contacts must be connected. Write $M_k(n)$ for the maximum area of the convex hull of the union, divided by the area of one polygon.
+
+\begin{theorem}\label{thm:main}
+For every fixed odd $k\ge5$, as $n\to\infty$,
+\[
+ M_k(n)=\alpha_k n^2+O_k(n),\qquad
+ \alpha_k=\frac{\cos^2(\pi/(2k))\cot(\pi/k)\cot(\pi/(2k))}{k^2}.
+\]
+\end{theorem}
+This proves the asymptotic conjecture of Kurz \cite[\S II.9, p.~112]{kurz}, listed in \S II.11, problem 3. Kurz gave the zigzag lower bound and an upper bound larger in its leading term by a factor of $\sec^2(\pi/(2k))$. For pentagons this closes the gap between $0.15326$ and $0.16944$ in favor of the smaller coefficient. The exact maximum for general finite $n$ is a separate question.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.02,line join=round,line cap=round]
+\path[fill=jade!6] (-0.00000,0.50000)--(-0.29389,1.40451)--(-0.58779,2.30902)--(-0.88168,3.21353)--(-1.65110,3.77254)--(-2.42052,4.33156)--(-3.18994,4.89058)--(-4.14100,4.89058)--(-5.09205,4.89058)--(-6.04311,4.89058)--(-6.81253,4.33156)--(-7.58195,3.77254)--(-8.35137,3.21353)--(-8.64527,2.30902)--(-8.93916,1.40451)--(-9.23305,0.50000)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!3] (-0.36327,0.50000)--(-0.58779,-0.19098)--(-0.00000,-0.61803)--(0.58779,-0.19098)--(0.36327,0.50000)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!8] (-0.58779,1.19098)--(-0.36327,0.50000)--(0.36327,0.50000)--(0.58779,1.19098)--(0.00000,1.61803)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!3] (-0.95106,2.30902)--(-1.17557,1.61803)--(-0.58779,1.19098)--(-0.00000,1.61803)--(-0.22451,2.30902)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!8] (-1.17557,3.00000)--(-0.95106,2.30902)--(-0.22451,2.30902)--(-0.00000,3.00000)--(-0.58779,3.42705)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!3] (-1.53884,4.11803)--(-1.76336,3.42705)--(-1.17557,3.00000)--(-0.58779,3.42705)--(-0.81230,4.11803)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!8] (-2.71441,4.11803)--(-2.48990,3.42705)--(-1.76336,3.42705)--(-1.53884,4.11803)--(-2.12663,4.54508)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!3] (-3.07768,5.23607)--(-3.30220,4.54508)--(-2.71441,4.11803)--(-2.12663,4.54508)--(-2.35114,5.23607)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!8] (-4.25325,5.23607)--(-4.02874,4.54508)--(-3.30220,4.54508)--(-3.07768,5.23607)--(-3.66547,5.66312)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!3] (-4.97980,5.23607)--(-5.20431,4.54508)--(-4.61653,4.11803)--(-4.02874,4.54508)--(-4.25325,5.23607)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!8] (-6.15537,5.23607)--(-5.93085,4.54508)--(-5.20431,4.54508)--(-4.97980,5.23607)--(-5.56758,5.66312)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!3] (-6.88191,5.23607)--(-7.10642,4.54508)--(-6.51864,4.11803)--(-5.93085,4.54508)--(-6.15537,5.23607)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!8] (-7.69421,4.11803)--(-7.46969,3.42705)--(-6.74315,3.42705)--(-6.51864,4.11803)--(-7.10642,4.54508)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!3] (-8.42075,4.11803)--(-8.64527,3.42705)--(-8.05748,3.00000)--(-7.46969,3.42705)--(-7.69421,4.11803)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!8] (-9.23305,3.00000)--(-9.00854,2.30902)--(-8.28199,2.30902)--(-8.05748,3.00000)--(-8.64527,3.42705)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!3] (-9.00854,2.30902)--(-9.23305,1.61803)--(-8.64527,1.19098)--(-8.05748,1.61803)--(-8.28199,2.30902)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!8] (-9.82084,1.19098)--(-9.59632,0.50000)--(-8.86978,0.50000)--(-8.64527,1.19098)--(-9.23305,1.61803)--cycle;
+\path[draw=navy!50,line width=.55pt,fill=navy!3] (-9.59632,0.50000)--(-9.82084,-0.19098)--(-9.23305,-0.61803)--(-8.64527,-0.19098)--(-8.86978,0.50000)--cycle;
+\draw[navy!65,dashed,thin] (-0.00000,0.00000)--(-0.00000,1.00000)--(-0.58779,1.80902)--(-0.58779,2.80902)--(-1.17557,3.61803)--(-2.12663,3.92705)--(-2.71441,4.73607)--(-3.66547,5.04508)--(-4.61653,4.73607)--(-5.56758,5.04508)--(-6.51864,4.73607)--(-7.10642,3.92705)--(-8.05748,3.61803)--(-8.64527,2.80902)--(-8.64527,1.80902)--(-9.23305,1.00000)--(-9.23305,0.00000);
+\fill[navy!75] (-0.00000,0.00000) circle(1pt);
+\fill[navy!75] (-0.00000,1.00000) circle(1pt);
+\fill[navy!75] (-0.58779,1.80902) circle(1pt);
+\fill[navy!75] (-0.58779,2.80902) circle(1pt);
+\fill[navy!75] (-1.17557,3.61803) circle(1pt);
+\fill[navy!75] (-2.12663,3.92705) circle(1pt);
+\fill[navy!75] (-2.71441,4.73607) circle(1pt);
+\fill[navy!75] (-3.66547,5.04508) circle(1pt);
+\fill[navy!75] (-4.61653,4.73607) circle(1pt);
+\fill[navy!75] (-5.56758,5.04508) circle(1pt);
+\fill[navy!75] (-6.51864,4.73607) circle(1pt);
+\fill[navy!75] (-7.10642,3.92705) circle(1pt);
+\fill[navy!75] (-8.05748,3.61803) circle(1pt);
+\fill[navy!75] (-8.64527,2.80902) circle(1pt);
+\fill[navy!75] (-8.64527,1.80902) circle(1pt);
+\fill[navy!75] (-9.23305,1.00000) circle(1pt);
+\fill[navy!75] (-9.23305,0.00000) circle(1pt);
+\draw[jade,very thick] (-0.00000,0.50000)--(-0.29389,1.40451)--(-0.58779,2.30902)--(-0.88168,3.21353)--(-1.65110,3.77254)--(-2.42052,4.33156)--(-3.18994,4.89058)--(-4.14100,4.89058)--(-5.09205,4.89058)--(-6.04311,4.89058)--(-6.81253,4.33156)--(-7.58195,3.77254)--(-8.35137,3.21353)--(-8.64527,2.30902)--(-8.93916,1.40451)--(-9.23305,0.50000);
+\draw[jade,densely dotted] (-0.00000,0.50000)--(-9.23305,0.50000);
+\filldraw[draw=white,line width=.45pt,fill=rust] (-0.00000,0.50000) circle(2.65pt);
+\filldraw[draw=white,line width=.45pt,fill=jade] (-0.29389,1.40451) circle(1.85pt);
+\filldraw[draw=white,line width=.45pt,fill=jade] (-0.58779,2.30902) circle(1.85pt);
+\filldraw[draw=white,line width=.45pt,fill=rust] (-0.88168,3.21353) circle(2.65pt);
+\filldraw[draw=white,line width=.45pt,fill=jade] (-1.65110,3.77254) circle(1.85pt);
+\filldraw[draw=white,line width=.45pt,fill=jade] (-2.42052,4.33156) circle(1.85pt);
+\filldraw[draw=white,line width=.45pt,fill=rust] (-3.18994,4.89058) circle(2.65pt);
+\filldraw[draw=white,line width=.45pt,fill=jade] (-4.14100,4.89058) circle(1.85pt);
+\filldraw[draw=white,line width=.45pt,fill=jade] (-5.09205,4.89058) circle(1.85pt);
+\filldraw[draw=white,line width=.45pt,fill=rust] (-6.04311,4.89058) circle(2.65pt);
+\filldraw[draw=white,line width=.45pt,fill=jade] (-6.81253,4.33156) circle(1.85pt);
+\filldraw[draw=white,line width=.45pt,fill=jade] (-7.58195,3.77254) circle(1.85pt);
+\filldraw[draw=white,line width=.45pt,fill=rust] (-8.35137,3.21353) circle(2.65pt);
+\filldraw[draw=white,line width=.45pt,fill=jade] (-8.64527,2.30902) circle(1.85pt);
+\filldraw[draw=white,line width=.45pt,fill=jade] (-8.93916,1.40451) circle(1.85pt);
+\filldraw[draw=white,line width=.45pt,fill=rust] (-9.23305,0.50000) circle(2.65pt);
+\end{tikzpicture}
+\caption{Seventeen pentagons. The centers zigzag along the dashed path. The midpoints of shared sides follow the green path, tracing five consecutive sides of a regular decagon. The six orange points are the corners of their hull.}
+\label{fig:zigzag}
+\end{figure}
+
+\paragraph{The key observation.} Choose a spanning tree of the contact graph. Within each cell, connect the midpoints of its chosen sides by a tree. Even in a branching arrangement this gives just $n-2$ segments. Each is a chord between two side midpoints of one cell. For odd $k$ none is a diameter of the incircle, and the resulting length saving is exactly what the area estimate needs.
+
+\paragraph{Normalization.} Scale the distance between adjacent centers to $1$. Put
+\[
+ \theta=\pi/k,\quad c=\cos(\theta/2),\quad
+ A=\tfrac{k}{4}\tan\theta,\quad R=\tfrac12\sec\theta,\quad D=R+\tfrac12.
+\]
+The inradius is $1/2$, the cell area is $A$ and the circumradius is $R$. Rescaling leaves the ratio defining $M_k(n)$ unchanged.
+
+\section{A tree on the contact midpoints}\label{sec:tree}
+Let $n\ge2$ and $m=n-2$. The $n-1$ chosen contacts give $n-1$ midpoints. A cell of degree $d$ contributes $d-1$ segments, so the total is $2(n-1)-n=m$. The resulting graph is connected since adjacent edges in the original tree give midpoints joined within their common cell. It is therefore a tree. We use only abstract connectivity, so crossings would cause no problem.
+
+After a rotation, every cell has outward normals at angles $2j\theta$ or $(2j+1)\theta$. Indeed, across a shared side the normal reverses, interchanging the two sets since $k$ is odd. Two side midpoints on the same cell lie at radius $1/2$ with angular separation $2r\theta$, $1\le r\le(k-1)/2$. Their chord has length $\sin(r\theta)\le c$. Its line direction is the mean of the two normal angles plus $\pi/2$, hence belongs modulo $\pi$ to
+\[
+ (j+\tfrac12)\theta,\qquad j=0,\ldots,k-1.
+\]
+Thus the new tree has length $L\le cm$ in $k$ equally spaced line directions.
+
+\section{The area estimate}\label{sec:area}
+We give details of the tree bound and the direction estimate used by Kurz \cite{kurz}, following the planar determinant argument in \cite{gori,gaur}. Let $H$ be the convex hull of the midpoint tree vertices. Write $e_i$ for the tree edges directed away from a root, in parent-first order. Then
+\[
+ \area H\le\tfrac12\sum_{i<j}|\det(e_i,e_j)|.
+\]
+Indeed, translate the next parent to $0$ and rotate its new edge to $(a,0)$, $a>0$. If the old hull $K$ spans heights $[-b,h]$, a new hull point $(1-t)z+t(a,0)$ with $z\in K$, $0\le t\le1$, lies $ta$ to the right of $(1-t)z\in K$. At height $y>0$ we have $t\le1-y/h$, and at $y<0$ we have $t\le1+y/b$. Integrating gives an area gain at most $a(h+b)/2$. This is at most half the sum of absolute determinants with earlier edges, by following the old tree path between its height extremes.
+
+Let $w_j$ be total length on line direction $j$, and $S_{ij}=\sin(|i-j|\theta)$. Grouping edges gives $\area H\le w^\top S w/4$. The circulant matrix $S$ has Fourier eigenvalues
+\[
+ \lambda_r=\sum_{j=0}^{k-1}\sin(j\theta)\cos(2rj\theta)
+ =\tfrac12\left(\cot\tfrac{(2r+1)\theta}{2}
+                 -\cot\tfrac{(2r-1)\theta}{2}\right).
+\]
+This follows by product to sum and the finite geometric series. Thus $\lambda_0=\cot(\theta/2)$ and all other eigenvalues are negative by monotonicity on $(0,\pi)$. Splitting off the constant vector $(L/k)\mathbf1$ gives
+\begin{equation}\label{eq:midhull}
+ \frac{\area H}{A}\le\frac{L^2\cot(\theta/2)}{4kA}
+ \le \alpha_k m^2.
+\end{equation}
+Every cell lies within distance $D$ of a chosen contact midpoint. Also $\per H\le2L$ by integrating projection widths over $[0,\pi]$, since each width is bounded by the sum of projected edge lengths. By the planar parallel-body formula, the normalized hull area $F$ of the whole arrangement satisfies
+\begin{equation}\label{eq:cellhull}
+ F\le\frac{\area H+2DL+\pi D^2}{A}
+ \le\alpha_k m^2+\frac{2Dcm+\pi D^2}{A}.
+\end{equation}
+These formulas include a segment with twice its length as perimeter, and a point with perimeter zero.
+
+\section{A matching construction for every large order}\label{sec:construction}
+We adapt Kurz's zigzag \cite[\S II.9(c)]{kurz} to make the midpoint path itself convex. The construction also shows that the bound \eqref{eq:midhull} for midpoint hulls is attained for infinitely many $n$, and is within a bounded additive error for every $n\ge k+2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\noindent\textbf{Choose run lengths.} Let $m=n-2\ge k$. Take $q$ to be the largest odd integer at most $m/k$. Write $m-kq=2s+\varepsilon$ with $0\le s<k$ and $\varepsilon\in\{0,1\}$. Start all $k$ lengths $b_0,\ldots,b_{k-1}$ at $q$, add two to the first $s$, and add $\varepsilon$ to the last. Then
+\[
+ \sum b_j=m,\qquad |b_j-m/k|\le2,\qquad b_0,\ldots,b_{k-2}\ \text{are odd}.
+\]
+
+\smallskip\noindent\textbf{Place the cells.} Measure directions in units of $\theta$. Start the list of unit center steps with $0$. At stage $j=0,\ldots,k-1$, append $b_j$ steps alternating $j+1,j,j+1,j,\ldots$. Just before each stage the last entry is $j$, by oddness of the preceding run. The list has $m+1=n-1$ entries. For Figure~\ref{fig:zigzag} it is
+\[
+ 0\ \mid\ 1,0,1\ \mid\ 2,1,2\ \mid\ 3,2,3\ \mid\ 4,3,4\ \mid\ 5,4,5.
+\]
+Start with a cell having normal $0$ and reflect successively across the side with the specified outward normal. Consecutive directions differ by one, so the alternating parity of available normals makes every step possible.
+
+\smallskip\noindent\textbf{Check disjointness.} Between any two nonconsecutive centers there are at least two steps. Let $a,b$ be the minimum and maximum direction indices in that interval. All intervening indices occur and $b-a\le k$. Project onto the angular bisector of the extreme directions. All projections are nonnegative.
+
+\begin{itemize}
+\setlength\itemsep{3pt}
+\item If $b-a\le k/2$, each step projects to at least $1/\sqrt2$. The total is at least $\sqrt2$.
+\item Otherwise $b-a\ge3$. For odd spread the two central indices give $2\cos(\theta/2)$ together. For even spread the central index and a neighbor give $1+\cos\theta$.
+\end{itemize}
+Each bound exceeds $\sec\theta=2R$ for $k\ge5$. Hence even the circumdisks of nonconsecutive cells are disjoint. Consecutive cells share a full side by construction.
+
+\smallskip\noindent\textbf{Compute the area.} Each displacement between successive contact midpoints is the average of two consecutive unit steps. Stage $j$ therefore contributes $b_j$ segments of length $c$ in direction $(j+1/2)\theta$. These directions increase through less than $\pi$ after merging straight runs. The path closed by its end chord is convex. Indeed, for each directed run the determinants with every later run are positive and those with earlier runs are negative, so all vertices lie to its left. The shoelace formula gives
+\[
+ \frac{\area H}{A}=\frac{c^2}{4A}b^\top S b
+ =\alpha_k m^2+\frac{c^2}{4A}\delta^\top S\delta,
+ \qquad \delta=b-(m/k)\mathbf1 .
+\]
+The cross term vanishes by constant row sums. When $m/k$ is an odd integer, $\delta=0$ and \eqref{eq:midhull} is sharp. Since $|\delta_j|\le2$ and $|S_{ij}|\le1$, this is at least $\alpha_k m^2-c^2k^2/A$. The cell hull contains $H$, so
+\[
+ \alpha_k(n-2)^2-\frac{c^2 k^2}{A}\le M_k(n)
+ \le\alpha_k(n-2)^2+\frac{2Dc(n-2)+\pi D^2}{A}.
+\]
+This proves the theorem.
+\end{proof}
+
+\section{What near-maximal area forces}\label{sec:forces}
+The argument also controls branching without assuming that an optimal arrangement is a path.
+
+\begin{corollary}\label{cor:branching}
+Fix odd $k\ge5$ and a constant $B\ge0$. In any arrangement with $F\ge\alpha_k n^2-Bn$, choose \emph{any} spanning tree of its side contacts. All but $O_{k,B}(1)$ cells have degree two in this tree and the two steps through each such cell turn by exactly $\pi/k$ in absolute value. In particular this holds for maximizers.
+\end{corollary}
+
+\begin{proof}
+For any choice of the local midpoint trees, put $u=m-L/c\ge0$. Equations \eqref{eq:midhull} and \eqref{eq:cellhull}, retaining the actual length in the quadratic term, give
+\[
+ \alpha_k n^2-Bn\le F\le
+ \alpha_k(m-u)^2+\frac{2Dcm+\pi D^2}{A}.
+\]
+Since $0\le u\le m$ and $m^2-(m-u)^2\ge mu$, we have $u=O_{k,B}(1)$ for $n\ge3$. A chord shorter than $c$ has length at most $\cos(3\theta/2)$, so the number of such chords is at most
+\[
+ \frac{cu}{c-\cos(3\theta/2)}=O_{k,B}(1).
+\]
+
+On the $k$ side midpoints of a cell the pairs at distance $c$ form a $k$-cycle. Their cyclic index difference is $\pm(k-1)/2$, which generates the indices modulo $k$. There is no triangle. At every cell of degree at least three we may therefore choose a short pair and include it in the local tree. This bounds the number of branching cells. The number of leaves is $2+\sum_{d_v\ge3}(d_v-2)$, also bounded since $d_v\le k$. Finally, a degree-two cell with a longest chord has its two outward normals separated by $\pi-\theta$, giving the claimed turn.
+\end{proof}
+
+\paragraph{Directional balance.} There is also a quantitative constraint on the $k$ length totals. Write $\eta=\min_{1\le r<k}(-\lambda_r)>0$. Keeping the nonconstant Fourier modes in \eqref{eq:midhull} gives
+\[
+ \eta\|w-(L/k)\mathbf1\|_2^2
+ \le L^2\cot(\theta/2)/k-4\area H=O_{k,B}(n),
+\]
+where the last estimate follows from \eqref{eq:cellhull} and the lower bound on $F$. Thus each direction carries $cm/k+O_{k,B}(\sqrt n)$ length. These are necessary conditions. They do not classify all maximizers.
+
+\section*{Formalization}
+The accompanying Lean 4 project proves the main asymptotic theorem using a square enclosure and an equal-run construction with an extended final run. The results of Section~\ref{sec:forces} are outside its scope. The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.
+
+\begin{thebibliography}{3}
+\bibitem{kurz} S. Kurz, \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond},
+\href{https://arxiv.org/abs/2612.18485v1}{arXiv:2612.18485v1} (11 December 2026), Part II, pp.~109--113 and 123. The conjecture concerns the leading coefficient for odd $k$.
+
+\bibitem{gori} M. Gori, \emph{On a maximization problem for the convex hull of connected systems of segments}, J. Convex Anal. \textbf{14} (2007), 49--68, Theorem 1.4.
+
+\bibitem{gaur} P. Gaur, \emph{The maximum area of the convex hull of a polyhex},
+\href{https://arxiv.org/abs/2609.30310v2}{arXiv:2609.30310v2} (2026), Lemmas 6--7.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "id": "odd-polygon-hulls",
+      "title": "Sharp asymptotic hull area for odd-sided regular polygons",
+      "subject": "Discrete geometry",
+      "problem": "https://arxiv.org/abs/2612.18485v1",
+      "location": "Part II, §II.9, p. 112 and §II.11, problem 3 (leading coefficient)",
+      "review": "unrefereed",
+      "formalized": "main asymptotic theorem for fixed odd k >= 5",
+      "excluded": ["exact finite optimum", "structural corollary in section 5"],
+      "paper": "paper/paper.pdf",
+      "source": "paper/main.tex",
+      "lean": "lean/OddHulls.lean",
+      "theorem": "OddHulls.asymptotic",
+      "audit": "lean/Audit.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "examples": "checks/zigzag.py"
+    }
+  ]
+}

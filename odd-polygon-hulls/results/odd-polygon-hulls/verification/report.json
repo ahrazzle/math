@@ -1,0 +1,38 @@
+{
+  "result": "odd-polygon-hulls",
+  "mode": "lean",
+  "completed": [
+    "build",
+    "audit",
+    "replay-OddHulls.Cells",
+    "replay-OddHulls.Chain",
+    "replay-OddHulls.Fan",
+    "replay-OddHulls.Kernel",
+    "replay-OddHulls.Pad",
+    "replay-OddHulls.Result",
+    "replay-OddHulls.Slicing",
+    "replay-OddHulls.Support",
+    "replay-OddHulls.Transport",
+    "replay-OddHulls.Tree",
+    "replay-OddHulls.Zigzag",
+    "replay-OddHulls",
+    "standalone"
+  ],
+  "ok": true,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "theorem": "OddHulls.asymptotic",
+  "checked": [
+    "OddHulls.asymptotic",
+    "OddHulls.legal_patch",
+    "OddHulls.maximum_lower",
+    "OddHulls.maximum_upper",
+    "checked_statement"
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "replayed_modules": 12
+}

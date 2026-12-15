@@ -1,0 +1,18 @@
+def OddHulls.Tile.vertex : {k : ℕ} → Tile → I k → P :=
+fun {k} u r => u.center k + radius k • unit ((↑u.t + 2 * ↑↑r + 1) * θ k)
+def OddHulls.Tile.center : Tile → ℕ → P :=
+fun u k => u.anchor - (1 / 2) • unit (↑u.t * θ k)
+def OddHulls.Tile.across : {k : ℕ} → Tile → I k → Tile :=
+fun {k} u r => { anchor := u.side r, t := u.t + 2 * ↑r + k }
+inductive OddHulls.Assembly : ℕ → ℕ → Set Tile → Prop
+number of parameters: 1
+constructors:
+OddHulls.Assembly.pair : ∀ {k : ℕ} (u : Tile), Assembly k 0 {u, u.opposite k}
+OddHulls.Assembly.attach : ∀ {k m : ℕ} {S : Set Tile},
+  Assembly k m S → ∀ {u : Tile}, u ∈ S → ∀ (r : I k), Assembly k (m + 1) (insert (u.across r) S)
+OddHulls.asymptotic {k : ℕ} (hk : 5 ≤ k) (ho : Odd k) : (fun n => M k n - alpha k * ↑n ^ 2) =O[atTop] fun n => ↑n
+'OddHulls.maximum_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddHulls.maximum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddHulls.legal_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddHulls.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checked_statement' depends on axioms: [propext, Classical.choice, Quot.sound]

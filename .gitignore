@@ -1,0 +1,12 @@
+.lake/
+__pycache__/
+*.py[cod]
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+**/paper/main.pdf
+.verification/
+.DS_Store
