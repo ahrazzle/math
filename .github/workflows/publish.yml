@@ -4,7 +4,7 @@ name: publish
 on:
   push:
     branches: [main]
-    paths: ["odd-polygon-hulls/catalog.json", "odd-polygon-hulls/results/**", ".github/publish.py", ".github/workflows/publish.yml"]
+    paths: ["*/catalog.json", "*/results/**", ".github/publish.py", ".github/workflows/publish.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -18,6 +18,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      # pdftotext resolves a \ref in an abstract to the number LaTeX printed.
+      - run: sudo apt-get install -y -qq poppler-utils
       - run: python3 .github/publish.py
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
