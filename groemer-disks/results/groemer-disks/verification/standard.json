@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "result": "groemer-disks",
+  "mode": "all",
+  "live_replay": false,
+  "live_standalone": false,
+  "archived_audit": {
+    "declarations": 510,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archived_standalone": {
+    "declarations": 38,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "modules_in_archived_replay": 85,
+  "checksums": 112,
+  "lean": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "live_audit": {
+    "declarations": 510,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "integer_check": {
+    "range_check": {
+      "from_n": 2,
+      "to_n": 1000000,
+      "first_exception": 121,
+      "exceptions": 40551,
+      "largest_discriminant": 13828,
+      "frames": 999998
+    },
+    "candidate": {
+      "n": 121,
+      "rim": 37,
+      "perimeter": 74,
+      "area_sqrt3": 203
+    }
+  },
+  "paper_pages": 8
+}

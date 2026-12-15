@@ -1,0 +1,27 @@
+{
+  "face_tests": 130626,
+  "long_edge_tests": 113344,
+  "compatible_pairs": 80708670,
+  "obtuse_first": 16722702,
+  "sharp_rows": 1,
+  "cuts": 10800,
+  "corner121": {
+    "frame122": [
+      20,
+      9,
+      8,
+      7
+    ],
+    "removed": [
+      0,
+      9
+    ],
+    "area_sqrt3": 205,
+    "perimeter": [
+      68,
+      2
+    ],
+    "reference_area_sqrt3": 203,
+    "reference_perimeter": 74
+  }
+}

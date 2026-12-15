@@ -1,0 +1,24 @@
+Verified frames
+Verified example
+Verified sharp
+{
+  "pairs": 361965,
+  "last_k": 479,
+  "sharp_120": [
+    0,
+    6,
+    9
+  ]
+}
+PDF text matches the bundled copy
+Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'GroemerDisks.Lattice.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Lattice.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Lattice.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Lattice.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Lattice.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Lattice.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Lattice.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Lattice.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Lattice.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 9 Lean axiom audits

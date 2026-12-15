@@ -1,0 +1,91 @@
+{
+  "by_size": [
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      14
+    ],
+    [
+      5,
+      36
+    ],
+    [
+      6,
+      99
+    ],
+    [
+      7,
+      280
+    ],
+    [
+      8,
+      810
+    ],
+    [
+      9,
+      2388
+    ],
+    [
+      10,
+      7150
+    ]
+  ],
+  "totals": {
+    "covered": 35634,
+    "extra_contacts": 3363,
+    "leaves": 36336,
+    "lonely_sharp": 1338,
+    "over_six": 0,
+    "pairs": 10786,
+    "sharp": 7278,
+    "singleton_savings": 2820,
+    "tight_over_six": 0,
+    "unrestricted_failures": 114
+  },
+  "kurz": {
+    "m": 3,
+    "gap": 1,
+    "slack": 2
+  },
+  "many": {
+    "sizes": [
+      [
+        12,
+        7,
+        30
+      ],
+      [
+        13,
+        7,
+        564
+      ],
+      [
+        14,
+        7,
+        5796
+      ],
+      [
+        14,
+        8,
+        63
+      ]
+    ],
+    "totals": {
+      "covered": 39432,
+      "extra_contacts": 5283,
+      "leaves": 45234,
+      "over_six": 6453,
+      "pairs": 6453,
+      "singleton_savings": 7728,
+      "tight_over_six": 12,
+      "unrestricted_failures": 12
+    }
+  }
+}

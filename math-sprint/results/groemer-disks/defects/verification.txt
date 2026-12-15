@@ -1,0 +1,28 @@
+{
+  "boxes": 62787
+}
+{
+  "allowance_0.190_fails": true,
+  "plateau_0.2825_fails": true,
+  "degree_min": 7,
+  "degree_max": 32,
+  "rooted_words": 492793788,
+  "words_at_7": 21,
+  "words_at_32": 228846120,
+  "sharp_central_bound_at_each_degree": true
+}
+PDF text matches the bundled copy
+Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'GroemerDisks.Defects.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Defects.central_le' depends on axioms: [propext, Quot.sound]
+'GroemerDisks.Defects.ring_le' depends on axioms: [propext, Quot.sound]
+'GroemerDisks.Defects.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Defects.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Defects.sum_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Defects.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Defects.ring_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Defects.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Defects.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Defects.at_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Defects.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed the interval proof, both negative controls, cyclic stars, PDF text comparison and 12 Lean audits

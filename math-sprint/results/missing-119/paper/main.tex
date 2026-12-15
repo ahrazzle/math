@@ -1,0 +1,308 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A prime obstruction in the convex hull spectrum of polycubes},pdfauthor={Shishir Pai}}
+% Colours used only inside the figures.
+\definecolor{navy}{HTML}{173955}
+\definecolor{jade}{HTML}{00796D}
+\definecolor{clay}{HTML}{B54827}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sq}{[0,1]^2}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{A prime obstruction in the convex hull\\spectrum of polycubes}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine exactly when the convex hull of a face-connected union of $n\ge12$ unit lattice cubes can add $8/3$ units of volume. The first failure occurs at $n=119$. This gives a counterexample to the all-values assertion of Kurz's third conjecture on the three-dimensional spectrum. The proof separates the cost of changing layer widths from the cost of changing planar area. A concavity estimate counts all layers of deficient width, even when many consecutive layers are identical. 
+\end{abstract}
+
+\section{The question}
+A polycube is $P=C+[0,1]^3$ with $C$ a finite set of integer triples connected by unit coordinate steps. Put
+\[
+ n=\# C,\qquad m=6\big(\vol(\conv P)-n\big)
+\]
+and let $M(n)$ be the largest possible $m$ for that $n$. In Part II of \cite[\S II.6, p.~66]{kurz}, Conjecture 3 under \emph{Conjectures for $d=3$} asserts in particular that for every $n\ge12$ every integer in
+\[
+ [0,M(n)]\setminus\{1,2,3,4,5,7,8,10,11,13,14\}
+\]
+occurs. The source reports exhaustive data through $n=13$ and a heuristic search at some larger sizes \cite[\S II.13, p.~126]{kurz}.
+
+\begin{theorem}\label{main}
+For every $n\ge12$, the value $m=16$ is absent if and only if all three numbers
+\begin{equation}\label{primes}
+ P_\star=\frac{n+3}{2},\qquad Q_\star=\frac{n+5}{4},\qquad R_\star=\frac{n+4}{3}
+\end{equation}
+are prime integers.
+\end{theorem}
+
+The first such $n$ is $119$, giving the primes $61,31,41$. Thus no $119$-cell polycube has hull volume $365/3$. This target really lies in the stated interval. Take the $119$ lower corners along two perpendicular arms of length $59$ meeting at the origin. Their hull is a right triangle and adding the unit cube gives $m=3\cdot59^2>16$. This counterexample leaves the separate assertion about values near the maximum untouched.
+
+The next three failures for $m=16$ occur at $839$, $1223$ and $1343$. We make no assertion about infinitude.
+
+\paragraph{Strategy.}
+Assume the three primality conditions and fill any missing lattice points inside planar layer hulls. We find a direction of total planar defect $D$ equal to two, three or four. In that direction at most $4-D$ layers fall short of the bounding rectangle in width. The equations for the remaining layers lead to the prime obstructions. Section~9 supplies the converse constructions.
+
+\paragraph{Verification.} The proof is independent of the discovery search. Lean verifies the discrete width estimates and several arithmetic steps. The geometric argument remains on paper.
+
+\section{Slice data}
+Assume \eqref{primes} consists of primes. Then $P_\star=2Q_\star-1$, and $Q_\star\ge5$. As $P_\star$ is prime, $Q_\star\equiv1\pmod3$, hence $n=4Q_\star-5\equiv23\pmod{24}$. The only possible $Q_\star<31$ are $7,13,19$, excluded respectively by $R_\star=9$, $P_\star=25$, $R_\star=25$. Thus $n\ge119$.
+
+Suppose $m=16$ occurs. Whenever a layer perpendicular to any coordinate axis omits a lattice point of the convex hull of its lower corners, add that point. This leaves the three-dimensional hull unchanged. Repeat until every layer is saturated. The new count $N$ and excess $m'$ satisfy
+\[
+ (N,m')\in\{(n,16),(n+1,10),(n+2,4)\},
+\]
+since volumes are at least cell counts. We retain the original set of cells. Every coordinate level in the bounding box is occupied, and each pair of successive levels retains an original face contact. These facts suffice even if added cells were disconnected. No dimension is one, since in that case the hull volume is the area of a lattice polygon and $3\mid m'$.
+
+\paragraph{Layer polygons.}
+Choose any coordinate, called $z$, for slicing. Write $C_i$ for the lower corners in the layer at $z=i$, $0\le i<h$, omitting their $z$ coordinate. Set
+\[
+ Q_i=\conv C_i,\quad K_i=Q_i+\sq,\quad d_i=2(|K_i|-\#C_i),\quad D=\sum_i d_i .
+\]
+Here $|\cdot|$ is area. For a single layer write $x,y$ for the widths of $K$, and define
+\[
+ r=2(xy-|K|),\qquad u=2|Q|=2(x-1)(y-1)-r,\qquad
+ \# C_i=xy-\frac{r+d}2.
+\]
+The formula for $u$ follows by adding the coordinate unit segments in succession. By Pick's formula and saturation, as in \cite[p.~58]{kurz},
+\begin{equation}\label{delta}
+ d=\sum_{(s,t)}\big(|s|+|t|-\gcd(|s|,|t|)\big),
+ \qquad d\le r\le d\min(d,x-1,y-1),\quad r\equiv d\pmod2.
+\end{equation}
+The sum uses edge vectors of $Q$, counting a segment twice and a point with no edges. Apply Pick's formula to the cuts at the corners. A cut of doubled area $r_j$ bounded by a monotone chain with spans $s,t$ and lattice length $g$ along the chain satisfies $r_j\ge s+t-g$ by Pick's formula, since $r_j=s+t+g-2+2I$ with $I$ interior lattice points and $g\ge1$. Here lattice length is the sum of the edge gcds. The cut lies in the corner triangle, so $r_j\le st$, and $s,t\le s+t-g$. Summing proves the bounds, also for a diagonal segment via the two complementary triangles. Axial segments and points give $r=d=0$.
+
+Thus defect zero gives a full rectangle. Defect one gives a rectangle missing a corner, with a unit right triangle cut off its hull. If $d=2,r=4$, the upper bound requires a single triangular cut with both legs two. In these descriptions cutting $Q$ or $K$ uses the same legs, since adding the unit square preserves the nonaxial edge vectors.
+
+\section{A width estimate and a separate area estimate}
+Let $S(z)$ be the horizontal section of
+$\conv\bigcup_i(Q_i\times[i,i+1])$. The actual hull has section $S(z)+\sq$. Write $w(X)$ for the sum of the two coordinate widths of $X$. Set
+\begin{align*}
+ E&=2\sum_i\int_i^{i+1}(w(S(z))-w(Q_i))\,dz,\\
+ J&=6\sum_i\int_i^{i+1}(|S(z)|-|Q_i|)\,dz .
+\end{align*}
+Both are nonnegative since the section contains $Q_i$. Using $|X+\sq|=|X|+w(X)+1$ and integrating gives
+\begin{equation}\label{mainid}
+                     m'=3D+3E+J .
+\end{equation}
+
+\begin{lemma}\label{width}
+The quantity $E$ bounds from above both the total variation of the four side coordinates of the layer bounding rectangles and the total number of missing sides. A side is missing at a layer if it falls short of the corresponding side of the global bounding rectangle.
+\end{lemma}
+\begin{proof}
+Fix one of the four signed coordinate functionals. Write $s_i$ for its maximum on $Q_i$ and $f(z)$ for its maximum on $S(z)$. The function $f$ is concave by convexity. At a joint it is at least $\max(s_i,s_{i+1})$. Linear interpolation on each slab shows that $2\sum\int_i^{i+1}(f-s_i)$ is at least $\sum |s_{i+1}-s_i|$.
+
+For the second assertion start at $i=0$ and take the first later index $j$ with $s_j>s_i$. On $[i,j]$ the chord from $(i,s_i)$ to $(j,s_j)$ lies below $f$, whereas the step heights up to $j$ are at most $s_i$. Hence twice the integrated gain is at least $(j-i)(s_j-s_i)\ge j-i$. Continue from $j$ until the first maximum. Repeat backwards from the right end to the last maximum. Between the first and last maximum, $f$ is at least the maximum and each deficient slab contributes at least two. Sum over the four functionals to obtain the two bounds.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.79cm,y=.50cm,line join=round,line cap=round]
+\fill[jade!12] (0,0)--(3,1)--(5,2)--(8,2)--(10,1)--(8,1)--(8,2)--(7,2)--(7,1)--(6,1)--(6,2)--(5,2)--(5,1)--(3,1)--(3,0)--cycle;
+\draw[navy,very thick] (0,0)--(3,0)--(3,1)--(5,1)--(5,2)--(6,2)--(6,1)--(7,1)--(7,2)--(8,2)--(8,1)--(10,1);
+\draw[jade,thick,dashed] (0,0)--(3,1)--(5,2)--(8,2)--(10,1);
+\foreach \x/\y in {0/0,3/1,5/2,8/2,10/1}{\fill[clay] (\x,\y) circle (2pt);}
+\foreach \x in {0,3,5,8,10}{\node[below,navy,font=\footnotesize] at (\x,-.17){$\x$};}
+\end{tikzpicture}
+\caption{The record chords bound the gain above the step heights from below.}
+\label{fig:records}
+\end{figure}
+
+\paragraph{The area cost.}
+For planar convex sets use $2V(A,B)=|A+B|-|A|-|B|$. We use the classical mixed area identities, monotonicity, and $V(A,B)\ge\sqrt{|A||B|}$. Twice the mixed area of lattice polygons is integral. Indeed for $A$ a polygon the edge formula is
+\[
+ 2V(A,B)=\sum_{e=(s,t)}\gcd(|s|,|t|)\,h_B(\nu_e)
+\]
+with $h_B$ the support function and $\nu_e$ the primitive outward normal. A segment has the two opposite normals and a point contributes zero.
+
+Write $U_i=\conv(Q_i\cup Q_{i+1})$, with $U_{-1}=Q_0$ and $U_{h-1}=Q_{h-1}$. Interpolating the end polygons of each slab as in Kurz's layer inequality \cite[p.~59]{kurz} gives
+\begin{equation}\label{J}
+ J\ \ge\
+ \sum_{i=0}^{h-2}\big(2|U_i|-u_i+2|U_i|-u_{i+1}\big)
+ +\sum_{i=0}^{h-1}\big(2V(U_{i-1},U_i)-u_i\big).
+\end{equation}
+Indeed the integrated area of the Minkowski interpolation between $A,B$ is $(|A|+|B|+V(A,B))/3$. All the terms in \eqref{J} are nonnegative integers. In particular
+\begin{equation}\label{range}
+ J\ge\sum_i |u_{i+1}-u_i|\ge \max_i u_i-\min_i u_i ,
+\end{equation}
+where the first sum is over successive pairs. If an end polygon at a nonpoint $Q_i$ has larger area than $Q_i$, the mixed term for that slab contributes at least one more. This follows from the mixed area inequality for positive area and from the width normal to a segment otherwise. We never count a slab's mixed term twice.
+
+\paragraph{Initial restrictions.}
+The layer hulls cannot all be identical, since that would give $m'=3D$. If any side coordinate changes, $E\ge1$. Otherwise a change of polygon with the same bounds has a positive area increase on at least one side of the joint and involves nonpoints, so $J\ge2$. Thus $3D+2\le m'$ in every direction. In particular $D\le4$.
+
+\begin{lemma}\label{large}
+In a direction with $D\ge2$ we have $J\ge2$. In consequence at most $4-D$ sides in total are missing if $m'=16$, and none if $m'=10$.
+\end{lemma}
+\begin{proof}
+If $\max u_i\ge2$, choose a layer attaining the maximum next to a different polygon, passing to the end of a constant run as needed. At a strict area increase on a nonpoint, \eqref{J} gives at least two. If only a point increases, the area term alone is at least two.
+
+Suppose instead all $u_i\le1$. By \eqref{mainid}, $E\le 16/3-D$, so at most $5-D$ layers miss any side. Each layer reaching all four sides must have positive defect, since a full rectangle of both widths at least two has $u\ge2$. Hence $h\le5$. Some layer has positive defect and therefore $x,y\ge2$. In it,
+$2(x-1)(y-1)=u+r\le17$, giving $x,y\le9$. By Lemma~\ref{width} the widths in every layer are at most $12$ since the total variation is at most three. A lattice polygon of area $1/2$ is a triangle with just three lattice points, and a segment of these widths has at most $12$ lattice points. Thus $N\le60$, impossible. The final assertions follow from \eqref{mainid} and Lemma~\ref{width}.
+\end{proof}
+
+\section{A direction of total defect at least two}
+We show that some direction has $D\ge2$. Suppose otherwise. In each direction all layers are filled rectangles, with at most one exception that lacks a corner. In particular the saturated set is face-connected, since each layer is connected and the original contacts join successive layers.
+
+Slice along a longest axis, say $x$, of length $h\ge5$. Let $S_i$ be the sets of occupied pairs $(y,z)$ in these layers and let $\Pi=\bigcup_i S_i$. For each $(y,z)\in\Pi\setminus S_i$ mark it with $Y$ if $y$ occurs in $S_i$ and with $Z$ if $z$ occurs in $S_i$. A $Y$ gives a missing triple $(i,y,z)$ inside the bounding rectangle of the slice at $y$, since that slice uses both $i$ and $z$. Over all layers together there is at most one $Y$, and likewise one $Z$.
+
+Each proper $S_i$ needs a mark, since a path in the connected projection $\Pi$ leaving $S_i$ first steps to a pair sharing one coordinate. Thus at least three layers equal $\Pi$. This forces $\Pi$ to be a full rectangle of dimensions $a,b\ge2$.
+
+For a layer with dimensions $a',b'$ and $\epsilon\in\{0,1\}$ missing corners the mark counts are $a'(b-b')+\epsilon$ and $b'(a-a')+\epsilon$. A clipped layer therefore uses both marks and leaves a box missing one cell. This has $m'\le6$, and $m'=4$ is impossible because it requires $D=0$ in every direction. If a full rectangle has $a'<a$, the bounds force $b'=1$, then $a'=1$ and $a=b=2$. The other direction is symmetric. This singleton again uses both marks. If interior, it leaves a box hull and $m'=18$. At an end the last slab has volume $\int_0^1(1+s)^2\,ds=7/3$, giving $m'=8$. A box itself gives zero. These alternatives prove the assertion.
+
+We now fix a direction with $D\ge2$. This excludes $m'=4$. Write $a,b$ for the global transverse dimensions and
+\begin{equation}\label{T}
+ T=\frac{D+\sum r_i}{2},\qquad N+T=\sum_i x_i y_i .
+\end{equation}
+
+\section{Constant dimensions}
+First let every layer reach all four sides. Equation~\eqref{T} gives $N+T=abh$, a product of three integers at least two. The numbers $n+3=2P_\star$ and $n+4=3R_\star$ cannot occur as this product.
+
+If $m'=10$, then $D=2$ and all sides are present by Lemma~\ref{large}. For $D=2$, \eqref{delta} gives $T=2$ or $3$. With $N=n+1$ these are precisely the two impossible products above. Hence
+\[
+                  N=n,\qquad m'=16 .
+\]
+The following argument treats all remaining cases with constant bounds.
+
+\paragraph{Defect two.}
+Again $T=2$ or $3$. For $T=2$ there are just two cells missing from the box, so $m\le12$. For $T=3$ the product $n+3$ is impossible.
+
+\paragraph{Defect three.}
+If the positive defects are $1,1,1$ or $2,1$, then $T=3$ or $4$. In the remaining case a single layer has defect three and all other layers fill the rectangle. Equation~\eqref{range} and the extra mixed term give $r+1\le J\le7$. Thus $r=3$ or $5$ by parity, again giving $T=3$ or $4$. Both products are excluded.
+
+\paragraph{Defect four.}
+Here every side is present by Lemma~\ref{large}, and $J\le4$. If a full rectangle occurs, then every positive $r_i$ satisfies $r_i+1\le4$ by the area range and at least one positive mixed term. Thus $r_i=d_i$ by \eqref{delta}, giving $T=4$.
+
+Without a full rectangle there are only two, three or four layers. For four layers all defects are one and $T=4$. For three layers the defects are $1,1,2$ and $T=4$ or $5$, with $n+5=4Q_\star$ indivisible by three. For two layers the defects are $1,3$ or $2,2$. In the first case the difference of the two $r$ values is at most three by \eqref{range} and the mixed term. This forces the larger $r$ to be three. In the second case $T=4,5,6$. Only $T=5$ gives an even $n+T$. This requires a layer with $r=4,d=2$, so both $a,b\ge3$, impossible for $ab=2Q_\star$.
+
+\paragraph{What is left.}
+In the rest of the proof some side is missing. Lemma~\ref{large} leaves just two cases. With $D=2$ at most two sides are missing over all layers combined. With $D=3$ at most one is missing. If two different transverse dimensions fall short, each does so in a single layer. Since $E\le8/3$ for $D=2$ and $E\le5/3$ for $D=3$, the variation bound forces each such isolated change to be of one unit at an end, whenever all the available side counts are used.
+
+\section{Varying dimensions with total defect two}
+Here $T=2$ or $3$. Suppose one dimension, say $x$, is always its global value $a$. Then $a\mid n+T$. For $T=2$ we have $a\ge5$ since $n+2\equiv1\pmod{24}$. For $T=3$ a layer with $d=2,r=4$ forces $a\ge3$, so $a\mid2P_\star$ gives $a\ge P_\star$.
+
+If all $y$ widths agree, the missing side must be due to translation. Every layer then misses a side, so $h=2$. This contradicts oddness of $n+2$ for $T=2$, and the factorization of $n+3$ for $T=3$ since $D>0$ forces the common $y$ width to be at least two. Otherwise take successive layers with distinct $y$ widths. Their doubled core areas differ by at least $2(a-1)-\sum r_i\ge6$. But $J\le7$ since $E\ge1$. The smaller polygon's mixed term is at least two. For positive doubled area $u\ge1$ this follows from $\sqrt{u(u+6)}-u>1$. For a segment it follows from its horizontal length $a-1$ and the vertical width of the joint hull. This is a contradiction.
+
+Thus both dimensions fall short somewhere. Order them as $2\le a\le b$. Each falls short once, by one unit at an end. We have $J\le4$. We compare the positions of the two shortages.
+
+\paragraph{At the same end.}
+There is one layer with dimensions $(a-1,b-1)$ and all others have dimensions $(a,b)$. Comparing its $u$ with any of the others gives
+\[
+  2(a+b-3)\le J+\sum_i r_i\le8 .
+\]
+Hence $a+b\le7$ and $ab\le12$. There are at least ten layers, so one of the large layers is a full rectangle. Comparing with that one gives $2(a+b-3)\le4$. Only $(a,b)=(2,2),(2,3)$ remain. Both require $T=2$ since a depth-two triangular cut requires both dimensions at least three. For $(2,3)$ we would have $n+2=6h-4$, impossible by parity. For $(2,2)$ we get $h=Q_\star$.
+
+\paragraph{At opposite ends.}
+Call the end with dimensions $(a-1,b)$ the first. Its neighbour has full $x$ width, even if $h=2$. In the lower-corner polygon of the first layer the vertical support segment on the expanding side has length at least $b-1-d_0$. Indeed the two end losses on that side are bounded by the sum of vertical spans of nonaxial edges in \eqref{delta}. This holds also for a segment. A point of the next polygon one unit farther out therefore adds at least $b-1-d_0$ in doubled area, by the triangle on that support segment. Similarly the other end contributes at least $a-1-d_{h-1}$. These are separate area terms even for a single joint. Thus
+\[
+ 4\ge J\ge a+b-4.
+\]
+Hence $ab\le16$ and $h\ge8$, giving a full interior rectangle. Comparing to the first layer gives $J\ge2(b-1)+1$ by \eqref{range}, with the extra mixed term since every layer is a nonpoint. Thus $b=2$, but $n+2=4h-4$ is impossible. We have reduced this section to the $2\times2\times Q_\star$ box.
+
+\section{Varying dimensions with total defect three}
+One end has dimensions $a,b-1$ and the rest have dimensions $a,b$, with $J\le4$. By \eqref{delta}, $3\le T\le6$. The count is
+\begin{equation}\label{factors}
+           n+T=a(bh-1).
+\end{equation}
+If $T=3$, then $a=2$ since $bh-1\ge3$ and $n+3=2P_\star$. Thus $bh=P_\star+1=2Q_\star$, giving either $b=2,h=Q_\star$ or $h=2$. Conversely, if any unshortened layer is a full rectangle, comparison with the shortened end gives $J\ge2(a-1)+1$, since all layers are nonpoints. Thus $a=2$, whence $r_i\le d_i$ for each layer and $T=3$.
+
+Now let $T\ge4$. Every unshortened layer is defective. For $T=5,6$ there is just one defective layer, so $h=2$. For $T=4$ there are at most two, since three unit clips would give $T=3$. If $h\ge3$ we must have $h=3$, with a full shortened end. As $n+4=3R_\star$ and $bh-1\ge5$, we have $a=3$. The other two layers have $r$ values one and four. Writing $u_*=4(b-1)$, their doubled areas and that of the short end, in order from that end, are
+\[
+  (u_*-4,u_*-1,u_*-4)\qquad\text{or}\qquad (u_*-4,u_*-4,u_*-1).
+\]
+In the first order their total variation exceeds four. In the second the equal-area polygons of different widths have a joint hull strictly larger than both, contributing at least two area units in addition to the variation of three.
+
+\paragraph{Two layers.}
+Relabel the layers to put the shortened end first. Let $K$ and $H$ denote the lower-corner polygons in the shortened and long layer respectively. Then
+\[
+ \Delta=u_H-u_K=2(a-1)+2r_K-(2T-3).
+\]
+Since $|\Delta|\le4$ we have $a\le7$. Equation~\eqref{factors} with $h=2$ then gives $b\ge10$, so both doubled areas exceed one.
+
+The integer $\Delta$ is odd. If the polygons are nonnested, the two area terms sum to at least $|\Delta|+2$ and both mixed terms are positive, giving $J\ge5$. Thus $K\subset H$ since $H$ has greater width. If $\Delta\ge3$ the mixed term on $K$ is at least two by integrality and $\sqrt{u_K(u_K+3)}-u_K>1$. This too gives $J\ge5$. Hence $\Delta=1$, so $a=T-r_K$.
+
+If $r_K=0$ then $a=T$ and $n=2a(b-1)$ is even. If $r_K\ge2$ then $d_K\ge2$ and $d_H\le1$, giving $r_H\le1$ and $\Delta=2(a-1)+r_K-r_H\ge3$.
+
+This leaves $r_K=d_K=1$ and $K\subset H$. Now $d_H=2$, so $r_H=2$ or $4$. Comparing the two expressions for $\Delta$ gives $2T-3=r_K+r_H$, so $r_H=2$ would give $T=3$. Hence $T\ge4$ forces $r_H=4$, so $T=4$ and $a=T-r_K=3$. The core sections interpolate exactly from $K$ to $H$ over the first slab, then equal $H$ over the second. To see exactness, at height $z\le1$ the total weight on the upper layer in a convex combination is at most $z$ and $K\subset H$. Thus $E=1$ and
+\begin{equation}\label{two}
+           4=J=1+2V(K,H)-u_K .
+\end{equation}
+Since $a=3$, $H$ has the triangular cut with legs two and $K$ has a unit cut. By containment the bounds agree on the short axis and $H$ extends the other axis at one end. The depth-two cut must be at that end, or it would exclude points of $K$ even with a unit cut. Place it at the upper right. At the top of the smaller rectangle this cut removes its upper right corner, forcing $K$'s unit cut there. Thus $K$ and $H$ have the same diagonal support, and the only outward support change on an edge of $K$ is one unit along its top edge of length one. The edge formula gives $2V(K,H)-u_K=1$, contradicting \eqref{two}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.83cm,y=.63cm,line join=round,line cap=round]
+\fill[clay!12] (0,0) rectangle (2,4);
+\fill[jade!20] (0,0)--(2,0)--(2,2)--(1,3)--(0,3)--cycle;
+\draw[clay,dashed] (2,2)--(2,4)--(0,4);
+\draw[navy,thick] (0,0)--(2,0)--(2,2)--(0,4)--cycle;
+\draw[jade,very thick] (0,3)--(1,3);
+\draw[navy,dashed] (1,3)--(2,3);
+\node[left,navy] at (0,4) {$b-1$};
+\node[left,navy] at (0,3) {$b-2$};
+\node[navy] at (.95,1) {$K$};
+\draw[clay,<-] (.31,3.52)--(-.9,4.7) node[left] {$H\setminus K$};
+\end{tikzpicture}
+\caption{Only the top of the polygons is shown. The two diagonal edges lie on the same line. The green edge is the part of the upper support of $K$ that contributes to the mixed area gain.}
+\label{fig:shape}
+\end{figure}
+
+\section{The five missing cells}
+In the remaining box of dimensions $2\times2\times Q_\star$ there are five missing cells. At each end, let $p=(p_1,p_2,p_3,p_4)$ be the numbers missing from the ends of the four vertical columns before encountering an occupied cell. The two vectors have combined sum at most five, with equality if there are no internal holes. Each vector has minimum zero since the bounding box is minimal.
+
+The loss in sixfold volume at this end, relative to the full box, is
+\begin{equation}\label{roof}
+ L(p)=\sum_i p_i+\min(p_1+p_4,p_2+p_3)+
+             3\sum_{i\sim j}\min(p_i,p_j),
+\end{equation}
+where $1,4$ and $2,3$ are opposite pairs in the square and the four adjacent pairs are counted once. Here is a derivation. For the hull $Q$ of all lower corners,
+\[
+ \vol(Q+[0,1]^3)=\vol Q+\sum_{i<j}|\pi_{ij}Q|+\sum_i w_i(Q)+1
+\]
+by successively adding unit segments. The widths and the horizontal projection do not change. Over the unit base square of $Q$, the vertical loss is the lower convex envelope of the four end losses. Its graph uses the diagonal of smaller endpoint sum. Integrating over the two triangles and multiplying by six gives the first two terms in \eqref{roof}. The vertical projections use the smaller loss on each adjacent pair and linear interpolation across a unit interval, giving the last term. Both ends contribute independently because the top and bottom hulls span the base and are separated by full layers.
+
+\paragraph{The entire end table.}
+Put zero at one corner, $a$ opposite it and $b,c$ at the other two. For $s=a+b+c$ we have
+\[
+ L=s+\min(a,b+c)+3(\min(a,b)+\min(a,c)).
+\]
+Taking $0\le a\le s$ and $0\le b\le\lfloor(s-a)/2\rfloor$ gives
+\[
+\begin{array}{c|l@{\qquad}c|l}
+s & L &s & L\\\hline
+0&0 &3&3,7,10\\
+1&1 &4&4,8,11,12\\
+2&2,6 &5&5,9,12,13,16
+\end{array}
+\]
+No two entries from rows with combined $s\le5$ sum to $6\cdot5-16=14$. That is exactly the loss required by $m=16$. This proves nonoccurrence when the three numbers are prime.
+
+\section{Constructions for every other size}
+We prove the other direction of Theorem~\ref{main}. All cells in the following constructions are specified by their lower corners.
+
+\paragraph{Even $n$.}
+Start with a full box of cross-section $2\times2$ and remove cells from the tops of its four columns. For $n\equiv0\pmod4$ use height $(n+4)/4$ and remove the numbers $(3,1,0,0)$ in the order of \eqref{roof}. For $n\equiv2\pmod4$ use height $(n+6)/4$ and remove $(2,2,2,0)$. For $n\ge12$ a full bottom layer remains. The losses $L$ are $8$ and $20$ respectively, so both yield $m=16$.
+
+\paragraph{Odd $n$ with $(n+3)/2$ composite.}
+Write $n+3=abc$ with $a=2$, $b\ge2$, $c\ge3$, possible since the composite number is at least eight. Remove the two opposite corner cells $(0,0,0)$ and $(a-1,b-1,c-1)$ and the further cell $(a-1,0,1)$. The third cell is neither a corner nor a face neighbour of either removed corner. The hull loses just two unit tetrahedra of volume $1/6$ each. Indeed the remaining cubes contain every vertex of the truncated box. Each horizontal layer is connected and overlaps the next one, and $m=18-2=16$.
+
+\paragraph{When $P_\star$ is prime but $Q_\star$ is composite.}
+Since $n$ is odd and $P_\star\ge8$ is prime, $Q_\star=(P_\star+1)/2$ is an integer at least six ($P_\star\ge11$). Factor $Q_\star=uv$ with $u\ge2,v\ge3$. Then $n+5=2ab$ with $a=2u,b=v$ both at least three. Take two layers within $0\le x<a$, $0\le y<b$. In the first retain $x+y\ge2$, and in the second retain $x+2y\ge2$. Three and two cells respectively are removed. Both sets are connected by increasing coordinate paths and the first lies in the second.
+
+Their lower-corner hulls $K\subset H$ both have defect two, with $r=4,2$. The area difference is one. Only the diagonal edge of $K$ increases its support, by one unit in direction $(-1,-1)$, and the edge has lattice length two. Thus $2V(K,H)-2|K|=2$. Exact interpolation as in Section~7 gives $E=0$, $J=2+2=4$, hence $m=16$.
+
+\paragraph{When $P_\star,Q_\star$ are prime but $R_\star$ is not.}
+As at the start of Section~2, $Q_\star\equiv1\pmod3$. Thus $R_\star=(4Q_\star-1)/3$ is an odd integer greater than one. Factor it as $ab$ with $a,b\ge3$. In an $a\times b\times3$ box retain the cells with $x+y+z\ge2$. This removes four cells and leaves a connected set. Its hull is the box cut by this same inequality, since all vertices of the cut box belong to retained cells. It loses a tetrahedron of volume $8/6$. Hence $m=24-8=16$.
+
+\begin{thebibliography}{9}
+\bibitem{kurz} S. Kurz, \emph{Polyominoes with maximum convex hull. A diploma thesis and beyond}, Part II, December 2026. \href{https://arxiv.org/abs/2612.18485v1}{arXiv:2612.18485v1} [math.CO].
+\end{thebibliography}
+\end{document}

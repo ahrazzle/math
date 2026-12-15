@@ -1,0 +1,324 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Maximizing the convex hull of six connected segments},pdfauthor={Shishir Pai}}
+% Colours used only inside the figure.
+\definecolor{navy}{HTML}{173955}
+\definecolor{jade}{HTML}{00796D}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sq}{[0,1]^2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\com}{\operatorname{comass}}
+\newcommand{\e}{\mathrm e}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{Maximizing the convex hull of\\six connected segments}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For six prescribed positive lengths in three dimensions we give a computer-assisted proof that a convex polygonal path maximizes the volume of the convex hull among all connected systems. Six unit segments give maximum volume two. The proof compares the volume forms of tree embeddings with the alternating three-form of an ordered path. The finite computation uses integer polynomials and includes arbitrary length ratios.
+\end{abstract}
+
+\section{Statement}
+Let $M(l)$ denote the largest convex hull volume of a connected union of six segments in $\R^3$ of lengths $l_1,\ldots,l_6>0$. Intersections can occur anywhere along a segment. This is Problem 1.1 of Gori \cite{gori}. Write $e_j=e_j(t)$ for the elementary symmetric functions of six positive numbers $t_i$.
+
+\begin{theorem}\label{main}
+Put $E=e_3$, $U=e_1e_5$ and $F=(E+\sqrt{E^2-4U})/2$. Then
+\[
+ 6M(l)=
+      \min_{\substack{t_i>0\\ \sum_i l_i^2/t_i=3}}\sqrt{F(t)} .
+\]
+An optimizer is an injective nonnegative convex polygonal curve with the six prescribed steps. Any order of the lengths works. For $l_i=l$ one has $M(l)=2l^3$.
+\end{theorem}
+
+This is the case $(d,n)=(3,6)$ of Gori's Conjecture 1.9 \cite[p.~53]{gori}, within the open range listed by Kurz \cite[Part II, \S II.4]{kurz}. Nudel'man \cite{nud} studied the extremal problem within convex polygonal lines. Here we need the comparison with all connected unions, including branching systems. No conclusion about all $n$ follows from this finite case.
+
+\paragraph{Where the proof uses computation.}
+Sections 2 and 3 give the path and the comparison value. Sections 4 and 5 turn arbitrary connected systems into a finite list of alternating forms. Sections 6 and 7 give a sufficient polynomial inequality for each form. Section 8 verifies the inequalities by an exact finite calculation. No sampling of lengths is needed in the proof.
+
+\paragraph{Status.} AI-generated research draft awaiting independent review. The algebra in the three-form bound is partly formalized in Lean. The geometric reduction and finite computation require separate verification.
+
+\section{The path bound in three dimensions}
+This section and the construction in Section 3 work for any $n\ge3$. For $t_j>0$ write $T=\sum_jt_j$. Let $\sigma>0$ be the unique root of
+\begin{equation}\label{phase}
+             \sum_j\arctan(t_j/\sigma)=\pi.
+\end{equation}
+The sum decreases continuously from $n\pi/2$ to zero. Write $F_n=T\sigma^2$.
+
+Let $a_j\in\R^3$ be the step vectors and put $B=[a_j/\sqrt{t_j}]_{j=1}^n$. If $\sum_j\|a_j\|^2/t_j=3$, the product of the three singular values of $B$ is at most one by AM--GM. The signed determinant sum
+\[
+     \sum_{i<j<k}\det(a_i,a_j,a_k)
+\]
+is the value on the three rows of $B$ of the form $\Omega$ with coefficients $\sqrt{t_i t_j t_k}$ in increasing order. It is bounded by the \emph{comass} of $\Omega$, the largest absolute evaluation on an orthonormal triple. This follows by orthogonalizing the rows, with the rank-deficient case immediate. We will show this comass is $\sqrt{F_n}$.
+
+\paragraph{Compression to a plane.}
+Set $r_j=\sqrt{t_j}$ and let $K$ be the skew matrix with entries $r_i r_j$ above the diagonal. As a three-form $\Omega=r^\flat\wedge K$, with $K(u,v)=u^\top K v$. Thus its comass is $\sqrt T$ times the norm of $K$ compressed to $r^\perp$. Indeed one can choose two vectors of any orthonormal triple's span perpendicular to $r$. Equality follows by taking $r/\sqrt T$ and a maximizing pair.
+
+For a positive frequency $\tau$ let $z_j=r_j x_j$ satisfy $r^\top z=0$ and $Kz=i\tau z+c r$. Define
+\[
+ H_j=\sum_{k>j}t_kx_k-\sum_{k\le j}t_kx_k-c .
+\]
+Then $H_0=H_n=-c$ and
+\[
+ (i\tau+t_j)x_j=H_{j-1},\qquad
+ H_j=\frac{i\tau-t_j}{i\tau+t_j}H_{j-1}.
+\]
+A nonzero solution requires $H_0\ne0$. Conversely start at $H_0=1$. Returning to one gives $\sum_j t_jx_j=0$ by telescoping, hence the eigenvector equation with $c=-1$. Each ratio has argument $2\arctan(t_j/\tau)$. By the spectral theorem for skew matrices the norm is the largest positive frequency, precisely $\sigma$.
+
+\section{A path attaining the minimum}
+For fixed lengths minimize $F_n(t)$ on $\sum_jl_j^2/t_j=3$. Since each $t_j\ge l_j^2/3$, approaching infinity in any coordinate forces $F_n$ to diverge by testing $\Omega$ on a coordinate triple containing that index. A minimizer therefore exists.
+
+\paragraph{Building the steps.}
+Use the recursion of Section 2 at $\tau=\sigma$ with $H_0=1$, normalizing $z$ afterwards to norm one. Its real and imaginary parts are orthogonal with equal norm since $z^\top z=0$ by skew symmetry and $z^\top r=0$. Take as rows of $B$ the vectors $r^\top/\sqrt T$, $\sqrt2\,\Re z^\top$, $\sqrt2\,\Im z^\top$. They form an orthonormal triple. The compression gives $\Omega(B)=\sqrt{F_n}$. For the squared column norms,
+\[
+ p_j=\frac{t_j}{T}+\frac{2t_j/(\sigma^2+t_j^2)}{\sum_k t_k/(\sigma^2+t_k^2)}
+       =\frac{\partial\log F_n}{\partial\log t_j}.
+\]
+The first equality uses $|H_j|=1$. The second follows by implicit differentiation of \eqref{phase}. At the minimum, Lagrange multipliers in $\log t_j$ give $p_j=\lambda l_j^2/t_j$, with $\lambda=1$ by summing. Thus $a_j=\sqrt{t_j}B_{\cdot j}$ has length $l_j$.
+
+\paragraph{Order and volume.}
+Before normalization $x_j=(H_{j-1}+H_j)/(2i\sigma)$. The points $H_0,\ldots,H_{n-1}$ run once counterclockwise around the unit circle. Their consecutive chord midpoints are in strictly convex position in this order, each on its own exposed edge of the inscribed polygon. Dividing each $a_j$ by its positive first component gives a point with first coordinate one and remaining coordinates a common rotation and scaling of these midpoints. Hence all increasing step determinants are positive.
+
+Write $v_0=0$, $v_j=\sum_{i\le j}a_i$. The path is injective by the first coordinate. Every increasing quadruple of vertices has positive oriented volume by expanding the determinant of its three successive differences. This gives Gori's nonnegative convexity criterion \cite[eq.~(3)]{gori}. A facet avoiding $v_0$ has vertices $v_i,v_{i+1},v_n$ for $1\le i\le n-2$, as moving the fourth index past a facet vertex reverses sign. Conversely each such triangle is a facet. Coning these triangles to $v_0$ counts each increasing step triple once, with middle index $i+1$. Thus six times the volume is $\sqrt{F_n}$. See also \cite{curve} for signed path volume formulas.
+
+For common length $l$, the constant choice $t_j=nl^2/3$ already has the required column norms. The resulting volume is $n^2 l^3\cot(\pi/n)/(18\sqrt3)$.
+\section{From segment systems to volume forms}
+Return to $n=6$. The imaginary part of $\prod_j(\sigma+i t_j)$ vanishes by \eqref{phase}, so $e_1\sigma^4-e_3\sigma^2+e_5=0$. Its two positive frequencies correspond to phase $\pi$ and $2\pi$. Thus $F_6=F$ is the larger root of $F^2-EF+U=0$. Newton's inequalities for the normalized elementary symmetric functions give
+\begin{equation}\label{mac}
+        U\le (6/20)^2 E^2,\qquad 9E/10\le F\le E .
+\end{equation}
+
+\begin{lemma}\label{tree}
+For any prescribed step directions and lengths, the largest hull volume among connected arrangements can be attained by a realization of an abstract tree whose edges are the given segments.
+\end{lemma}
+\begin{proof}
+Take a spanning tree in the intersection graph of segments and mark a point of contact for each chosen adjacency. The positions are determined up to translation by the two contact parameters, in $[0,1]$, for each adjacency. Varying just one parameter translates one part of the arrangement parallel to a fixed line, keeping the other part fixed. Each fiber of the common hull parallel to that line has upper endpoint convex in the parameter and lower endpoint concave. Indeed the domain of the fiber is fixed, and the allowable convex combinations of the segment endpoints over a fixed projected point are independent of the parameter. The extremal heights are the maximum and minimum of affine functions. Integrate the lengths of the fibers. Volume is convex (this is the shadow-system convexity of Rogers and Shephard \cite{rs} and Shephard \cite{shadow}) and one endpoint of the parameter interval is at least as good. Do this for every parameter, allowing new intersections. Now each segment after the first can be adjoined at a single prescribed endpoint of the earlier tree, giving an abstract tree even if geometric vertices coincide.
+\end{proof}
+
+\paragraph{The form of a tree.}
+Root such a tree, label the seven vertices $0,\ldots,6$ and orient the edges away from the root. Write $p_v\in\{0,1\}^6$ for the indicator of the edge path from the root. The vertex position is $A p_v$ with $A=[a_1\ \cdots\ a_6]$. Work in general position, so every vertex quadruple has nonzero affine determinant. This is dense since the seven path vectors are affinely independent. We will prove a bound homogeneous in the three rows of $B$, valid without the trace normalization. It therefore extends by continuity without perturbations having to preserve the lengths.
+
+For the outward oriented triangles $(i,j,k)$ of the hull boundary set
+\[
+                      C=\sum_{(i,j,k)}p_i\wedge p_j\wedge p_k.
+\]
+We identify coordinate vectors and covectors. By signed tetrahedron volumes, $C$ on the rows of $A$ gives six times the volume, even if some labelled points are interior.
+
+\section{An exact finite list}
+\paragraph{Trees and surfaces.}
+Generate trees by adding a leaf in every position, identifying isomorphic trees by their least rooted codes. The code at a node is the sorted tuple of its children's codes. Generate triangulated two-spheres from the tetrahedron by either inserting a vertex in a face or subdividing an edge and joining the new vertex to both opposite vertices. These operations suffice here. A triangulated two-sphere with at most seven vertices has average degree $6-12/v<5$. A degree-three vertex can be removed by filling its link unless the sphere is the tetrahedron. A degree-four link has an absent diagonal since a planar graph cannot contain $K_5$. Remove that vertex and fill using the absent diagonal. The two reductions invert the stated operations. Assign all distinct labels from the seven available. Orient coherently, taking either global sign since one may reflect the embedding.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Boundary vertices &4&5&6&7\\
+\midrule
+Labelled surfaces &35&210&1\,365&5\,712\\
+\bottomrule
+\end{tabular}
+\caption{Labelled triangulated surfaces by number of boundary vertices.}\label{tab:surfaces}
+\end{table}
+There are $11$ tree shapes and $80\,542$ pairs. In $908$ of them a coefficient of $C$ has magnitude greater than one. We next obtain upper bounds with coefficients in $\{-1,0,1\}$, which is essential for the comparison.
+
+\paragraph{Tetrahedron signs.}
+Write $[ijkl]$ for the determinant with columns $A(p_j-p_i),A(p_k-p_i),A(p_l-p_i)$. For each oriented facet $(j,k,l)$ and each other vertex $i$, $[ijkl]>0$. List signs on all increasing quadruples consistent with these conditions and extend them by alternation. Discard any assignment for which the three products in
+\[
+ [ijab][ijcd]+[ijac][ijdb]+[ijad][ijbc]=0
+\]
+all have the same sign for any six distinct indices. This relation is the planar determinant identity after quotienting homogeneous coordinates by the span of the first two points. Only necessary conditions are used.
+
+For each surviving sign list, try adding one absolute tetrahedron determinant to $C$. That is, add the exterior product of the three path differences for an increasing quadruple multiplied by its assigned sign. This can only increase the evaluation. The check finds at least one choice making every coefficient ternary for each of the $9\,624$ surviving lists across the $908$ pairs. Among successful choices select the fewest nonzero entries and break ties lexicographically.
+
+\paragraph{Symmetries.}
+Signed edge-coordinate permutations preserve the desired comparison when the weights are permuted correspondingly. Reducing the list by these operations gives $1\,657$ forms. The program uses only actual signed permutations in making this reduction.
+
+\section{A bound for a three-form on six coordinates}
+For a ternary form $C'$ from Section 5 put
+\[
+ \alpha_{ijk}=C'_{ijk}\sqrt{t_i t_j t_k}\quad(i<j<k),\qquad
+ N=\|\alpha\|^2,\qquad D=E-N\ge0 .
+\]
+Here squared norm is the sum of squares over increasing triples. The objective is $\com(\alpha)^2\le F$. We use three invariants. With a fixed oriented Euclidean volume form $\nu$ define $Q$ by
+\[
+         \iota_{Qx}\nu=\tfrac12(\iota_x\alpha)\wedge\alpha .
+\]
+This is half the endomorphism in \cite[eq.~(1)]{hitchin} with the volume identification fixed as displayed. Write
+\[
+   P=\tr(Q^\top Q),\qquad \kappa=\tfrac16\tr(Q^2),\qquad
+   p=\pf(Q-Q^\top),\qquad H=P-2\kappa .
+\]
+These scalars are unchanged by orthogonal basis changes. Under an orientation reversal the matrix also picks up a minus sign, which cancels the determinant sign in the Pfaffian transformation rule in dimension six.
+
+\paragraph{Normal coordinates.}
+Choose an oriented orthonormal frame attaining $a=\com(\alpha)$, assumed positive. Rotating a single frame member toward any perpendicular vector shows by differentiation that all coefficients with exactly two indices in the frame vanish. The terms with one frame index are a $3\times3$ matrix after identifying complementary two-forms with vectors by the three-dimensional Hodge star. Diagonalize it by rotations in the two spaces using a signed singular value decomposition. With $e^{ijk}=e^i\wedge e^j\wedge e^k$ this gives
+\[
+           \alpha=a e^{123}+b e^{156}+c e^{264}+d e^{345}+z e^{456}.
+\]
+The entries $b,c,d,z$ may have either sign. Direct expansion in the three pairs $(1,4),(2,5),(3,6)$ gives blocks
+\[
+        \begin{pmatrix}az/2&-cd\\-ab&-az/2\end{pmatrix}
+\]
+and their cyclic versions in $b,c,d$. The Pfaffian below uses the original ordering $1,2,\ldots,6$. Write
+\[
+ Y=a^2,\quad S=b^2+c^2+d^2,\quad R=b^2c^2+b^2d^2+c^2d^2,\quad J=abcd.
+\]
+Consequently $N=Y+S+z^2$, $\kappa=(az/2)^2+J$ and
+\begin{align}
+ H&=Y(N-Y)+R-2J,\label{quartic}\\
+ p&=-(ab-cd)(ac-bd)(ad-bc)
+     =YR-(Y+S)J+J^2/Y .\label{pf}
+\end{align}
+
+\section{Polynomial certificates}
+The following test is sufficient for each ternary form. It avoids computing the comass as a function of six weights.
+
+\begin{samepage}
+\begin{lemma}\label{cert}
+Choose any $W\ge0$ with $W\ge2p$, and write
+\[
+        B_0=DE+H-U,\qquad L=DU+W .
+\]
+If $B_0\ge0$ and at least one of
+\begin{align}
+  9E B_0&\ge10L,\label{fast}\\
+  9E(EB_0-L)&\ge10U B_0\label{slow}
+\end{align}
+holds, then $\com(\alpha)^2\le F$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+In either case $F B_0\ge L$. For \eqref{fast} use \eqref{mac}. For \eqref{slow} use $E-F=U/F\le10U/(9E)$. Expanding this conclusion and using $EF-U=F^2$ gives
+\[
+               F(U-DF)\le FH-W.
+\]
+Suppose $Y>F$. As $N\le E\le 2F$, we have $Y>S$. By \eqref{pf},
+\[
+       2p-(Y+S)(R-2J)=(Y-S)R+2J^2/Y\ge0.
+\]
+Thus $F(R-2J)\le W$, including the case $R-2J\le0$. Substituting \eqref{quartic} yields
+\[
+             F(N-F)=U-DF\le Y(N-Y),
+\]
+which contradicts $(Y-F)(F+Y-N)>0$.
+\end{proof}
+
+\paragraph{Integer expansions.}
+Let $t_*=\prod_i t_i$. Compute $Q^0$ by the same wedge rule for the unweighted $C'$. Then
+\[
+                Q_{ij}=\sqrt{t_*\,t_j/t_i}\ Q^0_{ij}.
+\]
+Indeed the exterior product omits index $i$ and the contraction contributes one additional $j$. In particular $\kappa=t_*\kappa^0$ and $P=\sum_{ij}t_*t_j(Q^0_{ij})^2/t_i$. All are polynomials. In the Pfaffian of $Q-Q^\top$, a product with three directed pairs gives $t_*$ times the product of the weights at the three terminal indices, multiplied by the corresponding unweighted coefficients and sign. This follows since the pairs partition all six indices.
+
+We use $W$ equal to twice the sum of the positive terms of $p$ after collecting like terms. The program expands $2Q^0$, $8p$, $4B_0$ and $4L$ to work entirely with integers. The scalar matrix identity $(Q^0)^2=\kappa^0 I$ also follows from the displayed blocks and is tested explicitly.
+
+\section{The finite verification}
+The two files \texttt{checks/geometry.py} and \texttt{checks/certificate.py} implement Sections 4--7. They import only the Python standard library. From the result directory run
+\begin{verbatim}
+python3 -B checks/certificate.py
+\end{verbatim}
+Keep assertions enabled. The expected summary is in \texttt{checks/certificate.json}. No classification data or floating-point solver is an input. In increasing triple order, here is the algorithm for each reduced coefficient vector.
+\begin{enumerate}
+\item Form $D$ by summing $t_i t_j t_k$ over omitted triples. Compute $2Q^0$ by the coefficient of $\iota_{e_i}\nu$ in $(\iota_{e_j} C')\wedge C'$. For the Pfaffian of twice the skew matrix, use all $15$ matchings and all $2^3$ orientations, with the sign of the concatenated permutation.
+\item Expand $4 B_0$ and verify nonnegativity. First try \eqref{fast} by coefficientwise comparison. If that fails, verify nonnegativity of $4(9E(EB_0-L)-10U B_0)$.
+\item For each negative coefficient $-m$ at exponent vector $k$, consume positive coefficients at $i,j$ with $i+j=2k$. Each unit consumed from both adds two units at $k$ by
+\[
+             t^i+t^j-2t^k=(\sqrt{t^i}-\sqrt{t^j})^2\ge0 .
+\]
+Keep the remaining positive credits separately so no contribution is used twice. The program fails if the entire deficit is not covered. Exponents use six base-eight digits and are checked individually at every midpoint.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Outcome&Count\\
+\midrule
+Direct test \eqref{fast}&1\,635\\
+Refined test \eqref{slow}&22\\
+Negative terms covered in $4B_0$&5\\
+Negative terms covered in the refined comparison&35\\
+Uncertified forms&0\\
+\bottomrule
+\end{tabular}
+\caption{Outcome of the certificate check over all reduced forms.}\label{tab:certificates}
+\end{table}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Every retained form satisfies Lemma~\ref{cert}. Thus six times a tree hull volume is bounded by $\sqrt F$ times the product of the three singular values of $B$, using the volume comparison from Section 5. The estimate extends by continuity. For $\sum_i l_i^2/t_i=3$ that product is at most one. Apply Lemma~\ref{tree}, minimize and use the path in Section 3. This proves both the volume formula and attainment.
+\end{proof}
+
+\section{Examples and verification boundary}
+\paragraph{Six unit segments.}
+One can write the maximizing steps without solving a minimization problem. For $j=0,\ldots,5$ take
+\[
+ a_j=\left(\frac{1}{\sqrt3},
+ \sqrt{\frac23}\cos\frac{j\pi}{3},
+ \sqrt{\frac23}\sin\frac{j\pi}{3}\right).
+\]
+Their first coordinates are positive and the transverse steps form a regular hexagon. This is Section 3 with a rotation about the first axis (Figure~\ref{fig:six}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[shift={(1.4,1.5)}]
+\foreach \j in {0,1,...,5}{
+ \pgfmathtruncatemacro{\n}{\j+1}
+ \coordinate (P\j) at ({60*\j-120}:1.06);
+}
+\foreach \j in {0,1,...,5}{
+ \pgfmathtruncatemacro{\n}{mod(\j+1,6)}
+ \draw[thick,jade,->,shorten >=2pt] (P\j)--(P\n);
+ \fill[navy] (P\j) circle (1.8pt);
+}
+\node[navy,font=\small] at (0,-1.5) {Transverse projection};
+\end{scope}
+\begin{scope}[shift={(4.3,1.4)}]
+\foreach \j in {0,...,6}{
+ \coordinate (v\j) at ({1.07*\j+0.37*cos(60*\j-120)},{1.05*sin(60*\j-120)+.1*\j});
+}
+\foreach \j in {1,...,5}{
+ \draw[navy!40] (v0)--(v\j)--(v6);
+}
+\draw[navy!40] (v0)--(v6);
+\foreach \j in {0,...,5}{
+ \pgfmathtruncatemacro{\n}{\j+1}
+ \draw[jade,very thick] (v\j)--(v\n);
+ \fill[navy] (v\j) circle (1.8pt);
+}
+\fill[navy] (v6) circle (1.8pt);
+\node[navy,font=\small] at (3,-1.4) {An oblique view of the path and its hull};
+\end{scope}
+\end{tikzpicture}
+\caption{Six unit segments: the transverse projection of the steps (left) and an oblique view of the maximizing path with its hull (right).}\label{fig:six}
+\end{figure}
+
+\paragraph{Unequal lengths.}
+The command \texttt{python3 -B checks/paths.py 1 2 3 4 5 6} returns an approximate path with volume $79.5749914994$ and the weights used in its construction. This illustration uses iteration for the stationary equations. Its convergence is unnecessary for the existence argument. The implementation compares the volume from the supporting triangles against the step determinants and the spectral formula.
+
+\paragraph{Verification boundary.}
+In \texttt{lean/GoriSix.lean}, \texttt{GoriSix.bound} proves the scalar implication in Lemma~\ref{cert} for the five normal coordinates. Other declarations verify the root comparison, the Pfaffian expansion, midpoint arithmetic and the frequency polynomial. The geometric normalization, path argument and finite certificate generator are outside Lean. A successful audit of these declarations establishes only the stated implications.
+
+\begin{thebibliography}{9}
+\bibitem{gori} M. Gori, \emph{On a Maximization Problem for the Convex Hull of Connected Systems of Segments}, J. Convex Analysis 14 (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\bibitem{kurz} S. Kurz, \emph{Polyominoes with maximum convex hull. A diploma thesis and beyond}, \href{https://arxiv.org/abs/2612.18485v1}{arXiv:2612.18485v1}, 2026.
+\bibitem{nud} A. A. Nudel'man, \emph{Isoperimetric problems for the convex hulls of polygonal lines and curves in multidimensional spaces}, Math. USSR Sb. 25 (1975), 276--294. \href{https://doi.org/10.1070/SM1975v025n02ABEH002209}{doi:10.1070/SM1975v025n02ABEH002209}.
+\bibitem{hitchin} N. Hitchin, \emph{The geometry of three-forms in six and seven dimensions}, \href{https://arxiv.org/abs/math/0010054}{arXiv:math/0010054}, 2000.
+\bibitem{curve} C. Am\'endola, D. Lee and C. Meroni, \emph{Convex Hulls of Curves: Volumes and Signatures}, \href{https://arxiv.org/abs/2301.09405}{arXiv:2301.09405}, 2023.
+\bibitem{rs} C.~A. Rogers and G.~C. Shephard, \emph{Some extremal problems for convex bodies}, Mathematika 5 (1958), 93--102.
+\bibitem{shadow} G.~C. Shephard, \emph{Shadow systems of convex sets}, Israel J. Math. 2 (1964), 229--236.
+\end{thebibliography}
+\end{document}

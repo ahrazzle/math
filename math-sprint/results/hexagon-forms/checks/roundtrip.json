@@ -1,0 +1,27 @@
+{
+  "census": {
+    "through": 4096,
+    "totals": {
+      "discriminants": 1139,
+      "forms": 19250,
+      "imprimitive_forms": 2661,
+      "triples": 176364,
+      "sides": 1822
+    },
+    "fiber_size": {
+      "2": 24,
+      "3": 44,
+      "6": 29364
+    }
+  },
+  "seeds": {
+    "through": 120,
+    "ordered_pairs": 17074
+  },
+  "hexagons": {
+    "half_perimeter_limit": 32,
+    "parameter_pairs": 297,
+    "quadruples": 3735
+  },
+  "prime_lifts": 305
+}

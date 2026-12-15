@@ -1,0 +1,20 @@
+{
+  "geometry": {
+    "boundaries_4": 35,
+    "boundaries_5": 210,
+    "boundaries_6": 1365,
+    "boundaries_7": 5712,
+    "nonternary": 908,
+    "pairs": 80542,
+    "sign_extensions": 9624,
+    "symmetry_classes": 1657,
+    "trees": 11
+  },
+  "polynomials": {
+    "direct": 1635,
+    "negative_B_terms": 5,
+    "negative_R_terms": 35,
+    "refined": 22
+  },
+  "sha256": "2b8d14c482c34e89543ca7f86e0171ad3b6b8ded7caff81321c830fd864b89ad"
+}

@@ -1,0 +1,18 @@
+{
+  "base": {
+    "begin": 14,
+    "end": 161,
+    "max_q": 21,
+    "doubled": [
+      31,
+      55,
+      67,
+      85,
+      100,
+      139
+    ]
+  },
+  "doubled_to_10000": 416,
+  "short_angles": 119133,
+  "capped_triangles": 33431
+}

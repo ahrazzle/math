@@ -1,0 +1,400 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The hull of seven equal segments in three and four dimensions},pdfauthor={Shishir Pai}}
+% Colours used only inside the figure.
+\definecolor{navy}{HTML}{173955}
+\definecolor{jade}{HTML}{00796D}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sq}{[0,1]^2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\com}{\operatorname{comass}}
+\newcommand{\e}{\mathrm e}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{The convex hull of seven equal segments\\in three and four dimensions}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We find the largest possible volume of the convex hull of seven unit segments with connected union. We give a computer-assisted proof, including an explicit range of unequal lengths. The optimizer is a polygonal path. The comparison with all connected configurations uses a finite list of hull boundaries, bounds from tetrahedron signs, and elementary estimates on angles between three-planes.
+\end{abstract}
+
+\section{Statement}
+Let $M(l)$ be the largest volume of the convex hull of a connected union of seven segments in $\R^3$ with given lengths $l_i>0$. Segments may meet at interior points. Let $G=(\prod l_i)^{1/7}$ and $R=(\sum l_i^2/7)^{1/2}$. Define
+\[
+ P(l)=\min_{\substack{t_i>0\\\sum l_i^2/t_i=3}}\sqrt{\sum t_i}\,\sigma(t),
+ \qquad \sum_{i=1}^7\arctan\frac{t_i}{\sigma(t)}=\pi,\quad \sigma(t)>0 .
+\]
+
+\begin{theorem}\label{main}
+For all such lengths,
+\[
+ P(l)\le 6M(l)\le \max\left\{P(l),\sqrt{30}\left(\frac{7R^2}{3}\right)^{3/2}\right\}.
+\]
+If $P(l)$ is at least the second term, in particular whenever $503G^6\ge500R^6$, a maximizing arrangement is an injective nonnegative convex polygonal path with the lengths in any prescribed order. In particular
+\[
+ M(1,\ldots,1)=\frac{49}{18\sqrt3}\cot\frac{\pi}{7}=3.2636182876\ldots
+\]
+\end{theorem}
+
+This addresses part of Gori's Problem 1.1 and Conjecture 1.9 \cite[p.~53]{gori} in the open range of Kurz \cite[Part II, \S II.4]{kurz}. The path problem has a long history, including Nudel'man \cite{nud}. Here the crucial step is bounding all other systems. Sections 10--12 give an analogous result in dimension four, with unit maximum $49\sqrt7\cot(\pi/7)/384$. Seven unrestricted lengths remain unresolved. Sections 2--4 repeat the common geometric argument of our six-segment draft for completeness.
+
+\paragraph{Status.} AI-generated research draft awaiting independent review. The finite proof uses integer arithmetic. Only selected scalar steps have been formalized in Lean.
+
+
+\section{The path bound in three dimensions}
+This section and the construction in Section 3 work for any $n\ge3$. For $t_j>0$ write $T=\sum_jt_j$. Let $\sigma>0$ be the unique root of
+\begin{equation}\label{phase}
+             \sum_j\arctan(t_j/\sigma)=\pi.
+\end{equation}
+The sum decreases continuously from $n\pi/2$ to zero. Write $F_n=T\sigma^2$.
+
+Let $a_j\in\R^3$ be the step vectors and put $B=[a_j/\sqrt{t_j}]_{j=1}^n$. If $\sum_j\|a_j\|^2/t_j=3$, the product of the three singular values of $B$ is at most one by AM--GM. The signed determinant sum
+\[
+     \sum_{i<j<k}\det(a_i,a_j,a_k)
+\]
+is the value on the three rows of $B$ of the form $\Omega$ with coefficients $\sqrt{t_i t_j t_k}$ in increasing order. It is bounded by the \emph{comass} of $\Omega$, the largest absolute evaluation on an orthonormal triple. This follows by orthogonalizing the rows, with the rank-deficient case immediate. We will show this comass is $\sqrt{F_n}$.
+
+\paragraph{Compression to a plane.}
+Set $r_j=\sqrt{t_j}$ and let $K$ be the skew matrix with entries $r_i r_j$ above the diagonal. As a three-form $\Omega=r^\flat\wedge K$, with $K(u,v)=u^\top K v$. Thus its comass is $\sqrt T$ times the norm of $K$ compressed to $r^\perp$. Indeed one can choose two vectors of any orthonormal triple's span perpendicular to $r$. Equality follows by taking $r/\sqrt T$ and a maximizing pair.
+
+For a positive frequency $\tau$ let $z_j=r_j x_j$ satisfy $r^\top z=0$ and $Kz=i\tau z+c r$. Define
+\[
+ H_j=\sum_{k>j}t_kx_k-\sum_{k\le j}t_kx_k-c .
+\]
+Then $H_0=H_n=-c$ and
+\[
+ (i\tau+t_j)x_j=H_{j-1},\qquad
+ H_j=\frac{i\tau-t_j}{i\tau+t_j}H_{j-1}.
+\]
+A nonzero solution requires $H_0\ne0$. Conversely start at $H_0=1$. Returning to one gives $\sum_j t_jx_j=0$ by telescoping, hence the eigenvector equation with $c=-1$. Each ratio has argument $2\arctan(t_j/\tau)$. By the spectral theorem for skew matrices the norm is the largest positive frequency, precisely $\sigma$.
+
+\section{A path attaining the minimum}
+For fixed lengths minimize $F_n(t)$ on $\sum_jl_j^2/t_j=3$. Since each $t_j\ge l_j^2/3$, approaching infinity in any coordinate forces $F_n$ to diverge by testing $\Omega$ on a coordinate triple containing that index. A minimizer therefore exists.
+
+\paragraph{Building the steps.}
+Use the recursion of Section 2 at $\tau=\sigma$ with $H_0=1$, normalizing $z$ afterwards to norm one. Its real and imaginary parts are orthogonal with equal norm since $z^\top z=0$ by skew symmetry and $z^\top r=0$. Take as rows of $B$ the vectors $r^\top/\sqrt T$, $\sqrt2\,\Re z^\top$, $\sqrt2\,\Im z^\top$. They form an orthonormal triple. The compression gives $\Omega(B)=\sqrt{F_n}$. For the squared column norms,
+\[
+ p_j=\frac{t_j}{T}+\frac{2t_j/(\sigma^2+t_j^2)}{\sum_k t_k/(\sigma^2+t_k^2)}
+       =\frac{\partial\log F_n}{\partial\log t_j}.
+\]
+The first equality uses $|H_j|=1$. The second follows by implicit differentiation of \eqref{phase}. At the minimum, Lagrange multipliers in $\log t_j$ give $p_j=\lambda l_j^2/t_j$, with $\lambda=1$ by summing. Thus $a_j=\sqrt{t_j}B_{\cdot j}$ has length $l_j$.
+
+\paragraph{Order and volume.}
+Before normalization $x_j=(H_{j-1}+H_j)/(2i\sigma)$. The points $H_0,\ldots,H_{n-1}$ run once counterclockwise around the unit circle. Their consecutive chord midpoints are in strictly convex position in this order, each on its own exposed edge of the inscribed polygon. Dividing each $a_j$ by its positive first component gives a point with first coordinate one and remaining coordinates a common rotation and scaling of these midpoints. Hence all increasing step determinants are positive.
+
+Write $v_0=0$, $v_j=\sum_{i\le j}a_i$. The path is injective by the first coordinate. Every increasing quadruple of vertices has positive oriented volume by expanding the determinant of its three successive differences. This gives Gori's nonnegative convexity criterion \cite[eq.~(3)]{gori}. A facet avoiding $v_0$ has vertices $v_i,v_{i+1},v_n$ for $1\le i\le n-2$, as moving the fourth index past a facet vertex reverses sign. Conversely each such triangle is a facet. Coning these triangles to $v_0$ counts each increasing step triple once, with middle index $i+1$. Thus six times the volume is $\sqrt{F_n}$. See also \cite{curve} for signed path volume formulas.
+
+For common length $l$, the constant choice $t_j=nl^2/3$ already has the required column norms. The resulting volume is $n^2 l^3\cot(\pi/n)/(18\sqrt3)$.
+\section{From segment systems to volume forms}
+Return to seven segments.
+\begin{lemma}\label{tree}
+For any prescribed step directions and lengths, the largest hull volume among connected arrangements can be attained by a realization of an abstract tree whose edges are the given segments.
+\end{lemma}
+\begin{proof}
+Take a spanning tree in the intersection graph of segments and mark a point of contact for each chosen adjacency. The positions are determined up to translation by the two contact parameters, in $[0,1]$, for each adjacency. Varying just one parameter translates one part of the arrangement parallel to a fixed line, keeping the other part fixed. Each fiber of the common hull parallel to that line has upper endpoint convex in the parameter and lower endpoint concave. Indeed the domain of the fiber is fixed, and the allowable convex combinations of the segment endpoints over a fixed projected point are independent of the parameter. The extremal heights are the maximum and minimum of affine functions. Integrate the lengths of the fibers. Volume is convex (this is the shadow-system convexity of Rogers and Shephard \cite{rs} and Shephard \cite{shadow}) and one endpoint of the parameter interval is at least as good. Do this for every parameter, allowing new intersections. Now each segment after the first can be adjoined at a single prescribed endpoint of the earlier tree, giving an abstract tree even if geometric vertices coincide.
+\end{proof}
+
+\paragraph{The form of a tree.}
+Root such a tree, label the eight vertices $0,\ldots,7$ and orient the edges away from the root. Write $p_v\in\{0,1\}^7$ for the indicator of the edge path from the root. The vertex position is $A p_v$ with $A=[a_1\ \cdots\ a_7]$. Work in general position, so every vertex quadruple has nonzero affine determinant. This is dense since the eight path vectors are affinely independent. The bounds below extend by continuity as explained at the end of this section.
+
+For the outward oriented triangles $(i,j,k)$ of the hull boundary set
+\[
+                      C=\sum_{(i,j,k)}p_i\wedge p_j\wedge p_k.
+\]
+We identify coordinate vectors and covectors. By signed tetrahedron volumes, $C$ on the rows of $A$ gives six times the volume, even if some labelled points are interior.
+
+\paragraph{Two possible bounds.}
+If $C$ has all coefficients one up to global sign, Section 2 gives $|C(A)|\le P(l)$, writing $C(A)$ for evaluation on the rows. Otherwise we will find a form $C'$ such that
+\[
+             C(A)\le C'(A),\qquad \com(C')^2\le30 .
+\]
+Then $C'(A)\le \sqrt{30}(\sum l_j^2/3)^{3/2}$ by AM--GM on the squared singular values of $A$. Both alternatives extend to limits by passing to a subsequence with fixed boundary. In the ordered case simply apply Section 2 at the limit. In the other case the right side is continuous in the lengths. This argument permits perturbations that change lengths.
+
+\section{The list of boundaries}
+\paragraph{Trees.}
+Starting with one vertex, adjoin leaves at all possible vertices, keeping one copy of each tree up to isomorphism. Every tree arises since one can delete a leaf. To test equivalence, enclose the sorted list of the rooted codes of the children in parentheses and take the smallest resulting code over all roots. Equality of rooted codes means rooted isomorphism by induction. We obtain 23 trees. On a path take its endpoint as root and enumerate vertices and edges along it. The edge lengths may always be permuted since the comparison values are symmetric.
+
+\paragraph{Surfaces.}
+Begin with all tetrahedron boundaries using labels in $\{0,\ldots,7\}$. At each step insert any unused label in a face, joining it to the three corners, or subdivide an edge, also joining the new vertex to both opposite corners. Maintain coherent orientation. Identify the two global signs by taking the lexicographically least sorted triangle to have positive coefficient. A reflection of the physical embedding allows this choice.
+
+These operations suffice. For a triangulated sphere on $5\le m\le8$ vertices the average degree is $6-12/m<5$. Remove a vertex of degree three or four. For degree three fill its triangular link, which was not itself a face since the entire sphere would then be a tetrahedron. For degree four add a missing diagonal and fill both triangles. Such a diagonal exists by nonplanarity of $K_5$. These operations invert the insertions above.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Boundary vertices &4&5&6&7&8\\
+\midrule
+Labelled boundaries &70&560&5,460&45,696&223,440\\
+\bottomrule
+\end{tabular}
+\caption{Labelled boundaries by number of boundary vertices in three dimensions.}\label{tab:surfaces}
+\end{table}
+
+\paragraph{First estimate.}
+For increasing edge triples $I$ put $N=\sum_I C_I^2$. This bounds the squared comass by Cauchy--Schwarz since an orthonormal triple gives a unit exterior vector. Of $6{,}330{,}198$ pairs of trees and boundaries, only $1{,}985$ have $N>30$. We split these as follows.
+\begin{itemize}
+\item Some $|C_I|>1$ in $1{,}955$ cases. We add one or two tetrahedron determinants, exploiting signs forced by the boundary.
+\item In the other 30 cases, one is the ordered form itself. For the remaining 29 we bound the comass directly, by estimating the angle from a carefully chosen plane.
+\end{itemize}
+
+\section{Certificates from tetrahedron signs}
+For each increasing vertex quadruple $q=(i,j,k,l)$ define
+\[
+ h_q=(p_j-p_i)\wedge(p_k-p_i)\wedge(p_l-p_i),
+ \qquad s_q=\sgn h_q(A),\quad b_q=\langle C,h_q\rangle,\quad w_q=\|h_q\|^2 .
+\]
+Use the Euclidean inner product on exterior coordinates. Each $w_q>0$ by affine independence. Write $[ijkl]=h_q(A)$ and extend by alternation. All signs are strict in general position. If $(j,k,l)$ is an outward oriented facet, $[ijkl]>0$ for every other $i$. Moreover the identity
+\[
+ [ijab][ijcd]+[ijac][ijdb]+[ijad][ijbc]=0
+\]
+holds for any six distinct labels, by taking the planar determinant relation in the quotient by the direction of the line $ij$ after translating $i$ to zero.
+
+\paragraph{One correction.}
+Adding a multiple of $h_q$ with sign $s_q$ increases the evaluation. For $b_q^2\ge (N-30)w_q$ the form $C-(b_q/w_q)h_q$ has squared norm $N-b_q^2/w_q\le30$. Thus to avoid such an upper certificate one must have $s_q=\sgn b_q$.
+
+\paragraph{Two corrections.}
+For two such determinant forms $h_i,h_j$, indexed here by quadruples, write $r=\langle h_i,h_j\rangle$ and $D=w_iw_j-r^2$. For $D>0$ take
+\[
+ u=rb_j-w_j b_i,\qquad v=rb_i-w_i b_j,\qquad C'=C+(u h_i+v h_j)/D .
+\]
+This is orthogonal projection off the two forms. Its squared norm is $N+(ub_i+vb_j)/D$. If $uv\ne0$ and $-ub_i-vb_j\ge(N-30)D$, a failure of the certificate rules out the pair of signs $(s_i,s_j)=(\sgn u,\sgn v)$.
+
+\paragraph{How a contradiction is checked.}
+Start with the facet requirements and the signs necessary to avoid all single corrections. In each three-term relation the three products cannot all have the same sign. When two agree and one factor in the third product is known, infer the remaining sign. For a forbidden pair one matching sign forces the other to differ. Iterate until a contradiction occurs or no new sign is assigned. Each inference is necessary, even when some lists of signs have no geometric realization.
+
+The facet requirements alone contradict avoidance in 1,340 cases, and the three-term relations dispose of 614 more. The last case has $N=49$ and its tree is a path. Including the forbidden pairs gives a contradiction here as well. Hence some permitted correction always works for this group.
+
+\section{Certificates from a reference plane}
+Fix a three-plane $U\subset\R^7$ and decompose $C$ orthogonally according to the number of factors in $U^\perp$. Let $a$ be the norm of the component with zero such factors, $s$ the norm with one, and $b$ the combined norm with two or three. Thus $N=a^2+s^2+b^2$.
+
+\begin{lemma}\label{plane}
+If $a\le 5.47$, $s\le 0.007$ and $\sqrt3\, b\le 5.47$, then $\com(C)^2<30$.
+\end{lemma}
+\begin{proof}
+Let $X$ be any unit simple three-vector. By singular value decomposition of projection onto $U$ its plane has an orthonormal basis
+\[
+             c_i e_i+d_i f_i,\qquad e_i\in U,\quad f_i\in U^\perp,\quad i=1,2,3 ,
+\]
+where the two triples are orthonormal and $c_i,d_i\ge0$, $c_i^2+d_i^2=1$. Write $z=c_1c_2c_3$. In the corresponding decomposition of $X$ the first component has norm $z$, and the one-normal component has norm at most one. The squared norm of the last two components together is at most
+\[
+     \sum_{i<j}d_i^2d_j^2\le 3(1-z)^2 .
+\]
+Indeed the sum counts the three-normal contribution three times and the two-normal terms once. Also $d_i d_j\le1-c_i c_j\le1-z$ by Cauchy--Schwarz. Thus
+\[
+ |C(X)|\le az+s+\sqrt3\,b(1-z)\le 5.477<\sqrt{30}.
+\]
+\end{proof}
+
+\paragraph{Integer test.}
+Take nonzero mutually orthogonal integer rows $x_0,x_1,x_2$ spanning $U$. With indices modulo three write
+\[
+ D=\prod_i\|x_i\|^2,\qquad t=C(x_0,x_1,x_2),\qquad v_i=C(\,\cdot\,,x_{i+1},x_{i+2}).
+\]
+Then
+\[
+ Da^2=t^2,\quad Ds^2=\sum_i\|x_i\|^2\|v_i\|^2-3t^2,\quad Db^2=DN-Da^2-Ds^2 .
+\]
+To see the middle identity normalize the rows. Each contraction then counts the zero-normal component once and a distinct part of the one-normal component. Clearing denominators gives the formula. The lemma's three tests are now integer comparisons.
+
+\paragraph{Finding the planes.}
+Initialize the rows by the constant vector and rounded samples of cosine and sine on the regular heptagon. Orthogonalize over the integers and try the test. If necessary repeat using rounded and rescaled versions of $t x_i+\|x_i\|^2 v_i$. This heuristic succeeds in every required case. Only the exact tests on the resulting planes matter.
+
+\section{Putting the bounds together}
+The finite check in Sections 5--7 proves the dichotomy at the end of Section 4. Combining it with the reduction to a tree proves the upper bound of Theorem \ref{main}. The lower bound is Section 3. In particular the path is optimal as soon as $P(l)\ge\sqrt{30}(7R^2/3)^{3/2}$.
+
+\paragraph{A sufficient condition involving only the lengths.}
+Let $d_j$ be the unit steps from Section 3 for seven equal lengths, explicitly
+\[
+ d_j=\left(1/\sqrt3,\sqrt{2/3}\cos(2\pi j/7),\sqrt{2/3}\sin(2\pi j/7)\right).
+\]
+Set $c_I=\det(d_i,d_j,d_k)>0$ for $I=\{i<j<k\}$ and $X=7\cot^2(\pi/7)$. Cyclic shifts preserve $c_I$, since they act by a rotation followed at most by a cyclic reordering of a triple. Therefore every index occurs with the same total weight in $\sum c_I$. Section 2 applied to $l_j d_j$, followed by weighted AM--GM, gives
+\[
+ P(l)\ge \sum_I c_I\prod_{j\in I}l_j
+        \ge G^3\sum_I c_I=G^3 (7/3)^{3/2}\sqrt X .
+\]
+The last equality uses Section 3. Now $X$ is the largest root of $f(x)=x^3-35x^2+147x-49$ by taking the imaginary part of $(\cot(k\pi/7)+i)^7$ for $k=1,2,3$. Since $f(1509/50)<0$, $X>1509/50$. Thus $503G^6\ge500R^6$ implies $XG^6\ge30R^6$, as required. This proves Theorem \ref{main}.
+
+\paragraph{Reproduction.}
+From the result directory run
+\begin{verbatim}
+python3 -B checks/seven.py
+\end{verbatim}
+The script compiles \texttt{checks/boundaries.cpp} with g++ in C++17 mode. Vertex paths use seven bits. Oriented triangles are signed octal triples in increasing label order. The program generates all boundaries and trees, and emits every pair with $N>30$ together with all its coefficients. The largest absolute summand of a coefficient is at most six and there are at most twelve triangles, well within the integer range. The Python script independently recomputes those emitted coefficients, conducts the sign tests and verifies the plane estimates. It fails on any unresolved case. The full expected counts are in \texttt{checks/seven.json}.
+
+\paragraph{Verification boundary.}
+The Lean file \texttt{GoriSeven.lean} treats the scalar algebra of the corrections, principal sines, Lemma \ref{plane} and the last rational comparison. The finite generation, link to the computed data, geometry, and spectral arguments require human review. The optional numerical script \texttt{checks/paths.py} is independent of the proof.
+
+\section{A hand check of the two-correction case}
+Label the vertices consecutively along the path. Suppressing commas, the oriented boundary of the $N=49$ case is
+\[
+\begin{array}{rrrrrr}
++013 & -016 & +024 & -027 & +035 & +046\\
++057 & -137 & +167 & -247 & -357 & -467 .
+\end{array}
+\]
+Direct summation of the face wedges using $p_j=e_1+\dots+e_j$ gives seven entries of $-2$, twenty-one of $-1$ and seven zeros. Write $q$ for $[q]$ in Table~\ref{tab:signs}. Facet orientation gives the signs listed there.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll}
+\toprule
+Positive & $0123,\ 0127$\\
+Negative & $0124,\ 0137,\ 0134,\ 0157,\ 0135,\ 0246,\ 0126,\ 0245$\\
+\bottomrule
+\end{tabular}
+\caption{Tetrahedron signs forced by facet orientation.}\label{tab:signs}
+\end{table}
+
+For example $[2013]>0$ since $013$ is a positive facet. The three relations
+\begin{align*}
+[0123][0147]-[0124][0137]+[0127][0134]&=0,\\
+[0123][0157]-[0125][0137]+[0127][0135]&=0,\\
+-[0124][0256]+[0125][0246]-[0126][0245]&=0
+\end{align*}
+force $[0147]>0$, $[0125]>0$ and then $[0256]>0$. Now take $i=0147$, $j=0256$. In increasing edge coordinates $h_i$ is the indicator of triples with one index in each block $\{1\},\{2,3,4\},\{5,6,7\}$. For $h_j$ the blocks are $\{1,2\},\{3,4,5\},\{6\}$. Thus
+\[
+ (w_i,w_j,r)=(9,6,2),\qquad (b_i,b_j)=(-11,-9).
+\]
+The improving form $C'=C+(48h_i+59h_j)/50$ has
+\[
+           \|C'\|^2=49-(48\cdot11+59\cdot 9)/50=1391/50<30.
+\]
+This example illustrates why bounding the initial norm alone is insufficient even when the tree is a path.
+
+
+\section{Seven segments in four dimensions}
+There is another case in which the estimate of Section 7 applies. Let $M_4(l)$ denote the corresponding maximal four-volume for seven connected segments in $\R^4$. Write $t^{-1}=(1/t_i)_i$ and use the function $F_7$ of Section 2. Set
+\[
+             P_4(l)=\min_{\substack{t_i>0\\ \sum l_i^2/t_i=4}}
+                    \sqrt{\bigg(\prod_i t_i\bigg) F_7(t^{-1})}.
+\]
+\begin{theorem}\label{four}
+For any positive lengths,
+\[
+ P_4(l)\le24M_4(l)\le\max\{P_4(l),\sqrt{30}(7R^2/4)^2\}.
+\]
+If $P_4(l)\ge\sqrt{30}(7R^2/4)^2$, in particular if $503G^8\ge500R^8$, an injective nonnegative convex path is optimal in any prescribed order. In particular
+\[
+ M_4(1,\dots,1)=\frac{49\sqrt7}{384}\cot\frac{\pi}{7}=0.7010520863\ldots
+\]
+\end{theorem}
+
+\paragraph{The path value.}
+On four rows of a $4\times7$ matrix consider the form with coefficients $\sqrt{\prod_{i\in I}t_i}$ on increasing four-subsets $I$. Hodge duality preserves comass by taking complementary orthonormal frames. On a three-subset $J$ the resulting coefficient is the complementary coefficient times the sign of the permutation $(J^c,J)$. This sign is constant times $(-1)^{\sum_{j\in J} j}$. Alternating the coordinate signs therefore gives the weighted form of Section 2 for weights $1/t_i$, scaled by $\sqrt{\prod_i t_i}$, up to overall sign. This proves the claimed expression for the comass. The trace normalization and compactness argument of Sections 2--3 apply with four rows.
+
+Take the complementary orthonormal frame to the three rows of Section 3 at weights $1/t_i$, after alternating signs. Its increasing four-minors are all strictly positive upon choosing orientation, by the same complementary-minor rule. The squared column norms are $1-p_j(t^{-1})$, exactly the logarithmic derivatives of $(\prod_i t_i)F_7(t^{-1})$. At the minimum they equal $l_j^2/t_j$ by the same multiplier argument. Multiplying column $j$ by $\sqrt{t_j}$ gives steps of the required lengths.
+
+All increasing five-tuples of path vertices have positive determinant. The path is injective since $x\mapsto\det(a_1,a_2,a_3,x)$ is positive on the last four steps and can be perturbed to be positive on the first three as well. A facet avoiding the initial vertex has indices $i,i+1,j,j+1$ by the sign test of Section 3. Coning these facets counts every step four-minor once, with second and fourth indices $i+1,j+1$. This proves the lower bound.
+
+\section{Four-dimensional boundary enumeration}
+We explain the construction in \texttt{checks/gale.cpp}. As in Section 4 reduce to endpoint trees and work in general position. The $5\times 8$ matrix of vertices with a top row of ones has rank five and all its maximal minors are nonzero. Let $g_0,\ldots,g_7$ be the columns of any three-row basis of its kernel. For each ordered five-tuple the sign of its affine determinant equals, up to one common factor, the complementary triple sign times the permutation sign of the five-tuple followed by that triple. This is again Hodge duality on row spaces, after orthonormalizing. In particular every triple of $g$'s is independent.
+
+\paragraph{Generating the triple signs.}
+Change basis to make $g_7=(0,0,1)$. After a generic choice of first coordinate, column rescalings of either sign on the first seven columns, and relabelling, take $g_i=(1,x_i,y_i)$ with $x_0<\dots<x_6$. Restore the discarded signs after the following enumeration. Increasing triples ending in 7 are positive. For $a<b<c<d<7$ the signs on
+\[
+                  abc,\quad abd,\quad acd,\quad bcd
+\]
+change at most once. Indeed, for horizontal gaps $p,q,r$ and consecutive slopes $u,v,w$, put $A=v-u$, $B=w-v$. These signs are those of
+\[
+      A,\quad A+\frac{r}{q+r}B,\quad \frac{p}{p+q}A+B,\quad B.
+\]
+The positive coefficients move monotonically from the first direction to the second. Assign signs to the 35 triples in order of largest index, testing this rule whenever a quadruple becomes complete. The search retains 24,698 lists. Using necessary conditions can include extra lists, which is harmless provided all pass the comparison.
+
+\paragraph{From signs to facets.}
+Restore all $2^7$ choices of column signs. For an increasing four-tuple $F$ test the signs of $[v,F]$ for $v$ in its complement $Q$. Exactly when these agree, $F$ is a supporting facet, oriented by the common sign. If $\epsilon_j$ denotes a restored sign, each initial sign for $v$ changes by $(\prod_{j\in Q}\epsilon_j)\epsilon_v$. Thus only two opposite patterns on $Q$ can make all four agree. The implementation distributes the facet to those patterns with all free bits filled in.
+
+Keep configurations for which every label is absent from some facet. This is necessary since no point can lie on every facet of a full-dimensional bounded polytope. Reduce by global sign and close under the seven adjacent transpositions of labels, updating the orientations. This restores all labellings. The program checks cancellation of the oriented boundaries of the facets; this proves coherent orientation only. Coverage of the facet lists is backed by the randomized stress test \texttt{checks/stress4.py}, which is not part of the root verifier. The counts are
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrr}\toprule
+Boundary vertices & 5&6&7&8\\\midrule
+Labelled boundaries &56&700&17,160&519,897\\\bottomrule\end{tabular}
+\caption{Labelled boundaries by number of boundary vertices in four dimensions.}\label{tab:gale}
+\end{table}
+
+\section{The four-dimensional comparison}
+For each of the same 23 trees let $C$ be the sum of oriented exterior products of the four path vectors of every facet. On the rows of the edge matrix $A$ its value is $24$ times the volume. As before, $N=\sum_I C_I^2$ bounds the squared comass. For $N>30$ apply the following tests.
+\begin{enumerate}
+\item If some coefficient has magnitude greater than one, use Section 6 with five-point affine brackets and four-fold products of differences. In the three-term relation fix a triple instead of a pair, leaving the same planar identity. The single-correction test suffices in all these cases.
+\item For coefficients in $\{-1,0,1\}$ use the complementary triples as in Section 10. After alternating coordinate signs the triple coefficient at $J$ is simply $C_{J^c}$, up to global sign. For a constant list use the path bound. For every other list apply the exact plane test of Section 7.
+\end{enumerate}
+Run \texttt{python3 -B checks/seven4.py}. This regenerates the finite list, recomputes all large forms in Python and checks the comparisons above. The expected counts in \texttt{checks/seven4.json} are summarized here.
+\begin{table}[ht]
+\centering
+\begin{tabular}{lr}\toprule
+Test & Number of pairs\\\midrule
+$N\le30$ &12,369,574\\
+Single correction from a facet &36\\
+Single correction using the signs of products &14\\
+Plane test on the dual &74\\
+Ordered form &1\\\midrule
+Total &12,369,699\\\bottomrule
+\end{tabular}
+\caption{Cases of the four-dimensional comparison by the test that settles them.}\label{tab:tests}
+\end{table}
+
+\begin{proof}[Conclusion of Theorem \ref{four}]
+The ordered form is bounded by $P_4(l)$ by Section 10. Every other case gives the bound $\sqrt{30}(7R^2/4)^2$ by AM--GM on the four squared singular values. Pass to limits as in Section 4.
+
+For equal unit lengths take $t_i=7/4$ since the complementary frame has constant squared column norms $4/7$. Its increasing four-minors are invariant under cyclic shift of the underlying index sets, being proportional to the positive complementary three-minors of Section 8. The resulting unit path gives $P_4(1,\ldots,1)=(7/4)^2\sqrt X$. Rescale each step by $l_i$ and use weighted AM--GM as in Section 8. Thus $P_4(l)\ge G^4(7/4)^2\sqrt X$. Using $X>1509/50$ proves the stated sufficient condition and the equal-length formula.
+\end{proof}
+
+The formal verification boundary in Section 8 applies here as well. In particular the enumeration by complementary minors has not been formalized.
+
+
+\section{Explicit unit steps}
+The three-dimensional path of Section 8 and the four-dimensional path of Section 10 are complementary pieces of one orthogonal matrix. Put $\theta_j=2\pi j/7$ for $j=0,\ldots,6$. Take the four-dimensional steps
+\[
+   d_j=\frac{(-1)^j}{\sqrt2}
+   \big(\cos 2\theta_j,\sin 2\theta_j,\cos 3\theta_j,\sin 3\theta_j\big).
+\]
+Reflect one coordinate if necessary to make the increasing minors positive. To see the complementarity, first omit the alternating signs. The constant row, and the cosine and sine rows of frequencies one, two and three, are orthogonal by summing seventh roots of unity. Rescale each row to unit length. Frequencies two and three give the four rows complementary to the first three. Alternating the coordinate signs and scaling the columns to length one gives the stated formula. The sign change can be applied on either side of the orthogonal decomposition.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\foreach \m/\dx in {1/0,2/4,3/8}{
+ \begin{scope}[shift={(\dx,0)}]
+  \draw[gray!40] (0,0) circle (1.23);
+  \foreach \j in {0,...,6}{
+   \coordinate (P\j) at ({90+\m*360*\j/7}:1.23);
+  }
+  \foreach \j in {0,...,6}{
+   \pgfmathtruncatemacro{\n}{mod(\j+1,7)}
+   \draw[thick,jade,->,shorten >=2pt] (P\j)--(P\n);
+   \fill[navy] (P\j) circle (1.8pt);
+  }
+  \node[navy] at (0,-1.65) {\small Frequency \m};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{Order of the seven samples on a circle for frequencies 1, 2 and 3.}\label{fig:freq}
+\end{figure}
+The diagrams show the order of the samples on each circle before the sign changes. They are diagrams of the step directions. For a numerical cross-check run \texttt{python3 -B checks/unit4.py}. It checks all 35 increasing step determinants, tests all four-subsets for support, finds 20 tetrahedral facets, and measures the volume by coning them to vertex zero. This check is separate from the exact comparison.
+
+
+\begin{thebibliography}{9}
+\bibitem{gori} M. Gori, \emph{On a Maximization Problem for the Convex Hull of Connected Systems of Segments}, J. Convex Analysis 14 (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\bibitem{kurz} S. Kurz, \emph{Polyominoes with maximum convex hull. A diploma thesis and beyond}, \href{https://arxiv.org/abs/2612.18485v1}{arXiv:2612.18485v1}, 2026.
+\bibitem{nud} A. A. Nudel'man, \emph{Isoperimetric problems for the convex hulls of polygonal lines and curves in multidimensional spaces}, Math. USSR Sb. 25 (1975), 276--294. \href{https://doi.org/10.1070/SM1975v025n02ABEH002209}{doi:10.1070/SM1975v025n02ABEH002209}.
+\bibitem{curve} C. Am\'endola, D. Lee and C. Meroni, \emph{Convex Hulls of Curves: Volumes and Signatures}, \href{https://arxiv.org/abs/2301.09405}{arXiv:2301.09405}, 2023.
+\bibitem{rs} C.~A. Rogers and G.~C. Shephard, \emph{Some extremal problems for convex bodies}, Mathematika 5 (1958), 93--102.
+\bibitem{shadow} G.~C. Shephard, \emph{Shadow systems of convex sets}, Israel J. Math. 2 (1964), 229--236.
+\end{thebibliography}
+\end{document}

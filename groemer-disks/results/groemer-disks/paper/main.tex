@@ -1,0 +1,270 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Minimum convex hulls of unit disks},pdfauthor={Shishir Pai}}
+% Colours used only inside the figure.
+\definecolor{navy}{HTML}{173653}
+\definecolor{jade}{HTML}{00796D}
+\definecolor{clay}{HTML}{AE4927}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\al}{\alpha}
+\newcommand{\co}{\mathcal C}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{Minimum convex hulls of unit disks}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the lower bound and rigidity required by the conjecture of B\"or\"oczky and Ruzsa~\cite{br}, including the exceptional sizes. The proof charges angular errors to successive layers, then rounds every edge direction with one common shift. Lean checks these steps directly for arbitrary finite sets of centers.
+\end{abstract}
+
+\section{Objective and verified statements}\label{sec:objective}
+Take a finite set $S\subset\C$ of $n\ge2$ sites at mutual distances at least two. Use $[u,v]=u_1v_2-u_2v_1$ and the ordinary dot product. Let $W$ consist of all ordered pairs of distinct sites $p,q$ such that
+\[
+ [q-p,x-p]\ge0\quad(x\in S),\qquad S\cap(p,q)=\varnothing,
+\]
+where $(p,q)$ in the second formula denotes the open segment. Collinear sites split the hull into elementary sides. For a set on one line both orientations count. Put $B=|W|$ and
+\[
+ A=\tfrac12\sum_{(p,q)\in W}[p,q],\quad P=\sum_{(p,q)\in W}|q-p|,
+ \qquad \co(S)=A+P+\pi .
+\]
+For a polygon these are its shoelace area and perimeter. Adding the unit disk adds strips of total area $P$ and circular sectors of total area $\pi$. For a segment one gets a rectangle and two semicircles. This standard interpretation of $\co$ as the area of the convex hull of the disks lies outside the Lean statement.
+
+Write $\al=2-\sqrt3$, $F(n,k)=2\sqrt3(n-1)+\al k+\pi$ and
+\[
+ L=\lfloor\sqrt{12n-4}\rfloor-2,\quad
+ K=L+\mathbf1_{\{(L+3)^2+3-12n=9^j(3u+2)\text{ for some }j\ge1,\ u\ge0\}},
+\]
+with integer $j,u$. The proposed optimal value is $F(n,K)$.
+
+\begin{theorem}\label{thm:main}
+Every such $S$ satisfies $\co(S)\ge F(n,K)$. Equality holds exactly when $B=K$, $P=2K$ and there is a regular (lifted) triangulation as in Section~2 whose faces are equilateral of side two. For $n\ge3$, equality implies that these triangles tile the actual convex hull, with vertex set exactly $S$. For $n=2$ the centers must be distance two apart.
+\end{theorem}
+
+For $K=L$ the inequality and its equality case are Wegner's theorem~\cite{wegner}, see \cite[Theorem~1.1]{br}. The new content is the case $K=L+1$ and the uniform verified proof.
+
+\paragraph{Consequence.} \cite[Theorem~1.2]{br} gives attainment at exceptional sizes and \cite[Theorem~1.3]{br} at the other sizes. Section~\ref{sec:attainment} gives an independent construction from Dickson's theorem~\cite{dickson}. Hence the minimum is $F(n,K)$ and every minimizer is a Groemer packing of minimum perimeter. Conversely a Groemer packing of that perimeter attains this value by the triangle count. For $121$ disks the value is $74+203\sqrt3+\pi$.
+
+\paragraph{Verification.} See \lean{disk\_inequality}, \lean{geometric\_rigidity} and \lean{pair\_formula}. Lean also proves attainment through $10^6$ and reduces the general construction to a classical arithmetic theorem. Section~9 states precisely which results are external.
+
+\section{Choosing triangles and counting them}\label{sec:triangles}
+Choose heights $h$ near $h_0(x)=|x|^2$. For a prospective support through $p$ with slope $2c$, set
+\[
+ s_c(x)=h(x)-h(p)-2c\cdot(x-p).
+\]
+A link $pq$ admits $s_c\ge0$ on $S$ with $s_c(q)=0$. A cell $pqr$ has positive orientation and a common support with zero slack at all three sites. At $h_0$, $s_p(x)=|x-p|^2$. Keep these strict inequalities for $x\ne p$ and every strict exclusion of a fourth site by a plane through three noncollinear sites. These are finitely many open conditions. Avoid all equalities for such quadruples by changing one height at a time, retaining every inequality already secured. Each new forbidden equality is affine with nonzero coefficient in the fourth height.
+
+\paragraph{Local geometry.} On a link $pq$, tilt its support by subtracting $t[q-p,x-p]$ from its slack. If there is any site to the left, take the minimum slack divided by the positive determinant there. This gives a cell on the left. Two different left cells are impossible by comparing their supports and using genericity. Likewise a site with an uphill competitor has an uphill link, by tilting from its strict support. A supporting segment is a link exactly when no intermediate site lies on it. Indeed strict support at an intermediate site would place its height below the chord. Conversely the chord lies below all other heights on the line by strict support at the endpoints. Tilt it outward far enough to support the entire set. Finally a selected triangle has an empty open circumdisk at the original coordinates, since strict exclusions at $h_0$ were preserved.
+
+Choose each cell once up to cyclic rotation. The directed sides of all cells, together with the reversals of $W$, now list each directed link exactly once. Opposite directions cancel in the determinant sum, proving that $A$ equals the total cell area.
+
+\paragraph{The sweep count.} Choose a linear functional with distinct values on $S$. Among the ascending links from any nonmaximum site, order directions by slope in coordinates with this functional as the first coordinate. The last link is unique since an intermediate site prevents a longer collinear link. Each other ascending link starts a left cell whose third site is also higher. In fact no link can point strictly inside a sector of a cell at its initial site. Comparing its support with the cell support on the two bounding rays gives equality on both, violating genericity. Thus any higher ray to the left forces the next ray to be higher. Each cell is counted once at its unique minimum.
+
+With $T$ cells and $E$ unoriented links this gives $E=T+n-1$ and $2E=3T+B$. Hence
+\[
+ T+B+2=2n.
+\]
+Collinear inputs are included. See \lean{rim\_iff}, \lean{Complete.area}, \lean{Cell.no\_skip} and \lean{Complete.euler}.
+
+\section{Paying for angle errors}\label{sec:angles}
+Write $\beta=6\alpha/\pi\in(0,1)$ and $q=2-\beta$. For a triangle with sides $a,b,c\ge2$ and corresponding angles $X,Y,Z$, define
+\[
+ Q=\sum_{\rm cyc}\min(a^2/4,q)\cot X,\qquad
+ d=\max_{U\in\{X,Y,Z\}}|U-\pi/3|.
+\]
+\begin{lemma}\label{lem:local}
+We have $Q\ge\sqrt3+\beta d$. Equality requires an equilateral triangle of side two or a right isosceles triangle with legs two. Both attain it.
+\end{lemma}
+\begin{proof}
+Order $X\ge Y\ge Z$. We use $\cot Y+\cot Z=\sin X/(\sin Y\sin Z)\ge 2\tan(X/2)$, with equality only if $Y=Z$, and likewise for permutations. The uncapped sum $\sum (a^2/4)\cot X$ equals the area, by the cosine law.
+
+First suppose $a^2/4\ge q$. Both other cotangents are positive. Hence
+\[
+ Q\ge 2\tan(X/2)+q\cot X\ge 2+\beta(X-\pi/2)
+   =\sqrt3+\beta(X-\pi/3).
+\]
+The derivative after subtracting the tangent line at $\pi/2$ is
+$(\beta\cos^2 X-2\cos X)/\sin^2 X$, negative before $\pi/2$ and positive after it. Equality requires $X=\pi/2$, $Y=Z$ and $b=c=2$.
+
+If $u=\pi/3-Z>X-\pi/3$ we also need a lower bound at the other end. Then $Y>\pi/3$. Write $g(z)=2\tan(z/2)+\cot z$. For $0<z\le\pi/3$,
+\[
+ -g'(z)=\frac{2\cos z-1}{\sin^2 z}
+ =\frac{2\int_z^{\pi/3}\sin t\,dt}{\sin^2 z}\ge2(\pi/3-z).
+\]
+Thus $\sum\cot X\ge g(Z)\ge\sqrt3+u^2$. Also
+\[
+ Q-\sum\cot X\ge(1-\beta)(\pi/6-u).
+\]
+In fact if $X\le\pi/2$, use $\cot X\ge \pi/2-X\ge\pi/6-u$. If $X>\pi/2$, then $Z<\pi/6$, so $b/c=\sin Y/\sin Z>\sqrt3$. Both larger sides are capped and $\cot X+\cot Y>0$, giving a positive left side. Combining,
+\[
+ Q-\sqrt3-\beta u\ge u^2-u+\pi/6-\alpha>0,
+\]
+since $\pi/6-\alpha>1/4$.
+
+Finally if $a^2/4<q$, all angles are acute and $Q$ is the ordinary area. It is at least $2\sin X$, which lies above the chord from $\pi/3$ to $\pi/2$ of slope $\beta$, strictly at interior points. If $u>X-\pi/3$, both larger angles are at least $\pi/3$ and the sine law gives $Q\ge 2\sin X\sin Y/\sin Z\ge 3/(2\sin Z)\ge\sqrt3+u$. The last function of $Z$ before the inequality has derivative at most $-1$. This proves the lemma.
+\end{proof}
+
+\section{Trimming the exterior}\label{sec:trim}
+Start with $W$ in boundary order, constructed in Section~6. If an exposed directed side $pq$ of a cell $pqr$ faces an angle $X\ge\pi/2$ at $r$, remove that cell and replace $pq$ by $pr,rq$ (Figure~\ref{fig:trim}). The list of cell sides plus reversed boundary sides loses precisely the two directions of the link $pq$. Every site retains an incident link. A bridge is allowed to appear twice in the boundary, once in each direction. The process ends since each step removes one cell.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.05, every node/.style={font=\small}]
+\foreach \dx in {0,6}{
+\begin{scope}[shift={(\dx,0)}]
+\coordinate (a) at (0,1.5); \coordinate (b) at (4,1.5); \coordinate (c) at (2,1);
+\draw[fill=jade!8,draw=navy,thick] (a)--(1,-.5)--(3,-.5)--(b)--(c)--cycle;
+\draw[navy] (1,-.5)--(c)--(3,-.5);
+\ifnum\dx=0
+\draw[fill=clay!12,draw=clay,thick] (a)--(b)--(c)--cycle;
+\node[above] at (2,1.5) {remove edge $a$};
+\node[clay] at (2,1.28) {$X$};
+\else
+\draw[jade,very thick] (a)--(c)--(b);
+\node[above] at (2,1.5) {one more boundary step};
+\node[clay] at (2,1.29) {gap $X$};
+\fi
+\foreach \pt in {a,b,c}{\fill[navy] (\pt) circle(2pt);}
+\fill[navy] (1,-.5) circle(2pt) (3,-.5) circle(2pt);
+\end{scope}}
+\draw[->,navy,thick] (4.45,.7)--(5.55,.7);
+\end{tikzpicture}
+\caption{Trimming the exterior. The exposed side $a$ of a cell faces an angle $X\ge\pi/2$. Removing that cell replaces $a$ by the other two sides, one more boundary step.}\label{fig:trim}
+\end{figure}
+
+Write $b\ge B$ for the final number of steps, $P_*$ for their total length, $t$ for the remaining cell count, $H$ for the sum of $d$ from Lemma 1 over those cells and $\rho=\sum_{\rm removed}(\pi-X)$. Then $t+b+2=2n$. We claim
+\[
+ \co(S)\ge F(n,b)+(P_*-2b)+\beta(H+\rho).\tag{1}
+\]
+The inequality is strict if any cell was removed. To see this, let $a$ be the deleted edge length and $x,y$ the two replacement lengths. The cell area minus the perimeter increase equals
+\[
+ xy\left(\frac{\sin X}2-\frac{2(1+\cos X)}{a+x+y}\right)
+ \ \ge\ (2\sqrt2-2)\sin X\ >\ \beta(\pi-X).
+\]
+Use $a\ge2\sqrt2$, $x,y\ge2$, $1+\cos X\le\sin X$ and $\sin X\ge 2(\pi-X)/\pi$, with $4(\sqrt2-1)>6\alpha$.
+
+On the surviving cells the sum of the uncapped area formulas can only decrease on capping. Every paired edge has opposite angles summing to at most $\pi$ by the original empty circumdisk property. Thus its two cotangents have nonnegative sum. A one-sided edge has positive opposite cotangent by the stopping rule. Sum Lemma 1 and add back the removal costs to obtain (1).
+
+Since $P_*\ge2b$, equality at $F(n,k)$ for $k\le b$ requires $b=k$, no cuts, $P=2k$, and $H=0$. By Lemma 1 all faces are then equilateral of side two. Conversely these conditions imply equality by the count in Section 2. See \lean{Face.trim\_cost}, \lean{Reduced.estimate} and \lean{Reduced.lower}.
+
+\section{How to peel disconnected layers}\label{sec:peel}
+We show $L\le b+3H/\pi$. A layer has $N$ sites, $t$ retained cells and a list of $\ell$ boundary steps. These counts are local to this section. Cell sides and reversed boundary steps form a simple directed graph symmetric under reversal. Thus $2E=3t+\ell$ for $E$ unoriented edges. Use the integer
+\[
+ u=3N-3-E=\ell+3(\chi-1),\qquad \chi=N-(t+\ell)/2 .
+\]
+At the initial trimmed layer $u=b$. We maintain $\chi\ge c$ whenever the sites carry $c$ colors constant on edges. This holds initially by the sweep count and connectivity, since ascending links lead to the maximum site. Removing an exposed triangle preserves it. The omitted edge is replaced by a path, and $t+\ell$ stays fixed.
+
+\paragraph{Restriction.} For an arbitrary coloring with $j$ disagreeing undirected edges we have $c\le\chi+j$. Merge colors across a disagreement until none remain. Let $I$ consist of the nonisolated sites absent from the boundary. At every other site incident to a cell there is an original link missing from the outgoing cell sides, by the reversed boundary list. Cut the radial order at that ray. The last outgoing cell in this order has its returning side exposed. Otherwise the next cell would continue the fan. A cell cannot skip the cut ray by Section 2. Delete along that exposed edge until every cell lies in $I$. Each deletion touches a site off $I$, preserving all edges internal to $I$ and retaining the missing rays.
+
+Now restrict to $I$. Every remaining edge lost is a pair of opposite boundary steps. Extend any coloring on $I$ constant on edges by a distinct new color at each deleted site. The preceding disagreement bound gives exactly the required inequality for the restricted graph, even when it has isolated sites.
+
+\paragraph{Counting exterior sites.} Write $m=|I|$, $s=N-m$ and let $o$ count directed cell sides with both ends outside $I$, before any deletions. For $m>0$ we claim
+\[
+ s\le u,\qquad 6s\le4u+\ell+o. \tag{2}
+\]
+Let $d$ count isolated vertices and vertices of isolated pairs. Assign each a separate color and use one color for the rest, which include $I$. At most $d/2$ edges disagree, so $3d\le2(u-\ell)$. Let $v$ count distinct starting sites of boundary steps and $R$ count steps whose starting site occurs at least twice. Then $R\le2(\ell-v)$.
+
+We have $s\le d+v$ and $s\le d+o+2R$. Indeed a boundary step outside the cell sides has its reverse on the boundary. If neither endpoint starts twice, each has degree one. The fan argument would otherwise force another boundary incidence. Thus each site not counted by $d$ or $o$ is an endpoint of one of the $R$ steps. Add five copies of the first bound to the second to obtain (2).
+
+\section{Curvature and the boundary order}\label{sec:curvature}
+Let $D$ count cell sides starting in $I$ and $e$ count those internal to $I$ before the peel. Every internal edge occurs in both directions, so the next allowance is $u'=3m-3-e/2$. Counting within each triangle gives $2D+o=3t+e$. Substitution in (2) yields
+\[
+ u'+6\le u+k,\qquad k=\max(0,6m-D).
+\]
+The incident angles at each site of $I$ sum to zero modulo $2\pi$. Each is a difference of ray arguments, with every ray in both roles. Positivity gives at least $2\pi$. In any cell the sum of the signed deviations from $\pi/3$ at the selected corners is at most $d$ of Lemma 1, by using the complementary angle when two corners are selected. A cell entirely in $I$ contributes zero. Thus $k\pi/3$ is bounded by the sum of the $d$'s of the discarded cells alone.
+
+Let $r$ be the sum of the successive $k$'s. We have $r\pi/3\le H$ and
+\[
+ 12N\le(u+r+3)^2+3. \tag{3}
+\]
+For $m=0$, coloring isolated sites separately gives $N\le u$ or $(N,u)=(1,0)$. Indeed if all are isolated, $u=3N-3$. Otherwise $\chi$ is at least one plus the isolated count. If $m>0$ the boundary cannot be empty since cancellation of all cell determinants would contradict positive area. Then $m<N$. Apply induction with $u',r-k$, and add $12s\le12u$. The increase from $(u+r-3)^2$ to $(u+r+3)^2$ is $12(u+r)$, as required. At the root, (3) proves $L\le b+r$. These arguments are \lean{Patch.strip}, \lean{outer\_count}, \lean{layer\_price} and \lean{Patch.reach}.
+
+\paragraph{The initial tour.} The elementary supporting segments of a convex polygon, including the subdivisions along each side, form a closed tour sorted by direction and then starting projection along the direction. For a segment this is the trip out and back. The proof of \lean{sorted\_walk} derives this directly from the supporting inequalities. At a straight continuation the next elementary interval is forced. At a left turn from $a$ to $c$ no supporting edge in an intermediate direction $f$ can occur. For a vector $z$ from the turning point to either endpoint of that edge,
+\[
+ [a,c][f,z]=[f,c][a,z]+[a,f][c,z].
+\]
+The right side is nonnegative, the left nonpositive by support at the turning point. For a strict intermediate direction the endpoints would both equal the turning point. The ordering proof handles parallel and opposite directions separately.
+
+\section{Gluing and common rounding}\label{sec:rounding}
+Trims preserve a closed tour, including when a site is visited repeatedly. We need the order in that tour to recover area after rounding. As long as a triangle remains, some triangle has an exposed side, since cancellation of all cell sides would force zero area. Delete such a triangle and replace its exposed side by the other two in order. Once all triangles are gone, discard isolated sites. On the remaining $v$ vertices the coloring inequality gives at most $v-1$ edges. A nonempty tour therefore has a leaf. Its excursion is an adjacent reverse pair, cyclically. Delete such pairs recursively. Reversing the process constructs the boundary word by joining triangle words and reverse pairs, cyclically shifting and cancelling opposite neighbors. This is \lean{Patch.assemble}.
+
+Use $\pi/3$ as the heading unit. Lift the successive headings as real numbers through one revolution, starting with the ordered tour. Each trim increases the two old turns by the base angles and inserts the negative of their sum. Thus the total turn remains six and the sum $g$ of negative turn magnitudes is at most $3\rho/\pi$. Set
+\[
+ W_* =g+3H/\pi.
+\]
+Suppose $\co(S)\le F(n,K)$. Sections 4--6 imply
+\[
+ L\le b+r,\qquad r\le W_*,\qquad b+2W_* \le K \le L+1.
+\]
+Consequently $W_*\le1$. At equality all inequalities are tight. No face was trimmed, $g=0$, $P_*=2b$, and every cell realizes equality in Lemma 1.
+
+\paragraph{A single shift.} Round $h$ to $\lfloor h+\tau\rfloor$ for $0\le\tau<1$. For each negative turn take the interval between its two headings. For each triangle take its counterclockwise headings $h_0,h_1,h_2$ lifted by positive turns, starting on a longest side. Include the interval spanned by
+\[
+ h_0,\quad h_1-2,\quad h_2-4.
+\]
+Its width is $3d/\pi$ since pairwise differences in absolute value are the three angle deviations in these units. For each interval the mean difference of the two rounded endpoints is its width. This follows by integrating the floor function, or by counting hits on increasingly fine uniform grids. The total mean is $W_*$.
+
+For $W_*<1$ choose a shift with zero hits. At $W_*=1$ choose one with fewer than two. Equilateral cells have zero width. Each right triangle has its hypotenuse paired with another right triangle, since every boundary step has length two. The paired intervals coincide modulo one, so hits come in pairs. Again there are none. The rounded boundary headings are nondecreasing. Each triangle rounds to a positive equilateral triangle and opposite steps stay opposite.
+
+\section{The obstruction and the tiling}\label{sec:obstruction}
+Represent the six rounded directions in axial coordinates by
+\[
+ (1,0),\ (0,1),\ (-1,1),\ (-1,0),\ (0,-1),\ (1,-1).
+\]
+For a word of steps record its displacement $U$ and the sum $J$ of determinants of all earlier--later pairs. Concatenation obeys
+\[
+ (U,J)(V,M)=(U+V,J+M+[U,V]).
+\]
+Cyclic shifts preserve the record of a closed word. Each face gives $(0,1)$ and reverse pairs give $(0,0)$. The gluing argument therefore gives $(0,t)$ for the final boundary, with $t=2n-2-b$. This calculation does not require an embedding of the rounded drawing.
+
+Group the directions cyclically into six blocks of sizes $a_0,\ldots,a_5$, allowing empty blocks. Put $z=a_0-a_3$. Closure gives $a_4=a_1+z$ and $a_5=a_2-z$. Expanding the determinant sum gives
+\[
+ (b+3)^2+3-12n=b^2-6t
+ = (a_0+a_2-2a_4)^2+3(a_0-a_2)^2+3z^2.
+\]
+Nonnegativity gives $b\ge L$. A number $x^2+3y^2+3z^2$ cannot be two modulo three. If divisible by nine, then $3\mid x$ and $3\mid y^2+z^2$, hence $3\mid y,z$ too. Division by nine preserves representability. Thus at an exceptional size $b=L$ is impossible. We have $b\ge K$, so (1) and its equality conditions prove the required bound and equivalence. In Lean the ordinary case already follows from the layer estimate and (1). See \lean{Reduced.close} and \lean{all\_sites}.
+
+\paragraph{Why these cells tile the hull.} When $n\ge3$, $K+2<2n$ by the threshold bound (check $n=3$ separately). At equality at least one cell exists. For a point $x$ of the convex hull take a cell whose support plane is highest at $x$. If $x$ were strictly across one side, some site would also be across it by convexity. Section 2 gives the adjacent cell there. The planes agree on the side and genericity makes the adjacent plane strictly higher across it, a contradiction.
+
+On a triangle its plane dominates every other cell plane by linear interpolation. In two triangles containing $x$ the planes thus agree at $x$. Each vertex with positive barycentric coefficient must be on both planes and hence shared. Their intersection is exactly the convex hull of their common vertices. Strict support at each site forces any site covered by a cell to be a vertex. This proves the tiling assertion directly with the real convex hull. See \lean{cell\_cover}, \lean{Cell.intersection}, \lean{Cell.no\_extra} and \lean{UnitMesh.tiles}.
+
+
+\section{Attainment and the verification boundary}\label{sec:attainment}
+Use axial lattice sites $(i,j)\mapsto(2i+j,\sqrt3j)$ satisfying
+\[
+ 0\le i\le p,\qquad 0\le j\le q,\qquad l\le i+j\le p+q-h,
+ \qquad 0\le l,h\le\min(p,q).
+\]
+The count and number of perimeter steps are
+\[
+ n=(p+1)(q+1)-\tfrac12(l(l+1)+h(h+1)),\qquad k=2(p+q)-l-h.
+\]
+The supporting six-corner polygon has these sites as its lattice points. Subdividing its sides gives the elementary hull. The shoelace value plus perimeter and $\pi$ is $F(n,k)$. The formal comparison \lean{frame\_upper} uses only the upper inequality, sufficient by Theorem 1. For 121 take $(p,q,l,h)=(12,13,10,3)$. Here $L=36$, $D_L=72=9\cdot8$ and $K=37$. The theorem \lean{minimum\_121} compares this witness to every competitor.
+
+\paragraph{Construction at general sizes.} Put $D_k=(k+3)^2+3-12n$. We have $D_K\ge0$ and $D_K\le4K+7$ from the threshold inequalities. The residue $D_K\bmod3$ is a square. If $K=L+1$ then $3\mid L$, so $3\nmid D_K$. Thus $D_K$ avoids $9^j(3m+2)$ for all $j,m\ge0$. Dickson~\cite{dickson} gives $D_K=x^2+3y^2+3z^2$. For $n\ge91$ we have $K\ge30$, so $7D_K\le K^2$. Following \cite[proof of Theorem~1.3]{br} and \cite[Lemma~10.3]{kurz}, choose the sign of $x$ and interchange $y,z$ if needed to ensure $3\mid x+K$, $x\equiv y\pmod 2$ and $K\equiv z\pmod 2$. These choices follow by reducing the representation modulo three and four. Solve
+\[
+ p+q=(2K-x)/3,\quad p-q=y,\qquad l+h=(K-2x)/3,\quad l-h=z.
+\]
+The frame inequalities follow by weighted Cauchy--Schwarz applied to $2x\pm3z$ and $-x\pm3y\pm3z$. Substitution gives the claimed counts. Smaller sizes use explicit frames and the two-site segment.
+
+\paragraph{What Lean checks.} \lean{through\_million} proves the exact minimum and rigidity for $2\le n\le10^6$. The kernel checks 88 small frames and the representation or obstruction for all $0\le D<14000$. For arbitrary $n$, \lean{sharp\_of\_dickson} takes the representation theorem as an explicit hypothesis. Alternatively \lean{sharp\_of\_upper} takes any configuration at the claimed value, for example from \cite[Theorems~1.2 and~1.3]{br}. Neither hypothesis enters Theorem 1. Outside Lean: the Steiner identity that the convex hull of the disks has area $A+P+\pi$ \cite[(3)]{br}; the converse that an arbitrary Groemer tiling of perimeter $2K$ attains $F(n,K)$; and the published results used in the consequence above.
+
+\begin{thebibliography}{4}
+\bibitem{br} K.~J.~B\"or\"oczky and I.~Z.~Ruzsa, \href{https://doi.org/10.1007/s00454-006-1277-4}{Note on an inequality of Wegner}, \emph{Discrete Comput. Geom.} 37 (2007), Conjecture 1.4. The \href{https://www.renyi.hu/~carlos/wegner.pdf}{author version} numbers it 1.5.
+
+\bibitem{wegner} G.~Wegner, \href{https://real-j.mtak.hu/5463/1/StudScientMath_21.pdf}{\"Uber endliche Kreispackungen in der Ebene}, \emph{Studia Sci. Math. Hungar.} 21 (1986), 1--28.
+
+\bibitem{dickson} L.~E.~Dickson, Integers represented by positive ternary quadratic forms, \emph{Bull. Amer. Math. Soc.} 33 (1927), 63--70, Theorem IV.
+
+\bibitem{kurz} S.~Kurz, \href{https://arxiv.org/abs/2612.18485v1}{Polyominoes with maximum convex hull. A diploma thesis and beyond}, Part II, Lemmas 10.2--10.3.
+\end{thebibliography}
+\end{document}

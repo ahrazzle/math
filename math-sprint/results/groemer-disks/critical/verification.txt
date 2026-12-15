@@ -1,0 +1,29 @@
+{
+  "knots": 28,
+  "derivatives": 27,
+  "smallest_slope_bound": "7414053/200000000",
+  "false_variants": 3,
+  "marked_margin_above": "0.0016"
+}
+0 0 79977
+0 1 124384
+0 2 170578
+1 0 602591
+1 1 2245460
+1 2 4526330
+PDF text matches the bundled copy
+Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'GroemerDisks.Endpoint.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Endpoint.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Endpoint.fan_count' depends on axioms: [propext, Quot.sound]
+'GroemerDisks.Endpoint.marked_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Endpoint.marked_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Endpoint.sum_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Endpoint.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Endpoint.exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Endpoint.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Endpoint.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Endpoint.cut_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Endpoint.exact_at_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Endpoint.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed both interval trees, table and analytic checks, controls, PDF text comparison and 13 Lean audits

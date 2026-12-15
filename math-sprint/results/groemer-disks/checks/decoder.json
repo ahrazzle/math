@@ -1,0 +1,11 @@
+{
+  "shuffled_inputs": 174,
+  "exceptional_inputs": 6,
+  "squared_distances": 863085,
+  "chain_excess_equals_cutoff": true,
+  "square_threshold_edges": 4,
+  "demonstration": [
+    -323687048275876834489635,
+    -323687048275876834489419
+  ]
+}

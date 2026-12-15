@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "id": "groemer-disks",
+      "title": "Minimum convex hulls of unit disks",
+      "source": "https://doi.org/10.1007/s00454-006-1277-4",
+      "question": "Conjecture 1.4, Böröczky and Ruzsa (2007)",
+      "status": "Unconditional coordinate lower bound and rigidity for all n ≥ 2. Exact coordinate minimum through 1000000. General attainment uses an external theorem. Disk-area interpretation is classical and outside Lean.",
+      "lean": "leanprover/lean4:v4.36.0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "note": "paper/paper.pdf",
+      "readme": "README.md",
+      "review": "REVIEW.md",
+      "declarations": [
+        "GroemerDisks.Plane.Net.all_sites",
+        "GroemerDisks.Plane.Net.disk_inequality",
+        "GroemerDisks.Plane.Net.all_121",
+        "GroemerDisks.Plane.Net.minimum_121",
+        "GroemerDisks.Plane.Net.Cell.intersection",
+        "GroemerDisks.Plane.Net.cell_cover",
+        "GroemerDisks.Plane.Net.UnitMesh.tiles",
+        "GroemerDisks.Plane.Net.geometric_rigidity",
+        "GroemerDisks.Plane.Net.Arithmetic.million_frames",
+        "GroemerDisks.Plane.Net.sharp_of_upper",
+        "GroemerDisks.Plane.Net.sharp_of_dickson",
+        "GroemerDisks.Plane.Net.through_million",
+        "GroemerDisks.Plane.Net.tiled_121"
+      ],
+      "entry": "lean/GroemerDisks/Minimum.lean",
+      "audit": "lean/Audit.lean",
+      "standalone": "lean/Extras/GroemerDisksStandalone.lean",
+      "modules": 85,
+      "axiom_entries": 510
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "2x2": {},
+  "2x3": {
+    "accepted_11": 8,
+    "accepted_13": 12,
+    "accepted_14": 32,
+    "measured": 220,
+    "profiles": 3214
+  },
+  "3x3": {
+    "accepted_14": 56,
+    "measured": 188,
+    "profiles": 20156
+  }
+}

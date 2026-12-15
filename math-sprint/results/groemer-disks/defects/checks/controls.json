@@ -1,0 +1,10 @@
+{
+  "allowance_0.190_fails": true,
+  "plateau_0.2825_fails": true,
+  "degree_min": 7,
+  "degree_max": 32,
+  "rooted_words": 492793788,
+  "words_at_7": 21,
+  "words_at_32": 228846120,
+  "sharp_central_bound_at_each_degree": true
+}

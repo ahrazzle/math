@@ -1,0 +1,45 @@
+{
+  "angle_tests": 63724,
+  "cut_multisets": 98658,
+  "exact_minima_among_cuts": 546,
+  "exceptions": 728,
+  "first_case": {
+    "D": 72,
+    "L": 36,
+    "cuts": [
+      22,
+      10,
+      10,
+      9
+    ],
+    "disk_area": "pi + 74 + 203*sqrt(3)",
+    "exceptional": true,
+    "n": 121,
+    "steps": 37
+  },
+  "first_exceptions": [
+    121,
+    163,
+    211,
+    235,
+    265,
+    292,
+    325,
+    355
+  ],
+  "max_depth": 12,
+  "nested_cycles": 4,
+  "packings": 256,
+  "peeling_nodes": 482,
+  "positive_angles": 84252,
+  "positive_nodes": 52,
+  "split_nodes": 5,
+  "square_lattices": 6,
+  "tight_peel_margins": 2634,
+  "tight_positive_subtrees": 10,
+  "triangular_lattices": 12,
+  "trim_tests": 30000,
+  "trimmed_faces": 1596,
+  "weighted_trims": 28350,
+  "witnesses": 20000
+}

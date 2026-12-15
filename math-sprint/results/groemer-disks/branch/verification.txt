@@ -1,0 +1,53 @@
+BranchStandalone.lean matches the parent and supplements
+{
+  "knots": 28,
+  "derivatives": 51,
+  "smallest_slope_bound": "7414053/200000000",
+  "failed_variants": 4,
+  "trim_budget_below": "0.9356",
+  "marked_margin_above": "0.00039",
+  "short_walk_gap": "0.0015"
+}
+{
+  "boxes": 72786
+}
+0 0 118259
+0 1 238981
+0 2 362041
+1 0 607365
+1 1 2250243
+1 2 4532035
+0 841856
+1 1619377
+2 1941373
+PDF text matches the bundled copy
+Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'GroemerDisks.Branch.rt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.at_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.chord137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.low_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.high_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.fee_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.fees_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.budget137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.Fan137.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.short_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.cut_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.corner_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.at_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.at_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Branch.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed local and transfer covers, table and analytic checks, controls, PDF text comparison and 28 Lean audits

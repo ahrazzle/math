@@ -1,0 +1,304 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The first irregular layer in a disk packing},pdfauthor={Shishir Pai}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\delta}
+\newcommand{\Ex}{\mathcal E}
+\title{\textbf{The first irregular layer in a disk packing}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+These are proposed computer-assisted theorems. We show that a competing configuration at $R=(1+\sqrt3)/2$ cannot fall exactly one step short of $L$ after trimming. We also exclude a single pair of irregular interior vertices at any shortfall. The entire parametric problem remains open in this work.
+\end{abstract}
+
+\section*{Introduction}
+Let $C$ be the convex hull of $n\ge2$ planar centers separated by at least two. For the closed unit disk $B$, Sch\"urmann's Problem 1 \cite{S} asks about the minimum area of $C+\rho B$. Set
+\[
+ L=\lceil\sqrt{12n-3}\rceil-3,\quad D_0=(L+3)^2+3-12n,\quad R=(1+\sqrt3)/2 .
+\]
+Put $\epsilon=1$ if $D_0=9^i(3s+2)$ for integers $i\ge1$, $s\ge0$, and zero otherwise. The former sizes are exceptional in the sense of B\"or\"oczky and Ruzsa \cite{B}. A Groemer packing has the centers as the full vertex set of a triangulation of $C$ by side-two equilateral triangles, or is a straight chain with spacing two.
+
+\begin{theorem}\label{range}
+For every $n$ and
+\[
+    \frac{\sqrt3}{2}<\rho\le \frac{\sqrt3}{2}+\frac{81}{200}=1.2710254\ldots ,
+\]
+the minimum area is
+\[
+      \pi\rho^2+2\sqrt3(n-1)+(2\rho-\sqrt3)(L+\epsilon).
+\]
+Precisely the Groemer packings with perimeter $2(L+\epsilon)$ attain it. Count a segment twice in its perimeter.
+\end{theorem}
+
+\noindent
+This extends the all-size upper endpoint $(16-5\sqrt3)/6=1.22329\ldots$ of the companion draft \cite{P}. At ordinary sizes its stronger endpoint $(8-3\sqrt3)/2$ stands. At $R=1.3660254\ldots$ a removed lattice corner can tie the formula. We show that a competing configuration there cannot fall exactly one step short of $L$ after trimming. We also exclude a single pair of irregular interior vertices at any shortfall.
+
+\paragraph{Status.}
+These are proposed computer-assisted theorems. The proof uses the companion manuscript and Supplement II \cite{O}. This note specifies the inputs, the finite interval computations, and what has been checked separately in Lean. The entire parametric problem remains open in this work.
+
+\section{The shortened boundary}
+Use a Delaunay triangulation, with arbitrary choices in ties, for a noncollinear set. Remove a triangle and its exposed edge whenever the opposite angle is at least $\pi/2$, retaining its legs. Stop when no such edge remains. Write $b$ for the number of exterior steps of the retained graph, counting bridges twice, $P_*$ for their total length and $A_*$ for its area. Define
+\[
+ \Ex=A_*-(2n-2-b)\sqrt3+P_*-2b,\quad j=L-b,\quad
+ \tau=\pi/3,\quad c=0.956,\quad d=0.8,\quad u=c\tau>1.001 .
+\]
+Call an exceptional configuration competitive if
+\begin{equation}\label{compet}
+         A(C)+RP(C)\le 2\sqrt3(n-1)+L+1 .
+\end{equation}
+
+\begin{theorem}\label{small}
+Suppose \eqref{compet} holds at an exceptional size and $j\ge1$. Then
+\[
+             j\ge2,\qquad \Ex>1.001 j+0.429.
+\]
+There must be at least two units of positive interior degree deficit $\sum (6-\deg v)_+$.
+\end{theorem}
+
+\paragraph{Background used.}
+We recall the results of \cite[\S\S2--4,14--16,19]{P} and \cite[Theorem 1]{O} needed below. Peel the exterior vertices simultaneously and recurse on each remaining component. At a node let $K$ sum $6-\deg v$ over vertices internal there, and $h$ count edges joining exterior vertices absent from the exterior walk. Call these chords. A node is active if $K>h$. Internal vertices retain their original stars. Write $F(z)=((z+3)^2+3)/12$.
+\begin{itemize}
+\item For the stated competitor $r_0=\sum (K-h)_+=j$ and $\Ex\le j+1$. Its root has a chord-free simple exterior cycle, one child and $K=0$. Six exterior vertices have two incident triangles, all others three.
+\item For a triangulated disk with no positive interior deficits, $n\le F(b)$. This follows by the combinatorial peel count and applies also after an abstract diagonal exchange. By the choice of $L$, $n>F(L-1)$.
+\end{itemize}
+
+\section{From a surplus to vertex weights}
+For $\rho\ge1$ up to $R$ the exact trim identity in \cite[\S16]{P} gives
+\begin{equation}\label{trim}
+ A(C)+\rho P(C)\ge2\sqrt3(n-1)+(2\rho-\sqrt3)b+\Ex .
+\end{equation}
+Indeed $P_*\ge2b$, and each deletion contributes strictly positively. The proof of Theorem~\ref{range} will only need \eqref{trim} with $j>0$.
+
+\paragraph{Surplus of a face.}
+Set $\alpha=2-\sqrt3$, $\beta=2\alpha/\tau$, $q=2-\beta$. In a triangle with angles $A,B,C'$ opposite lengths $a,b',e$, let $S$ denote
+\[
+  \sum_{\rm sides}\min(a^2/4,q)\cot A-\sqrt3 .
+\]
+We use local letters for sides independently of the global step count. In $S_J$ replace $q$ by $1.1$ on the set $J$ of indicated sides. A common cap at each occurrence of an edge gives
+\[
+                   \Ex\ge\sum S_J+(P_*-2b).
+\]
+This uses the uncapped cotangent area formula, the Delaunay angle sum at internal edges, positivity at exposed edges, and Euler's face count. The local bounds of \cite{P} give $S\ge\beta\max|A-\tau|$ and $S\ge2\beta(\tau-\min A)$.
+
+Give each interior vertex $v$ a real weight $w_v$, and use weight zero at exterior vertices. For one face define the signed cost $\sum_v w_v(A_v-\tau)$. Adding the same number to its three weights changes nothing. The total signed cost is exactly
+\begin{equation}\label{cost}
+                        \tau\sum_v w_v(6-\deg v).
+\end{equation}
+We will bound this by paying from face surpluses and allowing transfers across common edges. If a face requires an amount that its neighbor has set aside, the two entries cancel. We describe each use to preclude double counting.
+
+\paragraph{Two types of irregularity.}
+The first construction below works for any number of low-degree vertices and suffices when $j\ge2$. To recover the last fraction of a unit for $j=1$, we separately examine the possible degrees and the arrangement of neighbors of a fivefold vertex.
+
+\section{Local inequalities}
+Use the following functions on lengths $a\ge2$,
+\begin{align*}
+ p(a)&=\min(0.2815,\,0.29(a-2),\,0.105(a-3)+0.276),\\
+ P(a)&=\min(0.48,\,0.30(a-2)+0.25(a-2.85)_+),\\
+ U(a)&=\min(0.695,\,0.60(a-2)),\\
+ V(a)&=\min(0.62,\,0.55(a-2)).
+\end{align*}
+Here $P(a)$ is a local transfer on a length, distinct from the perimeter $P(C)$. All four are nonnegative and bounded by $a-2$, and $P(a)\ge p(a)$. The following inequalities are proved in Section 9 with \texttt{checks/local.py}. A subscript on a price denotes the side opposite the indicated vertex, for example $p_X=p(x)$.
+
+\paragraph{Ordinary faces.}
+For arbitrary vertices $X,Y,Z$ of the face, with the same letters denoting their angles, and for $s=c,d$,
+\begin{align}
+ S&\ge p_X+p_Y+p_Z,\qquad S\ge P_X,\label{flat}\\
+ S+p_X&\ge s(X-\tau),\qquad S-p_X\ge s(\tau-X),\label{pair}\\
+ S-P_X&\ge c(\tau-X).\label{heavy}
+\end{align}
+\paragraph{Three different weights.}
+For $H,M,L'$ the high, middle and low angles, where the names refer to vertex weights rather than angle sizes, take $(s,W,Q)=(d,V,p)$ or $(c,U,P)$. Then
+\begin{align}
+ S+W_H-p_M&\ge c(H-\tau)+s(\tau-L'),\label{triple}\\
+ S+Q_M-W_X&\ge s(M-\tau).\label{adjacent}
+\end{align}
+In \eqref{adjacent}, $M$ denotes the unique higher vertex in a different face and $X$ either other vertex. The notation $W_X$ specifies the side shared with \eqref{triple}.
+
+\paragraph{Two high vertices.}
+Let $X$ be the low vertex, with its other two vertices higher by $c+s$. Designate a subset $J$ of the two sides incident to $X$. For $s=c$ require $J=\varnothing$. For $s=d$ allow any subset. Write $p(f)$ for the price of an edge $f$ by length. Then
+\begin{equation}\label{high}
+   S_J+\sum_{\substack{f\ni X\\f\notin J}}p(f)-p_X+0.204|J|
+                 \ge(c+s)(\tau-X).
+\end{equation}
+
+
+\section{The first irregular depth}
+\paragraph{Ordinary transfer rule.}
+If all weights on a triangle agree, its cost vanishes and \eqref{flat} supplies $p$ on each side. With two levels separated by $s=c$ or $d$, a lone high vertex requires $p$ across its opposite edge by \eqref{pair}. A lone low vertex can supply $p$ there. An exposed request is paid by the length surplus. If the two opposite vertices are both high, we can omit both receipts at a cost of at most $0.563$ per such edge. Call it a double request.
+
+\paragraph{Initial weights.}
+Add $c$ to each vertex internal in each active node. Levels are constant on a node's exterior and increase by $c$ on entering its interior if it is active. Adjacent vertices differ by at most one level. Indeed an interior vertex cannot lose an edge while remaining internal, and each new exterior vertex has a neighbor in the peeled set. The signed cost is $u(j+\sum h)$, summing over active nodes. Each double request belongs to a chord of an active node. To see this, a triangle using two levels crosses an active peel and both lower endpoints of its base lie on that peel. A second high vertex on the other side would put the base off the exterior walk. Thus
+\[
+       \Ex\ge uj+(u-0.563)\sum_{\rm active}h .
+\]
+This already proves the desired surplus bound when an active chord occurs. For the rest of Sections 4--6 assume every active node is chord-free.
+
+\paragraph{Depth.}
+Depth zero is the root exterior. Depth increases by one at each peel, equivalently it is edge distance to the root exterior. A fan consists of the incident triangles between exterior rays at one occurrence of a walk. There is an interior vertex of degree other than six, since $r_0>0$. Let $a$ be the least positive depth of such a vertex.
+
+\begin{lemma}\label{onion}
+Before depth $a$ there is one node per depth, each a disk with all exterior fans of size at most three and $K=0$. There is a single node at depth $a$, possibly with repeated exterior occurrences.
+\end{lemma}
+\noindent
+The proof needs the fan assertion, since connectedness alone does not make a peel connected.
+
+\subsection{Proof of the layer structure}
+\begin{proof}
+For the first peel use the root conclusion of Supplement II. Here are the induction details.
+
+\paragraph{Connected interior.}
+In a triangulated disk whose exterior fans have size at most three, all interior neighbors of a given boundary vertex are connected through interior edges. Indeed there are at most two interior rays and if two then they are consecutive. One can also see the global statement by cutting along all chords. The pieces form a tree. A piece with no interior vertex is a triangle. A piece with interior vertices has connected interior, since it is chord-free and every boundary edge has an interior third vertex. In detail, the interior rays at each boundary vertex join consecutive third vertices, and every interior component has a boundary neighbor.
+
+Two pieces with interior vertices cannot share a chord. Each endpoint would have at least four triangles, two in each piece. A triangle without interior vertices next to a piece with interior vertices must be a leaf. Otherwise one endpoint of their common chord would have a further incident piece in addition to the two and one triangles already present. Thus there is at most one piece with interior vertices.
+
+\paragraph{The child walk.}
+At any exterior occurrence of a child vertex having edges, the missing sector consists of the two flanking parent faces with two child vertices and possibly faces with just that child vertex between them. This includes a bridge traversed twice. There must be at least one intervening face. Otherwise both flanking faces share a ray to the same parent exterior vertex and are consecutive strictly inside its fan, which requires at least four triangles. Hence the missing sector has at least three triangles and at least two distinct neighbors in the previous depth.
+
+When every child exterior vertex has original degree six, each has room for at most three child triangles. A repeated vertex uses at least six missing triangles, so has no incident child triangle. A connected child containing a bounded face cannot then have a cut vertex. Indeed any junction between a triangular block and the rest would be a repeated vertex incident to a triangle. Such a child is a disk with a simple exterior. A child without bounded faces has no further interior.
+
+Before depth $a$ there must still be a further layer, so the disk induction applies. At these depths all preceding interior vertices stripped away had degree six. Hence the single node still has $K=0$ by the root equality and preservation of internal degrees. This proves Lemma~\ref{onion}.
+\end{proof}
+
+\section{Modifying the first irregular layer}
+Let $N$ be the node at depth $a$. The initial weight is zero up to this depth. At a vertex of original degree $D$ here each occurrence uses at least three missing triangles by the lemma's proof. An isolated vertex is harmless in the cases below.
+
+\paragraph{A vertex below degree six.}
+Raise this vertex alone from 0 to $c$. This gains at least $u$. Its neighbors had weight 0 or $c$. No double request is created. In a parent face with two depth-$a$ vertices the third vertex is at depth $a-1$. The only new high apex is the raised vertex. Across its opposite edge there was no apex of weight $c$ in the parent strip. In a face of $N$ an opposite edge with both ends still zero would need both those ends at the exterior of $N$ if $N$ is active. A second high apex would mean a chord there. If $N$ is inactive all adjacent faces inside $N$ along the exterior vertex's opposite edges have third vertex of weight zero unless the edge joins two internal vertices and borders a deeper active peel. That last possibility requires two consecutive interior rays at the raised vertex, impossible since its fan has at most $D-3\le2$ triangles. Its incident edges also cannot support a new double request, since the other vertices of its incident triangles have weight at most $c$. This covers the isolated case as well. Hence $\Ex\ge u(j+1)>j+1$, impossible.
+
+\paragraph{A vertex above degree six.}
+Choose such a vertex $r$. If $N$ is inactive, or if $r$ has no neighbor internal in $N$, all neighbors of $r$ have weight zero. Lower $r$ by $c$. Its incident triangles can still supply $p$ on the side opposite $r$, and we gain at least $u$, again impossible.
+
+Thus $N$ is active and $r$ has a neighbor internal in $N$. Give every vertex of $N$, including all its descendants but excluding $r$, the additional weight $d$. The sum of the interior degree deficits of the full root over the vertices of $N$ is zero, since all earlier internal vertices removed were regular. The gain in \eqref{cost} is
+\[
+                           d\tau(D-6).
+\]
+Only faces at $r$ and in the parent strip need new accounting. The new step of size $d$ in the parent strip has no double requests because its exterior fans have size at most three. At either endpoint of a chord with high apices on both sides, both triangles would be strictly inside one fan.
+
+\section{Counting the losses around the chosen vertex}
+Read the neighbors of $r$ cyclically. Write $L',M,H$ for weights $0,d,c+d$, respectively. The $L'$ neighbors belong to the parent exterior, the $M$ neighbors to the exterior of $N$, and the $H$ neighbors are internal in $N$. The vertex $r$ has weight zero. Two consecutive neighbors cannot be $H,L'$ because they would differ in depth by two.
+
+Each consecutive string of $H$'s is flanked by $M$'s. At each such transition the side $rM$ faces $H$ in $N$. Since this edge cannot be a chord, its other face has third vertex $L'$. Apply \eqref{triple} with $s=d$ to $rMH$ and \eqref{adjacent} to $rML'$. The transfer $V$ cancels on $rM$. The $p$ required on $rL'$ is available from the next face, which has three zero weights. Indeed the parent sector has at least two successive $L'$ neighbors. Even if that face receives requests from both sides it has \eqref{flat}. The triangle $rMH$ supplies $p$ along $rH$. All faces at $r$ involving no $H$ otherwise use the ordinary rule. Any remaining request from an $M$ across $rL'$ has the same three-zero supplier.
+
+For a string of $z$ consecutive $H$ neighbors, place cap $1.1$ on $rH$ for all except its first and last neighbors. These $(z-2)_+$ edges occur only between two faces of the form $rHH$. Apply \eqref{high} on those faces. The prices on the two end rays come from the transitions just treated. If $z=1$ neither is needed. Each $rHH$ can still supply $p$ on its $HH$ edge to a deeper face. The cost of the caps and allowances together is at most $0.408(z-2)_+$, since each indicated edge occurs twice. No side receives inconsistent caps.
+
+There are at least two $L'$ and two distinct $M$ neighbors, so $\sum z\le D-4$ and $\sum(z-2)_+\le D-6$. The bound is therefore
+\[
+             \Ex\ge uj+(d\tau-0.408)(D-6)>1.001j+0.429.
+\]
+Together with Section 4 this proves the surplus assertion. It remains to exclude $j=1$ and a single unit of positive deficit.
+
+
+\section{A single fivefold vertex at arbitrary depth}
+Suppose the sum of positive interior deficits is one. Then there is one vertex $p_*$ of degree five and one $r$ of degree seven. All other internal vertices have degree six. We prove $\Ex\ge u(j+1)$.
+
+Write $b_*$ for the depth of $p_*$. At each active node $p_*$ is internal and $r$ is not internal there. Such a node contributes one unit, so there are $j$ of them. Since the root is inactive, $b_*\ge j+1$. Also the edge distance from $p_*$ to $r$ is at least $j$. On a path of length $t$ joining them all vertices have depth at least $b_*-t$. Thus through every peel of depth strictly less than $b_*-t$, they are internal in the same component. At most $t$ active peels can remain.
+
+\paragraph{Growing rings.}
+Distance from $p_*$ now means edge distance in the retained disk. The vertices at each distance $i=1,\ldots,j$ form a simple induced ring. Its filled interior consists of the earlier rings and $p_*$. A vertex of the ring is incident to either two or three triangles inside that ring. We include the argument because a distance level in a general planar triangulation need not have these properties.
+
+Start with the five neighbors in their cyclic order. Assume the disk constructed so far ends at a ring as described, initially with two incident triangles per vertex. Its boundary vertices are internal to the retained disk and have degree at least six. The exterior sector of each therefore has at least three triangles. A chord outside this ring would cut off a disk outside it. At intermediate boundary vertices of the ring arc this disk would have at least three triangles apiece, and all its interior vertices have degree at least six. But for any triangulated disk
+\[
+ \sum_{\partial}(3-m)+\sum_{\rm int}(6-\deg)=6 ,
+\]
+where $m$ counts incident disk triangles. The two endpoints supply at most four in total. This excludes the chord. The constructed interior has no chords other than its prescribed edges because it is already triangulated.
+
+Similarly an outside vertex linked to two vertices of the ring bounds an outside disk with an arc of the ring. The only possible contributors now are the two endpoints and the outside vertex. Equality requires exactly one triangle at each, so this disk is a single triangle. In particular these two ring vertices are consecutive.
+
+\subsection{The weight drop at the sevenfold vertex}
+Follow the outer neighbor lists along the ring. Consecutive lists meet precisely in the third vertex across their common ring edge, and there are no other repetitions by the preceding disk argument. Joining the lists therefore gives a simple new ring. Each of its vertices has one or two neighbors on the preceding ring and hence two or three incident triangles on the inside. These triangles fill the annulus by the complete outward fans. Since any path leaving the old disk passes through its boundary, this is exactly the next distance level. The construction works through the ring of distance $j+1$ as well, although this last ring may meet the original exterior.
+
+\paragraph{Prices on the rings.}
+Give a vertex at distance $i$ the weight $c(j+1-i)_+$, except give $r$ weight zero. The signed cost is $u(j+1)$. Before the exception all faces use the ordinary rules with no double requests, because each equal-level ring edge has at most one higher apex. This also holds on the last ring by the annulus construction. Levels farther away have no positive neighbors. If $r$ is farther than $j$, this finishes the proof.
+
+Otherwise $r$ is on ring $j$. Its neighbors one ring inward have weight $2c$ and form one string of length one or two. Its two peers have weight $c$. Its outward list consists of at least three vertices of weight zero, since its degree is seven and the inside has at most three triangles. Use the transitions in Section 6 with $s=c$, $U$ in place of $V$, and $P$ in place of $p$ on the requested outward edges at $r$. Each of the two outward requests has a distinct all-zero triangle supplying $P$ by \eqref{flat}. Neither of these suppliers needs to supply another price. Indeed the outward neighbor of $r$ at either end also meets one peer of $r$, while the next outward neighbor meets only $r$ on ring $j$. The edge between those two outward neighbors has no positive apex on its outside. No inner edge needs a cap change. When there are two inward neighbors use \eqref{high} with $J=\varnothing$ on their common triangle at $r$.
+
+This pays the full signed cost, contradicting $\Ex\le j+1$. In particular, a counterexample with one fivefold vertex and one sevenfold vertex cannot be produced by moving this pair further apart.
+
+\section{One missing step}
+Suppose $j=1$, so $\Ex\le2$. Let $P_+$ sum positive degree deficits in the interior. The sum of positive angle deviations on one triangle is its largest absolute deviation. Section 2 gives $\Ex\ge\beta\tau P_+=2\alpha P_+$, hence $P_+\le3$. A degree at least eight costs at least $2(2\beta)\tau>2$ by the smallest-angle estimate. Two nonadjacent vertices of degree seven likewise have disjoint incident faces and cost more than two. Thus the degree-seven vertices form a clique.
+
+\paragraph{Low degrees.}
+A vertex of degree three is impossible. At an angle $A=\pi/2+t$ with $t\ge0$ the two other cotangents and the cap on the longest side give
+\[
+ S\ge g(t)=2\sec t+\beta\tan t-\sqrt3.
+\]
+The tangent line of this convex function at $\pi/6$ is negative at zero, so remains a lower bound by $S\ge0$ even for $t<0$. The three incident angles average $2\pi/3$ and $3g(\pi/6)>2$. A degree-four vertex alone given weight $c$ costs $2u>2$ by the ordinary rule. A double request cannot have the same apex on both sides. Thus all internal degrees are at least five.
+
+Every cycle of length three or four encloses no additional vertex. For a cycle of length $k$ enclosing $t>0$ vertices, the degree sum of those vertices is at most $3t+k-3+e'$, where $e'$ counts edges among them. At $t=1$ this violates the minimum degree. At $t=2$ use $e'\le1$ to get a deficit of at least four. At $t\ge3$ use $e'\le3t-6$ to get at least five.
+
+\paragraph{Choosing two marks.}
+By Section 7 and $r_0>0$, there are two or three fivefold vertices, with equally many sevenfold ones. At least one fivefold vertex $p_*$ has depth at least two, because the root is inactive. Select it and any other fivefold vertex $p'$. If they are not opposite the same edge, assigning weight $c$ to each and zero elsewhere gives $\Ex\ge2u>2$.
+
+\subsection{Eliminating the opposite pair}
+Suppose instead they are opposite the edge $xy$. Its endpoints are internal since $p_*$ has depth at least two. Two adjacent vertices cannot be opposite an edge. Otherwise the four vertices induce a planar $K_4$ with a separating triangle. Also $x,y$ are the only common neighbors of $p_*,p'$. Three length-two paths between those vertices would place a middle vertex inside a quadrilateral formed by the other two, which was just excluded.
+
+If one of $x,y$ has degree at most six, mark it as well by giving it weight $c$. Then no edge with two zero endpoints can have marked vertices on both sides. The only possible nonadjacent pair of marks is $p_*,p'$ and their unique common base now has a marked endpoint. Again the ordinary rule gives $\Ex\ge2u$.
+
+Thus both endpoints have degree seven. A third sevenfold vertex would be adjacent to both, and their triangle would have to be a face, impossible since the two incident triangles on $xy$ are already specified. There are exactly two units of each sign. Replace $xy$ by $p_*p'$ in the abstract triangulated disk. The new edge was absent and the quadrilateral is a topological disk. This purely combinatorial exchange makes all interior degrees six without changing $n$ or $b$. The peel bound yields $n\le F(b)=F(L-1)$, impossible. This proves Theorem~\ref{small}.
+
+\begin{proof}[Proof of Theorem~\ref{range}]
+Use \cite[\S\S8,15,16,19]{P} for ordinary sizes, collinear sets, $\rho\le1$ and the exceptional cases $b\ge L$. For $1\le\rho<R$ a competitor relative to the Groemer value must also be competitive at $R$. Indeed at $\sqrt3/2$ the comparison is always nonnegative by Thue--Groemer, and the difference after dropping $\pi\rho^2$ is affine. For $b<L$, Theorem~\ref{small} thus gives $j\ge2$. But by \eqref{trim},
+\[
+               1.001j+0.429<\Ex\le(2\rho-\sqrt3)(j+1)
+                         \le0.81(j+1).
+\]
+For $j=2$ the left bound is $2.431$ and the last term is $2.43$. The difference increases thereafter. This excludes both a tie and an improvement. The candidate is attained by \cite{B}. This proves the theorem subject to the local inequalities below.
+\end{proof}
+
+
+\section{Exact verification of the local inequalities}
+Here we give the reductions for the finite interval proof of Section 3. All terminating decimals are exact. The programs are part of this proof, and the entire cover takes only a few seconds to reproduce.
+
+\paragraph{Small angles.}
+When the smallest angle $x$ is less than $1/6$ radians, every capped sum before subtracting $\sqrt3$ is at least $0.95/x$. Indeed for the coefficient $k\in[1,q]$ at the largest angle and the cotangent $z$ at the middle angle, put $v=\cot x$. The sum is at least
+\[
+         (z+v)+k(1+v^2)/(z+v)-kv\ge(2\sqrt k-k)/x .
+\]
+Use the cotangent addition identity, $\sin x\le x$, $\cot x\le1/x$ and $2\sqrt q-q>0.95$. Thus the surplus exceeds $3.96$. This covers all the required right sides after moving the prices, since even \eqref{triple} needs at most $c\pi+0.2815$.
+
+\paragraph{Near the equilateral triangle.}
+If all sides are in $[2,2.08]$ then even cap $1.1$ is inactive. On this cube each cotangent lies in $[0.50,0.66]$ and each sine exceeds $0.83$ by the cosine law. The derivative of area in a side is that side times half the opposite cotangent, hence at least $0.50$. The opposite angle has derivative at most $0.61$ by the sine law. Either adjacent angle has derivative between $-0.33$ and $-0.50/2.1$ by the cosine law.
+
+All the residuals with no reduced cap vanish at the side-two equilateral triangle. Their partial derivatives are nonnegative. For \eqref{flat} the price slopes are at most $0.30$. For the first bound of \eqref{pair} the derivative in the opposite side is at least $0.50+0.29-0.61c$, with no adverse term in either other side. For the low tip in \eqref{pair} and \eqref{heavy} the bounds are $0.50-0.30$ in its opposite side and $0.50-0.33c$ in an incident side.
+
+\subsection{Derivatives and the finite cover}
+In \eqref{triple} the most demanding derivative is in the side opposite $H$. A lower bound is $0.50+0.55-0.61c-0.33c$. Opposite $M$ use $0.50-0.29+c(0.50/2.1)-0.33c$ and opposite $L'$ both angle terms help. In \eqref{adjacent} the price $Q_M$ has derivative at least $0.29$ on its own side. Opposite $X$ use $0.50+0.8(0.50/2.1)-0.60$. For \eqref{high} with no reduced cap the incident derivatives are at least $0.50+0.29-0.33(2c)$ and the remaining derivative is at least $0.50-0.29$. With reduced caps use $S_J\ge0$ directly, since $|\tau-X|\le(0.61+2(0.33))0.08$, and more sharply $\tau-X\le2(0.33)0.08$ by varying only the two adverse sides. Then $1.756(\tau-X)+p_X<0.204$.
+
+\paragraph{Cover.}
+Order the angles as $A\ge B\ge C'$, each at least $1/6$. Write $r=2/e$ for the inverse scale at the shortest side. Use the closed interval $0\le r\le1$ for subdivision, with
+\[
+              e=2/r,\qquad a=e\sin A/\sin C',\quad b'=e\sin B/\sin C'.
+\]
+The zero endpoint is a limit only. In a box reaching it all length upper bounds enter only saturated functions or the test for leaving the small cube. The sentinel 8 suffices. Whenever every side is capped at $q$, \eqref{flat}'s first bound follows from $q\sum\cot A\ge q\sqrt3$ and $(q-1)\sqrt3>3(0.2815)$. All other inequalities are tested regardless of saturation.
+
+The program uses \texttt{bounds.py} in Supplement II. Angles and $r$ have grid $2^{-23}$, function values $2^{-32}$. Integer floor and ceiling give directed rounding. Machin's identity with consecutive alternating partial sums encloses $\pi$, and squaring rational endpoints encloses $\sqrt3$. Horner evaluation through degree 27 has Taylor error at most $2^{32}4^{27}/27!<1$ in value units, and at most $\exp(4)<55$ propagated rounding error. We allow 60. Bound sine from the endpoints and its possible maximum, and use decreasing cotangent.
+
+\subsection{How to audit the result}
+For each box intersect every angle with $\pi$ minus the other two. Discard impossible sums and orders. For a negative lower bound on a cotangent use the upper coefficient in the product. A change of cap in \texttt{diff} replaces the computed term by a new lower bound using the same angle and side intervals. Enumerate all assignments to the three angles, using symmetry only where the two roles agree. The functions \texttt{p0}, \texttt{p1}, \texttt{p2}, \texttt{V} return $p,P,U,V$ respectively in units of $2^{-32}/10^4$. Signs are handled by taking lower prices for available receipts and upper prices for required payments. Bisect a longest unresolved coordinate, weighting the scale width twice, with the midpoint in both halves. Failure to resolve a terminal box raises an exception. The completed tree tests 62,787 boxes, including intermediate boxes.
+
+\begin{verbatim}
+python3 -B checks/local.py
+bash verify.sh
+\end{verbatim}
+Run these from the supplement directory after building the parent Lean project. The finite cover is separate from Lean. The file \texttt{lean/Defects.lean} checks the arithmetic of the runs, the sum over priced rows, the surplus bounds conditional on those rows, and the radius comparison on the parent mesh model. In particular the hypothesis \texttt{Input} asks for the appropriate rows whenever a shortened walk competes at $R$. The paper supplies their geometric construction. The existing fan hypothesis handles $b=L$. Neither hypothesis has been derived from arbitrary real coordinates in Lean.
+
+\paragraph{What remains.}
+At $R$ the case $j\ge2$ with multiple positive deficits is still open here. The obstruction is most pronounced when the earliest irregular vertex has seven neighbors with three successive neighbors on the inner side. The two triangles at the central ray can require two transfers on the same side. Section 6 treats this as a loss and therefore cannot recover a full extra unit.
+
+\begin{thebibliography}{4}
+\bibitem{S} A. Sch\"urmann. \href{https://doi.org/10.1007/s00454-002-0747-6}{On extremal finite packings}, 2002. Problem 1.
+\bibitem{B} K. B\"or\"oczky Jr. and I. Z. Ruzsa. \href{https://doi.org/10.1007/s00454-006-1277-4}{Note on an inequality of Wegner}, 2007. \href{https://www.renyi.hu/~carlos/wegner.pdf}{Author manuscript}.
+\bibitem{P} \emph{Minimum hulls of equal disks via angular defect}, companion research draft, 15 December 2026. Sections 2--4, 8 and 14--19. See \texttt{../../paper/main.tex} relative to this source.
+\bibitem{O} \emph{A necessary boundary structure at the corner radius}, Supplement II, 15 December 2026. Theorem 1. See \texttt{../../outer/paper/main.tex}.
+\end{thebibliography}
+\end{document}

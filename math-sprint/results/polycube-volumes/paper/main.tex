@@ -1,0 +1,307 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Three small gaps in the volume spectrum of polycubes},pdfauthor={Shishir Pai}}
+% Colours used only inside the figures.
+\definecolor{navy}{HTML}{173955}
+\definecolor{jade}{HTML}{00796D}
+\definecolor{clay}{HTML}{B54827}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sq}{[0,1]^2}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{Three small gaps in the volume\\spectrum of polycubes}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much volume can a convex hull add to a collection of unit cubes connected along faces? Three of the first possible answers, $5/3$, $11/6$ and $13/6$, impose arithmetic restrictions on the number of cubes. For the first there is also a geometric rigidity statement. These are Conjectures 1 and 2 under \emph{Conjectures for $d=3$} in Kurz. We prove necessity without restricting the box dimensions.
+\end{abstract}
+
+\section*{Introduction}
+How much volume can a convex hull add to a collection of unit cubes connected along faces? Three of the first possible answers, $5/3$, $11/6$ and $13/6$, impose arithmetic restrictions on the number of cubes. For the first there is also a geometric rigidity statement.
+
+Write $P=C+[0,1]^3$ for the union of the cubes, where $C\subset\Z^3$ is finite and connected by unit coordinate steps. Define
+\[
+ n=\#C,\qquad m=6\bigl(\vol(\conv P)-n\bigr).
+\]
+A box is an axis-parallel lattice box. All dimensions below are positive integers.
+
+\begin{theorem}\label{thm}
+The following statements hold.
+\begin{enumerate}
+\item For $n\ge5$, the value $m=10$ occurs exactly when $n+2=abc$ for some $a,b,c\ge2$. Every such polycube is a box with two cells removed.
+\item For $n\ge7$, the value $m=11$ occurs exactly when at least one of the following conditions holds.
+\begin{itemize}
+\item $n+2=abc$ for some $a,b,c\ge2$.
+\item $n+3=2vw$ for some $v,w\ge2$.
+\item $n\equiv2\pmod 6$.
+\end{itemize}
+\item For $n\ge7$, the value $m=13$ occurs exactly when $4\mid n$ or $n\equiv1\pmod6$.
+\end{enumerate}
+\end{theorem}
+
+These are Conjectures 1 and 2 under \emph{Conjectures for $d=3$} in Kurz~\cite[\S II.6, p.~66]{kurz}. The constructions and the layer inequality are due to Kurz. His computations cover several long boxes \cite[\S II.13]{kurz}. We prove necessity without restricting the box dimensions.
+
+\paragraph{Proof outline.}
+Twice the excess area in one planar layer is its \emph{defect}. A direction with total defect at least two leaves very little room for changes of layer shape. We bound the cost of these changes using mixed area. If all three totals are at most one, we compare actual cells in perpendicular layers. Each departure from the full projection forces a missing cell in another direction. Only two layers can depart, and the resulting small cases give the stated restrictions.
+
+\paragraph{Verification.} The mathematical proof below is independent of enumeration. Lean verifies the projection bound of Lemma~\ref{proj} under the two perpendicular bounds on missing triples.
+
+\section{The cost of a layer change}
+In Sections 1--4 take $m\in\{10,11\}$. Choose an axis and translate so that the successive layers of lower corners are nonempty sets $C_0,\ldots,C_{h-1}\subset\Z^2$. Put
+\[
+ K_t=\conv(C_t)+\sq,\quad d_t=2(|K_t|-\#C_t),\quad D=\sum_t d_t .
+\]
+Here $|\cdot|$ is area. Write $\beta(K)$ for the smallest axis-parallel rectangle containing $K$. We call a rectangle \emph{thin} if one side has length one. If any dimension of the whole box is one, the hull is a prism and $m$ is divisible by three. We may thus assume all dimensions are at least two.
+
+\paragraph{Defects.}
+For $Q=\conv C_t$, Pick's formula and $|Q+\sq|=|Q|+w_x(Q)+w_y(Q)+1$, with $w_i$ denoting coordinate widths, give
+\[
+ d_t=2\#((Q\cap\Z^2)\setminus C_t)
+ +\sum_{(u,v)}\bigl(|u|+|v|-\gcd(|u|,|v|)\bigr).
+\]
+The sum runs over edge vectors of $Q$, counting a segment in both directions and a point with no edges. Thus $d_t$ is a nonnegative integer. Defect zero means a full rectangle of cells. Defect one forces a single nonaxial edge with $|u|=|v|=1$. By convexity this gives a rectangle with both sides at least two missing one corner cell. Its hull is the rectangle with a unit right triangle of area $1/2$ cut off. We call this a \emph{clipped rectangle}.
+
+\paragraph{The layer inequality of Kurz \cite[p.~59]{kurz}.}
+Set $U(K,H)=\conv(K\cup H)$ and write
+\[
+ w(K,H)=2(2|U(K,H)|-|K|-|H|),\qquad
+ W=\sum_{t=0}^{h-2} w(K_t,K_{t+1}).
+\]
+Let $A_t=U(K_{t-1},K_t)$, $B_t=U(K_t,K_{t+1})$, with absent neighbours empty. Define $2V(A,B)=|A+B|-|A|-|B|$ and $L_t=2(V(A_t,B_t)-|K_t|)$. Then
+\begin{equation}\label{eq:layer}
+ m\ \ge\ 3D+W+L,\qquad L=\sum_t L_t .
+\end{equation}
+Indeed the sections at the ends of slab $t$ contain $A_t,B_t$. Integrating their Minkowski interpolation gives at least $(|A_t|+|B_t|+V(A_t,B_t))/3$ in volume. Summation gives \eqref{eq:layer}.
+
+All costs are nonnegative integers. Twice mixed area is integral by the polygon support formula $2V(A,B)=\sum_e h_B(\nu_e)\gcd(|u_e|,|v_e|)$, with $\nu_e$ the primitive outward normal to each lattice edge $(u_e,v_e)$ of $A$. By monotonicity and the mixed area inequality $V(A,B)\ge\sqrt{|A||B|}$, $L_t\ge1$ if either end strictly enlarges $K_t$. Also $w(K,H)\ge1$ for a change and $w(K,H)\equiv d_K+d_H\pmod2$ by half-integrality of lattice areas.
+
+\section{Directions with total defect at least two}
+If the hulls are constant, $m=3D$. Thus in every direction at least one change occurs, $W,L\ge1$, and $D\le3$. We first treat any direction with $D\ge2$.
+
+\paragraph{Total defect three.}
+Only $m=11$ is possible, with $W=L=1$. There is a single change between nested hulls $K\subsetneq H$ with $|H|-|K|=1/2$. The bounding rectangles coincide. Indeed, an extension of one unit adds at least one unit of area by the trapezoid joining the two parallel supporting segments, each of length at least one. These segments exist because each hull has $\sq$ as a summand.
+
+There is exactly one layer of type $K$. To see this, orient the sequence with $q$ such layers first. Over their height the hull interpolates from $K$ to $H$, followed by a prism over $H$. This description is exact by nesting and convexity. Hence
+\begin{equation}\label{eq:nested}
+ m-3D=2q\bigl(|H|-|K|+V(K,H)-|K|\bigr)\ge 2q.
+\end{equation}
+If $H$ fills the common rectangle $\beta$, the number of missing cells in the box is $D/2+1/2=2$. Otherwise every layer has positive defect and the two types have opposite defect parities. Thus $h=2$ with defects one and two. The clipped rectangle must be $H$, since a larger hull than a clipped rectangle by $1/2$ would fill $\beta$. The two areas are $|\beta|-1/2$ and $|\beta|-1$, so three cells are missing and $n+3=2|\beta|$.
+
+\paragraph{Total defect two.}
+Now $W+L\le5$. First suppose all $K_t$ are rectangles. There is one defect-two layer with a single missing cell in its rectangle. Filling it preserves the hull and gives $m'=m-6$. By Kurz's small-values theorem \cite[pp.~59--60]{kurz}, $4$ is impossible and $5$ gives a box minus a corner. This gives the required condition on $n+2$.
+
+Suppose some hull is nonrectangular. If all bounds coincide, either there are two clipped layers, or just one nonrectangular layer $K$ of defect two. In the latter case put $r=|\beta|-|K|$, a positive integer. Its neighbour is $\beta$, and $V(K,\beta)=|\beta|$ since their widths agree. Thus $W+L\ge4r$, forcing $r=1$. In both cases the box lacks exactly two cells.
+
+It remains to consider unequal bounds. Starting at a nonrectangular layer, take the first change of bounds on a path to a different one. The bounding rectangle of this pair has both sides at least two. We show in Lemma~\ref{cost} that this change alone uses five units of $W+L$.
+
+\section{A change of bounds}
+\begin{lemma}\label{cost}
+Suppose two consecutive layers have total defect at most two, have different bounding rectangles, and the bounding rectangle of their union is not thin. If their interface cost $w$ plus the two incident $L_t$ terms is at most five, one hull is a clipped $2\times b$ rectangle and the other is the full $2\times(b-1)$ rectangle obtained by deleting the end row containing the clip, up to symmetries. The cost is at least five.
+\end{lemma}
+\begin{proof}
+If neither hull contains the other, both $L_t$ terms are positive. At least one area gain in forming the joint hull is at least one by the trapezoid argument, and the other is at least $1/2$. Thus $w\ge3$. Equality would require one clipped rectangle $K$ and one rectangle $R$ by parity. If $R\not\subseteq\beta(K)$, each extends past the other's bounds and $w\ge4$. Otherwise $R$ contains the clipped corner point, so their joint hull is $\beta(K)$ and $w\ge1+2\cdot2=5$. Here a proper lattice subrectangle of a nonthin rectangle loses at least two units of area.
+
+Now let $K\subsetneq H$. If $K$ is nonrectangular and $H$ rectangular, then $w>4$ by the loss of at least two units from the bounds plus the strict clip. Otherwise the smaller layer contributes at least two to $L$. For a rectangular $K$ this follows from the identity, for sides $a,b$,
+\[
+ 2(V(K,H)-|K|)=b(w_x(H)-a)+a(w_y(H)-b).
+\]
+A value of one would make $H$ thin. If both are nonrectangular, both are clipped. Write $K=Q+\sq$ and $H=Q'+\sq$. Then $Q\subsetneq Q'$ by support functions and $Q$ has positive area. By bilinearity,
+\[
+ 2(V(K,H)-|K|)=2(V(Q,Q')-|Q|)+\sum_{i=x,y}(w_i(Q')-w_i(Q))\ge2.
+\]
+The first term is a positive integer and the second at least one.
+
+Consequently we need $|H|-|K|\le3/2$. Two nested rectangles, or two nested clips with different bounds, differ by at least two. For a smaller rectangle inside a nonrectangular defect-two hull the difference would be one by integrality. Any generating unit cell outside the rectangle has disjoint interior from it. One such cell would exhaust the difference, making the union convex and hence rectangular, a contradiction. The only remaining possibility is a rectangle inside a clip with bounds differing by exactly two units of area. The deleted strip must contain the clipped corner, giving precisely the stated pair with $w=3$.
+\end{proof}
+All other interfaces now have cost zero. The clipped hull occurs twice, and the smaller rectangle occurs $q\ge1$ times. Equation~\eqref{eq:nested} gives $m=6+5q$, since the area difference is $3/2$ and the mixed area gain is one. Thus $m=11$, $q=1$ and $n=2(2b-1)+2(b-1)\equiv2\pmod6$.
+
+\section{When all three total defects are at most one}
+Choose a longest axis, say $x$, of length $h$. Write $S_i=\{(y,z):(i,y,z)\in C\}$ and $\Pi=\bigcup_i S_i$. Each $S_i$ is a rectangle of cells, possibly with a corner missing. Across all $i$ at most one such corner is missing. The same statement holds after permuting axes.
+
+\begin{lemma}\label{proj}
+At most two layers $S_i$ differ from $\Pi$.
+\end{lemma}
+\begin{proof}
+For each $i$, mark each pair $(y,z)\in\Pi\setminus S_i$ with a $Y$ if $y$ occurs in $S_i$, and with a $Z$ if $z$ occurs in $S_i$. The pair may receive both marks. A $Y$ gives a missing triple $(i,y,z)$ inside the bounding rectangle of the slice at $y$. Indeed, that slice uses $i$ because $y$ occurs in $S_i$, and uses $z$ because $(y,z)\in\Pi$. There is at most one such triple over \emph{all} slices at $y$. Likewise there is at most one $Z$ in total.
+
+Projecting a connecting path shows that $\Pi$ is connected by unit steps. A path from a nonempty proper $S_i$ to its complement in $\Pi$ first leaves $S_i$ by a step that preserves $y$ or $z$. The new pair therefore receives a mark. This proves the bound.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.54cm,y=.54cm,font=\small]
+\foreach \x/\name in {0/{S_i},8/{\Pi}} {
+ \begin{scope}[shift={(\x,0)}]
+ \fill[jade!18] (0,0) rectangle (3,2);
+ \draw[navy!65,step=1] (0,0) grid (4,2);
+ \node[navy] at (2,-.55) {$\name$};
+ \end{scope}}
+\fill[clay!16] (11,0) rectangle (12,1);
+\draw[clay,thick] (11,0) rectangle (12,1);
+\draw[clay,thick,dashed] (3,0) rectangle (4,1);
+\draw[-stealth,clay,thick] (2.45,.5) -- (3.36,.5);
+\node[clay] at (3.65,.5) {$Z$};
+\draw[navy,->] (-.45,0) -- (-.45,1.6) node[above] {$z$};
+\draw[navy,->] (4.25,0) -- (5.6,0) node[right] {$y$};
+\end{tikzpicture}
+\caption{A step in the $y$ direction preserves $z$, giving a $Z$ mark in layer $i$.}
+\label{fig:marks}
+\end{figure}
+
+\paragraph{A rectangular layer equal to $\Pi$.}
+Write $\Pi$ as an $a\times b$ rectangle, with $a,b\ge2$. For a layer of dimensions $a',b'$ with $\epsilon\in\{0,1\}$ corners missing, its two mark counts are
+\[
+ a'(b-b')+\epsilon,\qquad b'(a-a')+\epsilon .
+\]
+If $\epsilon=1$ both bounds agree with $\Pi$ and every other layer equals $\Pi$. At most one cell is missing from the box, so $m\le6$. Otherwise, if $a'<a$ we get $b'=1$, hence $a'=1$ and $a=b=2$. The other case is symmetric. This singleton uses both marks. All other layers are full. If the singleton is interior the hull is the box, giving $m=18$. At an end the last slab has volume $\int_0^1(1+s)^2\,ds=7/3$, so $m=8$.
+
+\paragraph{A clipped layer equal to $\Pi$.}
+It occurs once. For $h\ge3$, Lemma~\ref{proj} gives $h=3$ and the two other layers are distinct proper rectangles $T,U$, since each has exactly one mark and the marks differ. Write $K$ for the clipped hull and $\beta$ for its bounds. Every rectangle $R$ among $T,U$ is inside $K$ and has area at most $|\beta|-2$. Hence $w(K,R)\ge3$ and its adjacent mixed-area contribution is at least two by the rectangle formula in Lemma~\ref{cost}.
+
+If $K$ lies between the rectangles we obtain $m\ge3+2(3+2)=13$. Otherwise take the order $K,T,U$. Since $w(T,U)\ge2$ and $m\le11$, we must have $w(K,T)=3$ and $w(T,U)=2$ by parity. Thus $T$ is a $2\times(b-1)$ rectangle inside a clipped $2\times b$ hull. The rectangles $T,U$ must be nested since nonnested rectangles each gain at least one in area. As $T$ already has maximum possible area, $U$ is obtained by deleting a single cell of $T$. This requires $b=2$, giving $n=3+2+1=6$. Moreover $U$ contributes at least one to $L$, so $m\ge3+3+2+2+1=11$. This case lies outside both claims.
+
+\paragraph{The smallest box.}
+For $h\ge3$ some layer equals $\Pi$ by Lemma~\ref{proj}, so only $h=2$ remains. All dimensions are two. If any layer in any direction is full, use the rectangular argument along that axis. Otherwise each pair of opposite layers has at most one layer of size three and the other has size at most two. Thus $n=5$. The three missing vertices of $\{0,1\}^3$ cannot lie on one face, as the opposite face would be full. When two lie on a face they must be adjacent, since the two occupied positions there form a rectangle. Each pair of missing vertices is therefore adjacent or antipodal. Three vertices cannot have pairwise opposite coordinate-sum parity. This completes necessity for $m=10,11$.
+
+\section{The remaining value, \texorpdfstring{$m=13$}{m = 13}}
+Assume $m=13$ and $n\ge7$. We prove $4\mid n$ or $n\equiv1\pmod6$. As above, all box dimensions are at least two and $D\le3$ in each direction. We will use two refinements of the argument.
+
+\paragraph{Runs of equal hulls.}
+Group consecutive identical hulls into maximal runs. For a run of length $q$ with hull $K$, let $A$ and $B$ be its two end polygons, obtained by adjoining the adjacent hull and taking the convex hull at each end, with an absent neighbour contributing nothing. Set
+\[
+ c(K;A,B)=2(|A|-|K|)+2(|B|-|K|)+2(V(A,B)-|K|).
+\]
+The same integration as in \eqref{eq:layer}, now across the whole run, gives
+\begin{equation}\label{eq:run}
+ 13-3D\ \ge\ \sum_{\rm runs} q\,c(K;A,B).
+\end{equation}
+If equality holds, the sections are exactly the interpolated ones. Any strict enlargement at one height would increase volume on an interval by convexity. In particular the support in any fixed horizontal direction must be concave as a function of height. This follows by joining support points at two heights.
+
+For an interface with joint hull $U$, its contribution from the side $K$ is at least
+\[
+ f(K,U)=2(|U|-|K|)+2(V(K,U)-|K|).
+\]
+One may add the two sides of one interface. When using several interfaces, count both area increases but count the mixed term only once per run. We will state explicitly where this matters. Every strict increase costs at least two. An area gain of at least $3/2$ costs at least five, since for $s=|K|\ge1$ we have $2(\sqrt{s(s+3/2)}-s)>1$ and the mixed term is integral.
+
+\paragraph{Holes and the small-defect case.}
+No layer has a missing lattice point in its planar hull of lower corners. Such a hole would require defect two or three. By the defect formula the filled lattice set would be a rectangle or a rectangle missing a corner, with just one point to add. This point has an occupied neighbour. Filling it would preserve the hull and give $m=7$, impossible by Kurz \cite[p.~60]{kurz}.
+
+If every $D\le1$, Section~4 leaves only the clipped projection case with $h=3$. Write $\Pi=X\times Y\setminus\{(0,0)\}$, with $\#X=a,\#Y=b$. A proper rectangle of size $a'\times b'$ with one mark satisfies
+\[
+ (a-a')b'+(b-b')a'\le2,
+\]
+since the absent corner cancels at most one mark. If both dimensions shrink this forces $a=b=2$. If only one shrinks, the other has length two and the omitted row or column is uniquely determined by the absent corner. The two distinct rectangles therefore force $a=b=2$ in all cases. Thus $n\le3+2+2=7$, as required.
+
+\section{Excluding total defect three for \texorpdfstring{$m=13$}{m = 13}}
+The right side of \eqref{eq:run} is at most four. Some layer is nonrectangular since there are no holes. If bounds change, start there and take the first change of bounds. Its joint bounds are nonthin. If both sides increase, one gains at least one in area by the trapezoid argument, the other at least $1/2$, so the total cost is at least five. If the hulls are nested, the area gain is at least one and must be exactly one to avoid cost five.
+
+For such a nested pair, different bounds and equal area parity leave only the following possibilities. Two rectangles or two clips differ by at least two in area. For a defect-two layer and a rectangle, the area-one case is impossible by the single-cell argument of Lemma~\ref{cost} if the rectangle is smaller, and by the loss from the bounds if it is larger. The parity and the total defect exclude all other pairs. Hence all bounds are a common rectangle $\beta$.
+
+\paragraph{A single layer of defect three.}
+Its area loss from $\beta$ is an odd multiple of $1/2$. A loss of $1/2$ would make its hull a clip. Indeed a missing extreme corner forces the unit triangle at that corner to be absent, by integrality of vertices. With no holes this means defect one. A loss of $3/2$ or more already costs at least five.
+
+\paragraph{Three layers of defect one.}
+Every maximal run of identical clips has a neighbouring joint hull equal to $\beta$, since different clips together span $\beta$ and constant hulls are impossible. Each clipped layer thus costs at least two in \eqref{eq:run}. This gives at least six.
+
+\paragraph{Defects two and one.}
+Write $K$ for the defect-two hull and $H$ for the clip. A loss $|\beta|-|K|\ge2$ gives an area gain of at least $3/2$ against either neighbour. Hence $|K|=|\beta|-1$. An interface $K,\beta$ would cost four, leaving no room for $H$ to meet a different hull. More explicitly, even if $H$ also meets $K$, the additional area term is at least one. At a $K,H$ interface, nonnesting costs at least five, since the gains differ by $1/2$ and both mixed terms are positive.
+
+Thus $K\subset H$. If only these two layers occur, \eqref{eq:nested} gives $m-9\le3$ since $V(K,H)\le V(K,\beta)=|\beta|$. Otherwise $K,H$ must be followed by a run of $\beta$ layers, up to reversal. Both smaller runs cost at least two, so equality is necessary in \eqref{eq:run}. The sections at heights $0,1,2$ must therefore be $K,H,\beta$. Put the clipped corner at the origin. The minima of $x+y$ on these sections must form a convex sequence. As the last two minima are one and zero, the first must be at least two. This would remove a triangle of area two from $K$, a contradiction.
+
+\section{A single layer of defect two for \texorpdfstring{$m=13$}{m = 13}}
+Here and in the next section $D=2$, so \eqref{eq:run} allows seven. Let $K$ denote the sole defective hull. It is nonrectangular, as holes have been excluded. A change between two rectangles with nonthin joint bounds costs at least six. Indeed, in a nested pair the smaller loses at least two units of area, and in a nonnested pair both gain at least one. This would leave too little even for the area terms $w\ge2$ at an interface with $K$.
+
+If all bounds agree, write $r=|\beta|-|K|$. An interface with $\beta$ costs $4r$, so $r=1$. Only two cells are then missing from the box, giving $m\le12$. Otherwise the first change of bounds from $K$ must involve $K$ itself. Write $R$ for the rectangular neighbour there and $U=U(K,R)$.
+
+The area cost $w$ is even and at least four. Indeed, $w=2$ would require nesting with an area difference of one, ruled out by the single-cell argument in Lemma~\ref{cost} or by the loss from the bounds. If nested, an area gain of at least three gives cost at least eight. If nonnested both mixed terms are positive. Thus $w=4$ in either case. The cost is at least six including mixed terms, so no other change is possible since every other area cost would be even. Consequently $K$ is an end layer and all other layers equal $R$.
+
+\paragraph{Nested hulls.}
+The inclusion $K\subset R$ is impossible as the area difference would include at least two units from the change of bounds alone, in addition to the loss of $K$ from its own bounds. Thus $R\subset K$ with area difference two. The $R$ run must have length one by \eqref{eq:run}. Write $a,b$ for the sides of $R$ and $a+p,b+q$ for the widths of $K$. Exact interpolation in \eqref{eq:nested} gives
+\[
+ bp+aq=3,\qquad n=2ab+1.
+\]
+If $p,q>0$, then $a+b\le3$ and $n\le5$. Otherwise $3$ divides $ab$, since the unchanged dimension cannot be one. This gives $n\equiv1\pmod6$.
+
+\paragraph{Nonnested hulls.}
+The rectangle $R$ gains at least $3/2$ in area. Indeed $K$ extends across some side of $R$ of length at least two, giving this bound by the trapezoid argument. If $R$ is thin, use the extension across its long side, since $K$ has both widths at least two. For a unit square use $|K|\ge3$, since a nonrectangular hull needs at least two cells and has defect two.
+
+Hence $|U|-|R|=3/2$ and $|U|-|K|=1/2$. The two minimum costs five and two exhaust the allowance. Thus $R$ occurs once and $2(V(R,U)-|R|)=2$. Writing $a,b$ for its sides and $p,q$ for width increases from $R$ to $U$, $bp+aq=2$. If both increases are positive then $R$ is a unit square, already excluded by $|K|\ge3$. Otherwise the unchanged dimension is two. Since $|K|=|R|+1$, we get $n=2|R|$, divisible by four.
+
+\section{Two clipped layers for \texorpdfstring{$m=13$}{m = 13}}
+Again the allowance is seven. Equal bounds would leave just two cells missing. A change between two rectangles with nonthin joint bounds costs at least six. At an interface with a clip the extra area terms cost at least two unless the joint hull is the clip's own bounding rectangle and the rectangle fills it. In this last case the clip itself pays two, independently of the rectangle pair. Thus the first change of bounds reached from a clipped layer must involve a clip.
+
+\paragraph{Two clips with different bounds.}
+If their bounds are nested but their hulls are not, their areas differ by at least two and the smaller gains at least $5/2$, the larger at least $1/2$. Both mixed terms are positive, giving cost at least eight. If neither bounding rectangle contains the other, each side gains at least one and each mixed term is at least two. For the latter fact use the decomposition in Lemma~\ref{cost} with the joint hull $U$ as the larger body. Indeed $U=\conv(Q\cup Q')+\sq$ and both original lower-corner hulls have positive area.
+
+For nested clips the area difference must be two, since three or more costs at least eight. This is a strip of length two. The area term is four and the mixed term at least two. Any further change must therefore have area cost one, adjoining a full rectangle to one of the clips at equal bounds. At the larger clip this gives an extra mixed term of at least one. At the smaller clip $K$ it raises its mixed term to
+\[
+ 2(V(\beta(K),H)-|K|)=3
+\]
+where $H$ is the larger clip, by the rectangle formula. Both possibilities exceed seven. Hence there are just two layers, of sizes $2b-1$ and $2(b+1)-1$, giving $n=4b$.
+
+\paragraph{A clip $K$ and a rectangle $R$ with different bounds.}
+If neither contains the other and $R\subseteq\beta(K)$, then their joint hull is $\beta(K)$. The rectangle gains at least two and the clip pays two, giving total cost at least eight. Otherwise, in the nonnested case, each extends past the other's bounds. Both gain at least one and both mixed terms are at least two, using the rectangle formula and the decomposition for a clip as above. If $K\subset R$ then $|R|-|K|\ge5/2$. The mixed term is at least three since $|K|\ge7/2$ and $2(\sqrt{s(s+5/2)}-s)>2$ for $s>2$.
+
+It remains that $R\subset K$. Put $d=|\beta(K)|-|R|$. The area cost is $2d-1$ and the mixed term on $R$ is at least two. Thus $d=2$ or $3$. If $d=3$, the mixed term must be exactly two. With sides $a,b$ and width increases $p,q$ as before we get $bp+aq=2$ and $pq=1$. This forces $a=b=p=q=1$. No other change is possible and $R$ occurs once. The two identical clips each contain three cells, giving $n=7$.
+
+\paragraph{The last possibility, $d=2$.}
+The clip $K$ has bounds $2\times b$ and $R$ is the $2\times(b-1)$ rectangle left by deleting the row with the missing corner. The $R$ run pays at least five, hence has length one. Its interface with $K$ costs three in area and at least two in mixed area.
+
+We spell out the effect of the two remaining units. The only possible further changes have area cost one or two. A change of cost two between rectangles would have to involve $R$ itself, as otherwise there would be an additional positive mixed term. It must be nested, with area difference one. If the new rectangle is smaller it pays at least three. If it is larger, $R$ must be a $2\times1$ rectangle and the new one a $3\times1$ rectangle. The mixed term at $R$ is then $2(V(K,[0,3]\times[0,1])-2)=4$, again too much. A cost-two change between clips would require equal bounds and distinct clips. Both would pay a positive mixed term, also impossible.
+
+A change of area cost one can only join a clip to its own bounding rectangle. Each such clip pays at least two, including its mixed term. Two such changes would need at least two area units and at least one additional mixed unit, so at most one occurs. If there is no further change, the two clips are identical and \eqref{eq:nested} gives $m=11$.
+
+Suppose there is exactly one. If the two clips are in the same run, that run must meet its full bounding rectangle at one end and pays at least four by \eqref{eq:run}. Otherwise, the only order up to reversal is
+\[
+  K,\quad R,\quad H
+\]
+where $H$ is a clip with bounds $R$. Indeed, a separate second clip must meet a rectangle, and the change between $K$ and $R$ is already fixed. The costs five and two force equality in \eqref{eq:run}. Choose the coordinate pointing toward the deleted row. At the successive heights $1,2,3$ the maxima of that coordinate on the interpolated sections are $b,b-1,b-1$. This contradicts concavity. The proof of necessity for $m=13$ is complete.
+
+\paragraph{A further restriction on shape.}
+Every example with $m=13$ and $n\ge7$ has a box dimension equal to two. Indeed, Section~5 has a $2\times2$ projection in its surviving small-defect case. Section~6 excludes defect three. Section~7 leaves only two-layer examples. In Section~8 the surviving pairs of clips have two layers, and the singleton with two identical clips has a $2\times2$ projection. In particular the exclusion in a box with all three dimensions at least three refers to the smallest bounding box, since examples can always be placed in larger boxes.
+
+\section{Constructions}
+For completeness we give the constructions of Kurz~\cite[pp.~61--62]{kurz}. For $n+2=abc$, remove opposite corner cells. Only two disjoint tetrahedra of volume $1/6$ each are lost from the hull, giving $m=10$. For $m=11$, $n\ge7$ allows $c\ge3$ after relabelling. Remove $(0,0,0)$ and $(a-1,b-1,1)$ instead, losing only the first tetrahedron. In both constructions successive rectangular layers, each missing at most one corner, overlap and are connected.
+
+For $n+3=2vw$ with $n\ge7$, take $v\ge3$ by interchanging factors. In a $2\times v\times w$ box remove the three cells with lower corners $(0,0,0),(1,0,0),(0,1,0)$. The bottom layer has defect one and a clipped hull $K$ of dimensions $2$ by $v-1$. The other layers have full hull $H$ of dimensions $2$ by $v$. Since $|H|-|K|=5/2$ and $V(K,H)-|K|=3/2$, equation~\eqref{eq:nested} gives $m=3+2(5/2+3/2)=11$.
+
+For $n=6k+2$, add a $1\times2$ rectangle of two cells on a $2\times3$ end face of a $2\times3\times k$ box. Here $D=0$, the area difference is four and the mixed area gain is $3/2$. Again $m=2(4+3/2)=11$. Both end layers are connected and supported by a full layer.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.69cm,y=.69cm,font=\small]
+\begin{scope}
+\fill[jade!18] (0,2) -- (1,2) -- (1,1) -- (2,1) -- (2,4) -- (0,4) -- cycle;
+\fill[clay!22] (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+\draw[navy!60,step=1] (0,0) grid (2,4);
+\draw[jade,very thick] (0,2) -- (1,1) -- (2,1) -- (2,4) -- (0,4) -- cycle;
+\node[navy] at (1,-.55) {$n=2vw-3$};
+\end{scope}
+\begin{scope}[shift={(6,0)}]
+\fill[jade!18] (0,0) rectangle (1,2);
+\draw[navy!60,step=1] (0,0) grid (2,3);
+\draw[jade,very thick] (0,0) rectangle (1,2);
+\node[navy] at (1,-.55) {$n=6k+2$};
+\end{scope}
+\end{tikzpicture}
+\caption{End layers in the two constructions. Green outlines show their planar hulls.}
+\label{fig:constructions}
+\end{figure}
+
+For $m=13$ and $n=6k+1$ put a single cell at a corner of the $2\times3$ end face. The area difference is five and the mixed area gain is $3/2$, giving $m=13$. For $n=4b$ with $b\ge2$, take two layers with bounds $2\times b$ and $2\times(b+1)$ sharing their bottom and side edges. Remove the upper left cell of the smaller and the upper right cell of the larger. They overlap and are connected. The smaller hull $K$ lies in the larger $H$. In the support formula for $2(V(K,H)-|K|)$ the top unit edge contributes one and the clipped diagonal contributes two. All other contributions vanish. Hence $m=6+4+3=13$ by \eqref{eq:nested}. This proves Theorem~\ref{thm}.
+
+\begin{thebibliography}{9}
+\bibitem{kurz} S. Kurz, \emph{Polyominoes with maximum convex hull. A diploma thesis and beyond}, Part II, December 2026. \href{https://arxiv.org/abs/2612.18485v1}{arXiv:2612.18485v1} [math.CO].
+\end{thebibliography}
+\end{document}

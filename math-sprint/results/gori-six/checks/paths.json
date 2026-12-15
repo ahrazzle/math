@@ -1,0 +1,10 @@
+{
+  "counts": [
+    3,
+    12
+  ],
+  "unit": 10,
+  "unequal": 120,
+  "permutation_checks": 4,
+  "six_unit_segments_volume": 2
+}

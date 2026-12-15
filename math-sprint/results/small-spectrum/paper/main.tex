@@ -1,0 +1,612 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The small convex hull spectrum of polycubes},pdfauthor={Shishir Pai}}
+% Colours used in figures and in the seed table.
+\definecolor{navy}{HTML}{173955}
+\definecolor{jade}{HTML}{00796D}
+\definecolor{clay}{HTML}{B54827}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sq}{[0,1]^2}
+\newcommand{\tbox}[1]{\mathsf{T}_{#1}}
+\newcommand{\fixbox}[2]{\mathsf{F}_{#1,#2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\defect}{\operatorname{def}}
+\newcommand{\capcost}{\mathcal D}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{The small convex hull spectrum\\of polycubes}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give necessary and sufficient conditions for all sixfold convex hull excesses from $0$ through $19$ for every $n\ge12$. In particular no face-connected union of $69$ lattice cubes has hull volume $433/6$. This contradicts the first assertion of Conjecture 3 in Part II, Section II.6 of Kurz. A bound on the number of missing cells in the outermost layers reduces an unbounded geometric problem to a finite calculation on $45$ rectangles. The reduction also gives an effective description for each fixed excess at sufficiently large sizes. Combined with a companion construction for larger excesses, this gives the spectrum in dimension three for every positive size.
+\end{abstract}
+
+\section{The proposed interval}
+Let $C\subset\Z^3$ be a finite set connected by unit coordinate steps. Put
+\[
+ P=C+[0,1]^3,\qquad n=\#C,\qquad m=6\big(\vol(\conv P)-n\big).
+\]
+The number $m$ is integral by lattice triangulation. Write $M(n)$ for its maximum at size $n$. Under \emph{Conjectures for $d=3$}, Kurz \cite[Part II, \S II.6, p.~66]{kurz} predicts in particular that for $n\ge12$ all integers in
+\[
+ [0,M(n)]\setminus\{1,2,3,4,5,7,8,10,11,13,14\}
+\]
+occur. Our results give three further sources of gaps, listed in Table~\ref{tab:gaps}.
+
+\begin{table}[!htbp]
+\centering
+\begin{tabular}{@{}crrrl@{}}
+\toprule
+$m$&First failure&Next failure&Third failure& First missing hull volume\\
+\midrule
+$16$ &119&839&1223&$730/6$\\
+$17$ &82&118&298&$509/6$\\
+\textcolor{clay}{$19$} &\textcolor{clay}{69}&81&117&$\textcolor{clay}{433/6}$\\
+\bottomrule
+\end{tabular}
+\caption{The first three sizes $n$ at which $m=16,17,19$ is absent, and the first missing hull volume.}
+\label{tab:gaps}
+\end{table}
+
+These targets lie below the maximum. For example the $69$ lower corners on two positive coordinate arms of length $34$ meeting at the origin already give $m=3\cdot34^2$. The prediction about values near the maximum is separate. A companion manuscript \cite{twenty} constructs all $20\le m\le M(n)$ for $n\ge12$. The small-value proof here is independent of that construction.
+
+\paragraph{Verification.} The proof uses exact finite calculations. Lean checks discrete estimates and arithmetic parts of the proof. The geometry and enumeration are outside the Lean verification.
+
+\section{Exact conditions}
+Write $\tbox{r}(t)$ if $t=abh$ with $2\le a\le b\le h$ and $b\ge r$. Write $\fixbox{i}{r}(t)$ if $t=ibh$ with $r\le b\le h$. In particular $\tbox{2}(t)$ means that $t$ has at least three prime factors counted with multiplicity. In Table~\ref{tab:class}, a comma between conditions means \emph{or}.
+
+\begin{theorem}\label{class}
+For $n\ge12$ the conditions in Table~\ref{tab:class} are necessary and sufficient for $m$ to occur.
+\end{theorem}
+
+\begin{table}[!htbp]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$m$& At least one condition must hold\\
+\midrule
+$0,6,9,12,15,18$ & Always\\
+$1,2,4,7$ & Never\\
+$3$ & $n+1$ is composite\\
+$5$ & $\tbox{2}(n+1)$\\
+$8$ & $n\equiv1\pmod4$\\
+$10$ & $\tbox{2}(n+2)$\\
+$11$ & $\tbox{2}(n+2),\ \fixbox{2}{2}(n+3),\ n\equiv2\pmod6$\\
+$13$ & $n\equiv0\pmod4,\ n\equiv1\pmod6$\\
+\midrule
+$14$ & $\tbox{3}(n+3),\ \fixbox{2}{2}(n+4),\ \fixbox{3}{2}(n+4),$\\
+     & $n\equiv3\pmod4,\ n\equiv4\pmod9,\ n\equiv5\pmod6$\\
+$16$ & $\tbox{2}(n+3),\ \tbox{2}(n+4),\ \fixbox{2}{3}(n+5),\ n\equiv2\pmod4$\\
+$17$ & $n\not\equiv10\pmod{12},\ n\equiv4\pmod{10},$\\
+     & $\tbox{2}(n+3),\ \fixbox{2}{2}(n+4),\ \fixbox{3}{2}(n+5)$\\
+$19$ & $n\not\equiv9\pmod{12},\ n\equiv3\pmod{10},\ n\equiv3\pmod9,$\\
+     & $\tbox{2}(n+4),\ \fixbox{2}{2}(n+5)$\\
+\bottomrule
+\end{tabular}
+\caption{Conditions for $m$ to occur at $n\ge12$. A comma between conditions means \emph{or}.}
+\label{tab:class}
+\end{table}
+
+\paragraph{Reading the last two rows.}
+At $n=69$ the residues modulo $12,10,9$ are $9,9,6$. The numbers $n+4=73$ and $(n+5)/2=37$ are prime. At $n=82$ the residues modulo $12,10$ are $10,2$, while $n+3=5\cdot17$, $(n+4)/2=43$ and $(n+5)/3=29$. Thus all alternatives fail in the respective rows.
+
+\paragraph{Scope and provenance.}
+Kurz proves the rows up to $8$ and gives the constructions for $10,11,13$ \cite[pp.~58--62]{kurz}. We recover those rows in the range $n\ge12$ and give an independent verification of the necessary conditions for $10,11,13$. The row $14$ concerns a value excluded from the prediction. The family of gaps for $16$ also has a separate enumeration-free proof \cite{prime}. We make no claim that any sequence of prime obstructions is infinite.
+
+\paragraph{Row 16 and the prime test.}
+For $n\ge12$ the condition in row $16$ of Table~\ref{tab:class} fails exactly when $P_\star=(n+3)/2$, $Q_\star=(n+5)/4$ and $R_\star=(n+4)/3$ are all prime integers, which is the criterion of \cite{prime}. If all three are prime, then $n+3=2P_\star$ and $n+4=3R_\star$ have two prime factors each, so $\tbox{2}$ fails for both, and $n+5=2\cdot2Q_\star$ where $2Q_\star$ has no factorization $bh$ with $3\le b\le h$, so $\fixbox{2}{3}(n+5)$ fails. Also $n=4Q_\star-5\equiv3\pmod4$. Conversely, $n\equiv0\pmod4$ gives $\tbox{2}(n+4)$, $n\equiv1\pmod4$ gives $\tbox{2}(n+3)$, and $n\equiv2\pmod4$ is in the row. Let $n\equiv3\pmod4$ and suppose the row fails. Failure of $\tbox{2}(n+3)$ makes $P_\star$ prime. Failure of $\fixbox{2}{3}(n+5)$ makes $Q_\star$ prime, since $Q_\star=4$ would need $n=11$. Then $P_\star=2Q_\star-1$ is a prime above three and $Q_\star>3$, so $Q_\star\equiv1\pmod3$ and $R_\star$ is an integer. Failure of $\tbox{2}(n+4)$ makes $R_\star$ prime.
+
+\section{Two budgets for a stack of layers}
+For $m=0$ take a straight row. For $m=6,9,12,15,18$ use a planar polyomino with doubled area excess $m/3$, and for $m=3$ do the same when $n+1$ is composite. These planar existence statements and the necessity at $m=3$ follow from \cite[Theorem 3 and Part II, pp.~57--59]{kurz}. We henceforth consider $3\nmid m$. All box dimensions are at least two, since a planar layer has half-integral hull area.
+
+\paragraph{Saturation.}
+Let $Q=\conv C$. Replacing $C$ by $Q\cap\Z^3$ preserves the hull $Q+[0,1]^3$. Write $N=n+k$ for the resulting size and $m'=m-6k\ge0$ for the resulting excess. Every coordinate level of the minimal box is occupied and the original contacts between successive levels persist. We do not need to assume the enlarged set is connected.
+
+Order the box dimensions as $2\le a\le b\le h$. Slice perpendicular to the long axis at integer levels $i=0,\ldots,h-1$. Let $C_i$ be the saturated planar sets, $Q_i=\conv C_i$ and $K_i=Q_i+\sq$. Denote area by vertical bars and put
+\[
+ u_i=2|Q_i|,\qquad d_i=2|K_i|-2\#C_i,\qquad D=\sum_i d_i.
+\]
+Write $w(X)$ for the sum of the two coordinate widths. Adding unit segments successively gives $|X+\sq|=|X|+w(X)+1$. In particular $d_i$ is a nonnegative integer. Pick's theorem gives
+\[
+ d_i=\sum_{(r,s)}\big(|r|+|s|-\gcd(|r|,|s|)\big)
+\]
+over edge vectors of $Q_i$, counting a segment twice and a point with no edges. Hence $d_i=0$ means a full rectangle in its own bounds, possibly thin. If $d_i=1$, the only nonaxial edge is a unit diagonal. The layer is a rectangle missing a corner.
+
+\paragraph{Separate area and width.}
+Let $S(z)$ be the section at height $z$ of the convex hull of the prisms $Q_i\times[i,i+1]$. The solid hull has section $S(z)+\sq$. Set
+\begin{align*}
+ E&=2\sum_i\int_i^{i+1}\big(w(S(z))-w(Q_i)\big)\,dz,\\
+ J&=6\sum_i\int_i^{i+1}\big(|S(z)|-|Q_i|\big)\,dz .
+\end{align*}
+The section contains $Q_i$ throughout its slab. Integration gives the identity
+\begin{equation}\label{budget}
+                 m'=3D+3E+J,\qquad E,J\ge0 .
+\end{equation}
+
+Here $E$ is integral by the lattice areas of the two vertical projections and hence so is $J$.
+
+\paragraph{Width.}
+Call a side missing if a layer falls short of the global bound for that signed coordinate. Let $e_i$ count such sides and $W=\sum_i e_i$.
+
+\begin{lemma}\label{width}
+Both $W$ and the total variation of the four signed side coordinates across all interfaces are at most $E$.
+\end{lemma}
+\begin{proof}
+For one signed coordinate put $s_i=\max_{Q_i} x$ and $f(z)=\max_{S(z)} x$, writing $x$ for the chosen functional. Convexity gives concavity of $f$. At an interface $f(i+1)\ge\max(s_i,s_{i+1})$. Integrating chords over the individual slabs shows that twice the gain over the step heights is at least $\sum_i |s_i-s_{i+1}|$.
+
+For the count start at $i=0$ and go to the first $j>i$ with $s_j>s_i$, continuing to the first maximum. On $[i,j]$ the chord from height $s_i$ to $s_j$ is below $f$ and all intervening step heights are at most $s_i$. Twice the integrated gain is at least $(j-i)(s_j-s_i)\ge j-i$ by integrality. Repeat backwards from the other end to the last maximum. Between maxima $f$ is at least the maximum and every deficient slab contributes at least two. Sum over the four signed coordinates.
+\end{proof}
+
+\paragraph{Area.}
+For convex planar sets define $2V(A,B)=|A+B|-|A|-|B|$. By the planar mixed area formula $2V$ is integral for lattice polygons. Indeed, it is the sum of the supports of $B$ in the primitive outer normals of $A$, weighted by the lattice edge lengths of $A$. A segment uses both normals. We use monotonicity and the classical mixed area inequality $V(A,B)\ge\sqrt{|A||B|}$.
+
+Put $U_i=\conv(Q_i\cup Q_{i+1})$, with $U_{-1}=Q_0$ and $U_{h-1}=Q_{h-1}$. Interpolate linearly in the Minkowski sense between the two end polygons of each slab. Since the integrated area between $A,B$ is $(|A|+|B|+V(A,B))/3$, we obtain the following version of the layer argument in \cite[p.~59]{kurz}.
+\begin{equation}\label{area}
+ J\ge\sum_{i=0}^{h-2}\big(4|U_i|-u_i-u_{i+1}\big)
+     +\sum_{i=0}^{h-1}\big(2V(U_{i-1},U_i)-u_i\big).
+\end{equation}
+Both sums have nonnegative integer terms. The first dominates $\sum_i|u_{i+1}-u_i|$. A slab with a nonpoint $Q_i$ contributes at least one in the second sum if either end has strictly larger area. For positive area use the mixed area inequality, and for a segment use the perpendicular width of the enlarged end. A slab contributes its mixed term only once.
+
+In particular $p_i=d_i+e_i$ satisfies $3\sum_i p_i\le m'$. Every layer with $p_i=0$ fills the entire $a\times b$ rectangle. We first treat stacks with such a layer.
+
+\section{A finite reduction for any fixed excess}
+A full layer splits the stack into two ends. All full layers are consecutive by saturation. Starting from the full part and moving to either end, the sets in successive layers are nested by inclusion. Indeed every vertical column through the full layer is an interval of integer levels. Call the proper layers on one end a \emph{cap}, and its outermost layer its \emph{tip}. Empty caps contribute zero throughout.
+
+\begin{lemma}\label{tips}
+The sum $L$ of the numbers missing from the two tips is at most $\lfloor m'/2\rfloor$. More precisely, if $D_*$ is the sum of their defects, then $2(L+D_*)\le m'$.
+\end{lemma}
+\begin{proof}
+Put $U=2(a-1)(b-1)$. At a tip with $\ell$ missing cells and core $Q_i$, let $v_i=(a+b-2)-w(Q_i)$ and $r_i=U-u_i$. The formula for $|K_i|$ gives
+\[
+             2\ell=2v_i+r_i+d_i.
+\]
+By Lemma~\ref{width}, $E\ge\sum_{\rm tips}v_i$. Equation~\eqref{area} gives $J\ge\sum_{\rm tips}r_i$ by comparison to a full layer between the tips. Now use \eqref{budget} and $D\ge D_*$.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=.58cm,y=.55cm]
+\foreach \i/\l/\u in {0/0/4,1/0/5,2/0/5,3/0/5,4/0/5,5/0/5,6/1/5,7/2/5}{
+  \foreach \j in {\l,...,\u}{\filldraw[fill=navy!10,draw=navy!65] (\i,\j) rectangle +(1,1);}
+}
+\filldraw[fill=jade!24,draw=jade] (0,3) rectangle (8,4);
+\filldraw[fill=clay!13,draw=clay,dashed] (0,5) rectangle (1,6);
+\filldraw[fill=clay!13,draw=clay,dashed] (6,0) rectangle (8,1);
+\foreach \j in {0,...,5}{\filldraw[fill=jade!28,draw=jade!70] (3,\j) rectangle +(1,1);}
+\draw[jade,->] (4.5,6.8) -- (3.5,6.07);
+\end{tikzpicture}
+\caption{A two-dimensional section illustrates the reduction. The missing tip cells (orange) locate every shortened column. A full central layer separates the ends. Consecutive full transverse planes can be shortened to one plane.}
+\label{fig:reduction}
+\end{figure}
+
+\paragraph{Shortening a dimension.}
+Every column with a missing cell is missing a tip cell. Thus at most $L$ transverse coordinate indices along either axis can fail to give a full plane. The full indices form an interval. If a dimension exceeds $L+1$, two adjacent full planes can be merged. On either side of the common plane the lower-corner hulls are convex and meet in the entire transverse rectangle. Their union is convex, since any segment crossing the plane meets that rectangle. This proves saturation is preserved. Equivalently the inverse operation inserts a copy of a full plane by a Minkowski sum with a unit segment along its normal. The increase of volume is the full projection area, exactly the number of added cells. Thus $m'$ and the total count of missing cells are unchanged.
+
+\begin{theorem}\label{fixed}
+Fix a positive $m$ not divisible by three. Put $q=\lfloor m/3\rfloor$ and $B=\max(2,1+\lfloor m/2\rfloor)$. There are effectively computable finite sets $G_m(i,j)$ for $2\le i\le j\le B$ such that for every $n>(q+1)^3$, $m$ occurs at $n$ if and only if
+\[
+ n+S=abh,\quad 2\le a\le b\le h,\quad
+ S\in G_m(\min(a,B),\min(b,B)).
+\]
+\end{theorem}
+\begin{proof}
+On an $i\times j$ base enumerate two sequences of nested nonempty proper subsets, read outwards from a full layer. Use all lengths with total at most $\lfloor(m-6k)/3\rfloor$ for each integer $0\le k\le m/6$. Require at most $\lfloor m/2\rfloor$ missing tip cells in total. Compute each cap's excess by adjoining one full layer, and keep the pair when the two excesses sum to $m-6k$. Enter in $G_m(i,j)$ the sum of all the missing counts in the two caps plus $k$.
+
+The excesses add because the two solid hulls meet along the whole full layer and their union is convex. To see this, any segment between points on opposite ends passes through the full rectangle in the common slab. Adding further full layers preserves the excess. For necessity, $h\ge q+2$ by the size assumption. Thus there is a full layer by \eqref{budget} and Lemma~\ref{width}. Each proper layer consumes at least one unit of $\sum p_i$. Apply Lemma~\ref{tips} and shorten the two transverse dimensions down to their indicated truncations. This gives a pair in the search.
+
+Conversely every retained pair works for the requested dimensions. A transverse dimension at its truncation value has at least one full plane by the tip bound, so it can be extended as often as necessary. Since $abh\ge n$, again $h\ge q+2$. There is room for at least $2+2k$ full layers between the caps. The resulting set is connected because each column reaches the full part. Omit the same corner cell in $k$ interior full layers, keeping the two outermost full layers. Each damaged layer remains connected to its neighbours and the removed points lie on a segment between retained points. The hull stays fixed and the cell count is $n$.
+\end{proof}
+
+The theorem reduces each fixed excess, at large sizes, to finitely many tests for factorizations with prescribed small factors or lower bounds. The necessity direction applies at all heights admitting a full layer. For $m\le19$ we use the common truncation value ten. We separately prove sufficiency at every size under consideration.
+
+\section{Computing the possible deficits}
+For a full layer put $S=abh-n$, including the $k$ cells added during saturation. Table~\ref{tab:loss} is an upper bound on the possible values of $S$. An entry is read with the restriction following it. Base dimensions here always satisfy $2\le a\le b$. A pair such as $(2,4)$ prescribes $(a,b)$ exactly. No condition below changes under truncation at ten.
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$m$ & Possible $S$ and restrictions on $(a,b)$\\
+\midrule
+$1,2,4,7$ & None\\
+$5$ & $1$\\
+$8$ & $3$ on $(2,2)$\\
+$10$ & $2$\\
+$11$ & $2$ always, $3$ if $a=2$, $4$ on $(2,3)$\\
+$13$ & $4$ on $(2,2)$, $5$ on $(2,3)$\\
+$14$ & $3$ if $b\ge3$, $4$ if $a\le3$, $5$ on $(2,2),(2,4),(3,3)$, $7$ on $(2,3)$\\
+$16$ & $3,4$ always, $5$ if $a=2,\ b\ge3$, $6$ on $(2,2),(2,4)$\\
+$17$ & $3$ always, $4$ if $a=2$, $5$ if $a\le4$, $6$ on $(2,3),(2,5),(3,4)$,\\
+     & $7$ if $a=2,\ b\ge3$, $8$ on $(2,4)$\\
+$19$ & $4$ if $b\ge3$, $5$ if $a\le3$, $6$ on $(2,2),(2,3),(2,4),(3,3)$,\\
+     & $7$ on $(2,3),(2,5),(3,3)$, $8$ on $(2,3)$, $9$ on $(2,4)$\\
+\bottomrule
+\end{tabular}
+\caption{Necessary deficits in a box with a full layer after saturation.}\label{tab:loss}
+\end{table}
+
+\paragraph{Why the finite search covers all caps.}
+The following calculation is part of the proof. Use each $2\le a\le b\le10$ and let $G$ be its lower-corner grid. Let $F\subset G$ be the missing points at the tip. For every $p\in F$, a linear functional strictly separates $p$ from the retained points by saturation. Move from $p$ in the two coordinate directions favoured by its coefficients. Every grid point in the resulting corner rectangle is also missing. Thus $F$ is a union of corner rectangles, with $\#F\le9$ by Lemma~\ref{tips}.
+
+Form all such unions starting with the empty set, adding each rectangle in turn to all previously formed unions and retaining the old unions too. Discard sizes exceeding nine and the whole grid. Reflections in the two midlines preserve the problem. We use one tip per reflection class and try every inner layer for that representative.
+
+\paragraph{From a tip to a complete end.}
+For a set of missing points $F$ compute $d(F)$, $e(F)$ and $u(F)$ from the retained grid $G\setminus F$. Use the bound $\#F+d(F)\le9$ at the tip. For a sequence $F_1,\ldots,F_r$ read \emph{inwards} from the tip, the test is
+\begin{equation}\label{search}
+ \varnothing\ne F_r\subseteq\cdots\subseteq F_1\subsetneq G,\qquad
+ 3\sum_{i=1}^r (d(F_i)+e(F_i)) + U-u(F_1)\le19.
+\end{equation}
+Indeed $J$ dominates the area difference from tip to full layer, and $E$ covers the missing sides. Each proper layer costs at least three. Start at $F_1$, allow stopping at every stage, and recurse over every nonempty subset of the current set that fits the remaining budget. This includes repetitions. We need no saturation test in the recursion because extra candidates cannot invalidate an upper bound.
+
+\paragraph{Exact cap excess.}
+Let $p(x,y)$ count how many layers of the cap omit the column $(x,y)$. Over the rectangle $[0,a-1]\times[0,b-1]$ take the lower convex envelope $f$ of $p$. On each coordinate interval let $f_x,f_y$ be the lower convex envelopes of the corresponding row or column minima. Then the cap excess is
+\begin{equation}\label{roof}
+             6\sum_{G}p - 6\int f -3\left(2\int f_x+2\int f_y\right).
+\end{equation}
+To prove this, start from the solid box. The lower-corner hull loses the volume under $f$ at this end, and the two vertical projections lose the areas under $f_x,f_y$. Widths and the horizontal projection are unchanged. Adding three unit coordinate segments successively gives
+\[
+ 6\vol(Q+[0,1]^3)
+   =6\vol Q+3\sum_{i<j}2|\pi_{ij}Q|+6\sum_i w_i(Q)+6,
+\]
+proving \eqref{roof}. The program checks supporting planes through triples with noncollinear projections and counts every lower face once. On each projected triangle its doubled area times the sum of the three heights gives six times the integral. Only the extreme zero-height sites and all positive-height sites are needed. The one-dimensional integrations use trapezoids.
+
+\paragraph{Combining the ends.}
+Record $(m_1,S_1)$ for each cap, its excess and its missing count. Include $(0,0)$. For every pair and $k=0,1,2,3$ record
+\[
+                 (m,S)=(m_1+m_2+6k,\ S_1+S_2+k).
+\]
+We allow all heights even if the chosen pair would not fit a particular box. The resulting rows are precisely Table~\ref{tab:loss}. The file \texttt{checks/caps.py} checks $59\,484$ reflected union representatives, $3\,078$ surviving tips and $17\,572$ nonempty cap sequences over the $45$ base sizes.
+
+\paragraph{A second computation.}
+The file \texttt{checks/peel.py} obtains the same table by starting at the full rectangle. Repeatedly delete a vertex of the remaining planar hull, stopping after nine deletions. This lists all saturated sets in range. To reach any target saturated subset, if the current set is larger it has a vertex outside the target, since otherwise it would lie in the target hull. Deleting this vertex preserves saturation. At each retained layer with $\ell$ missing points require $\ell+d\le9$ by applying the tip estimate to the partial cap ending there. Equivalently, the proof of Lemma~\ref{tips} applies by comparing that layer directly to the full layer.
+
+For a run of $r$ identical layers with solid planar hull $K$, immediately outside a wider layer $H\supsetneq K$, the contribution to the excess is at least
+\begin{equation}\label{run}
+ r\big(3d+2|H|-2|K|+2V(K,H)-2|K|\big).
+\end{equation}
+Interpolate from $H$ to $K$ across the entire run. All these terms are nonnegative, and a strict step costs at least three. In fact a unit increase of doubled area at equal bounds forces $d>0$, while a width increase contributes at least two in doubled area and at least one in mixed gain. The recursion tries every strict inclusion and run length within budget. For each chain the program computes the volume by signed pyramids over the supporting planes of the lower-corner hull and then adds the projection and width terms. This gives a second check on both candidate generation and volume computation.
+
+\paragraph{Converting deficits into the arithmetic conditions.}
+Substitute $n+S=abh$ in Table~\ref{tab:loss}. For instance, in row $17$ we need only treat $n\equiv10\pmod{12}$. At $S=5$ the product is odd, so $a\le4$ forces $a=3$. At $S=6$ the product is not divisible by six, leaving only the base $(2,5)$ and hence $n\equiv4\pmod{10}$. Odd $S=7$ is incompatible with the even base area and $S=8$ would give $4\mid n$. The first two entries give the other product conditions.
+
+At $19$, assume $n\equiv9\pmod{12}$. The case $S=5$ forces $a=2$ since $3\nmid n+5$. At $S=6$ only $(3,3)$ survives parity, and at $S=7$ only $(2,5)$ survives divisibility by three. Neither $8$ nor $9$ works with its indicated base. This leaves precisely the alternatives stated. The other rows follow by direct substitution.
+
+For the concrete case $n=69$, adding $S=4,5$ gives $73,74$, neither a product of three factors at least two. For $S=6,7,8,9$ the numbers $75,76,77,78$ fail their respective base restrictions. This excludes a full layer at the proposed counterexample.
+
+\section{Stacks without a full layer}
+It remains to rule out solutions missed by the table. Suppose every $p_i\ge1$. Then
+\[
+              h\le \sum_i p_i\le \left\lfloor (m-6k)/3\right\rfloor,
+ \qquad J\le m-6k-3\sum_i p_i.
+\]
+Since $h^3\ge n\ge12$, we have $h\ge3$. There is nothing to check for $m\le8$.
+
+\paragraph{Three layers for $10,11,13,14$.}
+Here $k=0$, and $p_i\le2$ since the sum is at most four. We give an exact small calculation in \texttt{checks/tiny.py}. For each of $(a,b)=(2,2),(2,3),(3,3)$ list all nonempty proper subsets of the $a\times b$ grid with $p_i\le2$. Take all ordered triples with total charge at most four, at least twelve cells, the required global bounds and an intersection at each successive pair. This last test uses the original face contacts. We permit sets without saturation.
+
+For each triple use \eqref{area} with the solid polygons $K_i$ in place of the cores, or equivalently use the following direct lower bound on $m$.
+\[
+ \sum_{i=0}^{2}\left(2|H_{i-1}|+2|H_i|+2V(H_{i-1},H_i)\right)-6n ,
+\]
+where $H_i=\conv(K_i\cup K_{i+1})$ at an interface and the two outside ends use $K_0,K_2$. This follows by the same interpolation. Discard values above $14$, then compute each remaining hull by exact signed pyramids. Table~\ref{tab:triples} counts ordered triples, allowing repetitions and reflections.
+
+\begin{table}[!htbp]
+\centering
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+Base & Triples & Measured & $10$ & $11$ & $13$ & $14$\\
+\midrule
+$2\times2$ &0&0&0&0&0&0\\
+$2\times3$ &3214&220&0&8&12&32\\
+$3\times3$ &20156&188&0&0&0&56\\
+\bottomrule
+\end{tabular}
+\caption{Ordered triples of layers for $m=10,11,13,14$ with three layers.}
+\label{tab:triples}
+\end{table}
+
+Every measured occurrence at a target satisfies the corresponding arithmetic condition. The program checks each individual size. Thus heights three and below are settled for these rows.
+
+\paragraph{A layer of charge one.}
+When $p_i=1$ the layer is either a rectangle of the full dimensions with one corner clipped (type A), or a filled rectangle falling short at just one side by $t\ge1$ (type B). Its doubled core area is respectively
+\[
+                      U-1,\qquad U-2t(b-1)
+\]
+when the shortage is in the first coordinate, and symmetrically otherwise. All these cores are nonpoints.
+
+\paragraph{Four layers for $13,14$.}
+We must have $k=0$, all charges one and $J\le2$. At a joint of two different polygons with neither containing the other, each side gains positive doubled area and a mixed term. This costs at least four. Here and below, if a core is a segment, enlargement in the same line needs care. A type B segment already spans the whole box in its line, so such an enlargement is impossible.
+
+For a strict inclusion the smaller side contributes the area difference plus at least one in mixed gain. Hence the only change possible is a single inclusion of doubled area difference one. Some change is necessary since identical layers give $m=3D$. It must be between types A and B, with $t=1$ and transverse length $b=2$, after interchanging the coordinates if necessary. Consecutive copies of the smaller polygon multiply its cost by their number, by interpolation over the whole run as in \eqref{run} with core polygons. Thus there is exactly one type B layer. The cost rules out $13$, and for $14$ we obtain $n=4(2a-1)-1\equiv3\pmod4$. No greater height fits this budget.
+
+\paragraph{The larger targets.}
+It suffices to treat $n\ge119,82,69$ for $m=16,17,19$ respectively. The arithmetic tests are true below these thresholds for $n\ge12$, as can be checked by trial division. For example, at $19$ the only earlier sizes needing a test after the modulo $12$ condition are $21,33,45,57$. The first and last are $3$ modulo nine, the second is $3$ modulo ten, and $45+5=2\cdot5\cdot5$. These finite arithmetic checks are included in \texttt{checks/witnesses.py}.
+
+Now $5\le h\le6$, $k=0$. If $J\le1$, all $u_i\le1$. Indeed, if the maximum is at least two, take a maximal-area polygon next to a different polygon, going to the boundary of a constant run if needed. Enlargement of a nonpoint in area contributes at least two by \eqref{area}. If only a point enlarges the area gain alone is at least two. A lattice polygon with doubled area one contains three lattice points, and a segment contains at most $b\le6$. Hence $N\le36$, impossible. This eliminates $16$ and the case $\sum p_i=6$.
+
+For the remaining cases $h=5$, all charges equal one, $a,b\ge3$ because $n>2\cdot5^2$, and $J\le4$. A change between A and B has doubled area difference at least three. If the smaller core has positive doubled area $u$ then $u\ge2$ and its mixed gain is at least two by integrality and
+\[
+                         \sqrt{u(u+3)}-u>1 .
+\]
+If it is a segment its length is at least two and the joint has positive normal width, giving the same bound. Such a change is impossible.
+
+Two different B layers shortened on the same side give area difference at least four and a positive mixed gain. If different sides are shortened, each core has a support segment of length at least two on its shortened side. The other polygon reaches at least one unit farther there. The added triangle contributes at least two in doubled area for each core. Both mixed gains are positive. Thus a stack entirely of type B must be constant, contrary to the global bounds.
+
+A stack entirely of type A gives $n=5(ab-1)$. For $17$ a change costs at least four, exceeding $J\le2$. For $19$ the only sizes in $[69,125]$ failing the arithmetic criterion are $69,81,117$, none divisible by five. This completes necessity, including the absence of $19$ at $69$ without a full layer.
+
+\section{Constructions and arithmetic coverage}
+We describe all the positive cases using the $41$ small boxes of Table~\ref{tab:seeds}. Each code $xyz$ denotes one deleted cell, specified by its lower corner. All coordinates start at zero. Each displayed dimension $r^+$ can be replaced by any integer at least $r$. The number $S$ of deletions stays fixed and the final size is the product of the three dimensions minus $S$.
+
+\begin{lemma}\label{stretch}
+A seed in the table works at every allowed size.
+\end{lemma}
+\begin{proof}
+The finite check \texttt{checks/witnesses.py} constructs each box, tests face connectivity, calculates $m$ by exact supporting planes and checks that every expandable axis has a full plane. To expand, insert identical copies of such a plane. This keeps the set connected and preserves full planes on other expandable axes. The hull becomes the Minkowski sum with a coordinate segment. Indeed the shifted and unshifted portions on the two sides of the plane span the whole extrusion, since the full plane already has maximal projection. Equivalently, the old hull splits at that full plane and the pieces separate by a full rectangular slab. The volume increase equals the number of added cubes.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=.49cm,y=.49cm]
+\foreach \z in {0,1,2}{
+  \begin{scope}[shift={({6*\z},0)}]
+  \foreach \x in {0,1,2,3}\foreach \y in {0,1,2}{
+    \pgfmathtruncatemacro{\missing}{(\x+\y < (1+(\z==0)))}
+    \ifnum\missing=1
+      \filldraw[fill=clay!12,draw=clay,dashed] (\x,\y) rectangle +(1,1);
+    \else
+      \filldraw[fill=jade!18,draw=jade] (\x,\y) rectangle +(1,1);
+    \fi
+  }
+  \node[below,navy] at (2,-.2) {$\z$};
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{The three $4\times3$ layers for $m=17$ and $n=31$. Five cells are omitted. The successive diagonal cuts have depths $2,1,1$.}
+\label{fig:layers}
+\end{figure}
+
+\paragraph{The seed table.}
+The third axis is the last digit in each code. Axis order can be chosen freely before stretching. The labels in the first column are used in the coverage argument.
+
+\begin{table}[p]
+\centering\small
+\renewcommand{\arraystretch}{1.035}
+\begin{tabular}{@{}rrcl@{}}\toprule
+ID & $m$ & Initial box & Omitted cells\\\midrule
+\textcolor{jade}{1} & 5 & $2^+\times2^+\times2^+$ & \texttt{000}\\
+\addlinespace[2pt]
+\textcolor{jade}{2} & 8 & $2\times2\times2^+$ & \texttt{000 010 100}\\
+\addlinespace[2pt]
+\textcolor{jade}{3} & 10 & $2^+\times2^+\times3^+$ & \texttt{000 001}\\
+\addlinespace[2pt]
+\textcolor{jade}{4} & 11 & $2^+\times2^+\times4^+$ & \texttt{000 002}\\
+\textcolor{jade}{5} & 11 & $2^+\times3^+\times3^+$ & \texttt{000 011}\\
+\textcolor{jade}{6} & 11 & $2\times3^+\times2^+$ & \texttt{000 100 010}\\
+\textcolor{jade}{7} & 11 & $2\times3\times2^+$ & \texttt{000 010 020 100}\\
+\addlinespace[2pt]
+\textcolor{jade}{8} & 13 & $2\times2\times3^+$ & \texttt{000 010 110 001}\\
+\textcolor{jade}{9} & 13 & $2\times3\times2^+$ & \texttt{000 010 020 100 110}\\
+\addlinespace[2pt]
+\textcolor{jade}{10} & 14 & $2^+\times3^+\times3^+$ & \texttt{000 010 001}\\
+\textcolor{jade}{11} & 14 & $2\times2\times4^+$ & \texttt{000 010 100 002}\\
+\textcolor{jade}{12} & 14 & $2\times3^+\times3^+$ & \texttt{000 010 100 001}\\
+\textcolor{jade}{13} & 14 & $3\times3^+\times3^+$ & \texttt{000 100 200 001}\\
+\textcolor{jade}{14} & 14 & $2\times2\times3^+$ & \texttt{000 010 100 001 011}\\
+\textcolor{jade}{15} & 14 & $3\times3\times2^+$ & \texttt{000 010 020 100 200}\\
+\textcolor{jade}{16} & 14 & $2\times3\times3^+$ & \texttt{000 010 020 100 110 001 101}\\
+\addlinespace[2pt]
+\textcolor{jade}{17} & 16 & $2\times2\times4^+$ & \texttt{000 010 001 002}\\
+\textcolor{jade}{18} & 16 & $2\times2\times3^+$ & \texttt{000 010 100 001 011 101}\\
+\textcolor{jade}{19} & 16 & $2\times2\times3^+$ & \texttt{000 001 111}\\
+\textcolor{jade}{20} & 16 & $2^+\times3^+\times3^+$ & \texttt{000 001 011}\\
+\textcolor{jade}{21} & 16 & $3^+\times3^+\times3^+$ & \texttt{000 010 100 001}\\
+\textcolor{jade}{22} & 16 & $2\times3^+\times3^+$ & \texttt{000 010 001 100 110}\\
+\addlinespace[2pt]
+\textcolor{jade}{23} & 17 & $2\times2\times3^+$ & \texttt{000 101 111}\\
+\textcolor{jade}{24} & 17 & $2\times2\times4^+$ & \texttt{000 010 001 112}\\
+\textcolor{jade}{25} & 17 & $2\times2\times4^+$ & \texttt{000 010 001 011 002}\\
+\textcolor{jade}{26} & 17 & $2\times3^+\times3^+$ & \texttt{000 100 001 111}\\
+\textcolor{jade}{27} & 17 & $2\times3\times3^+$ & \texttt{000 010 020 100 120 001}\\
+\textcolor{jade}{28} & 17 & $2\times5\times2^+$ & \texttt{000 010 020 030 040 100}\\
+\textcolor{jade}{29} & 17 & $3^+\times3^+\times3^+$ & \texttt{000 101 111}\\
+\textcolor{jade}{30} & 17 & $3\times3^+\times3^+$ & \texttt{000 010 001 100 200}\\
+\addlinespace[2pt]
+\textcolor{jade}{31} & 19 & $2\times2\times4^+$ & \texttt{000 010 110 001 102}\\
+\textcolor{jade}{32} & 19 & $2\times2\times4^+$ & \texttt{000 010 110 001 011 002}\\
+\textcolor{jade}{33} & 19 & $2\times3\times3^+$ & \texttt{000 010 120 001}\\
+\textcolor{jade}{34} & 19 & $2\times3\times3^+$ & \texttt{000 010 100 120 001}\\
+\textcolor{jade}{35} & 19 & $2\times3\times3^+$ & \texttt{000 010 020 100 120 011}\\
+\textcolor{jade}{36} & 19 & $2\times3\times3^+$ & \texttt{000 010 020 100 120 001 101}\\
+\textcolor{jade}{37} & 19 & $2\times3\times4^+$ & \texttt{000 010 100 110 120 001 101 002}\\
+\textcolor{jade}{38} & 19 & $3\times3\times3^+$ & \texttt{000 010 020 120 220 001}\\
+\textcolor{jade}{39} & 19 & $2\times5\times2^+$ & \texttt{000 010 020 030 040 100 140}\\
+\textcolor{jade}{40} & 19 & $3^+\times3^+\times3^+$ & \texttt{000 010 200 001}\\
+\textcolor{jade}{41} & 19 & $2\times4^+\times3^+$ & \texttt{000 010 100 130 001}\\
+\bottomrule\end{tabular}
+\caption{Seed boxes and omitted cells.}
+\label{tab:seeds}
+\end{table}
+
+\paragraph{Checking all sizes.}
+The seed IDs below refer to Table~\ref{tab:seeds}. In product tests we sort the two free factors for $\fixbox{i}{r}$ and all three factors for $\tbox{r}$.
+
+\paragraph{Through $13$.}
+Rows 1 and 2 implement the conditions for $5$ and $8$. A product of three factors at least two giving $n+2$ has largest factor at least three. Use row 3 for $10$. For $11$ use row 4 if that factor is at least four and row 5 otherwise, since $2\cdot2\cdot3<14$. For $\fixbox{2}{2}(n+3)$ at least one free factor is at least three, so use row 6. Row 7 gives the remaining class. Rows 8 and 9 cover $13$ directly.
+
+\paragraph{Excess $14$.}
+Use row 10 for $\tbox{3}(n+3)$. For $\fixbox{2}{2}(n+4)$ use row 11 if the smaller free factor is two and row 12 otherwise. For $\fixbox{3}{2}(n+4)$ use row 13 unless a free factor is two, which reduces to row 12 by permutation. The last three residue conditions use rows 14, 15 and 16 respectively.
+
+\paragraph{Excess $16$.}
+Rows 17 and 18 cover even sizes. For odd $n$, $\tbox{2}(n+3)$ gives row 19 or 20 according as the middle factor is two or larger. The product $n+4$ is odd, so all factors in $\tbox{2}(n+4)$ are at least three, giving row 21. Use row 22 for the last product test.
+
+\paragraph{Excess $17$.}
+Rows 23--25 give residues $1,0,3$ modulo four. Rows 26 and 27 give residues $2,0$ modulo six, choosing the second dimension three in row 26. The only remaining residue is $10$ modulo twelve. Row 28 gives $4$ modulo ten. For the remaining product tests, $n+3$ is odd and both $(n+4)/2$ and $(n+5)/3$ are odd integers. All factors of these three numbers other than one are at least three. Thus the tests give rows 29, 26 and 30 respectively.
+
+\paragraph{Excess $19$.}
+Rows 31 and 32 cover $3,2$ modulo four. Rows 33--37 cover $2,1,0,5,4$ modulo six. What remains is $9$ modulo twelve. Rows 38 and 39 cover $3$ modulo nine and $3$ modulo ten. For the other two tests $n+4$ is odd and $(n+5)/2$ is coprime to six. Thus rows 40 and 41 apply. All minimum heights follow from $n\ge12$ and the indicated residues, in particular row 38 is needed only from $21$ onwards. This finishes Theorem~\ref{class}.
+
+\section{The spectrum in dimension three}
+Write
+\[
+ M(n)=\prod_{i=0}^2\left\lfloor\frac{n+8+i}{3}\right\rfloor-9(n+2).
+\]
+This is the maximum excess by the maximum-volume theorem of Kurz.
+
+\begin{theorem}[Combined answer to Part II, \S II.11, problem 7 for $d=3$]
+For every positive $n$ the hull volumes are $n+m/6$ with $m$ an integer in $[0,M(n)]$ subject to the following restrictions.
+\begin{itemize}
+\item For $n\ge12$, test $m\le19$ by Theorem~\ref{class} and accept all $m\ge20$.
+\item For $1\le n\le11$, exclude exactly the entries in the last column of Table~\ref{tab:spectrum}.
+\end{itemize}
+\end{theorem}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}crrl@{}}
+\toprule
+$n$ & $M(n)$ & Translation classes & Missing excesses\\
+\midrule
+1 &0&1&none\\
+2 &0&3&none\\
+3 &3&15&1, 2\\
+4 &10&86&1, 2, 3, 4, 5, 7, 8, 9\\
+5 &17&534&1, 2, 4, 5, 7, 10, 13, 14, 15, 16\\
+6 &28&$3\,481$&1, 2, 3, 4, 5, 7, 8, 11, 13, 14, 17, 20, 21, 23, 26, 27\\
+7 &44&$23\,502$&1, 2, 4, 7, 8, 10, 11, 20, 37, 42\\
+8 &60&$162\,913$&1, 2, 4, 5, 7, 8, 10, 19, 53, 58\\
+9 &81&$1\,152\,870$&1, 2, 4, 5, 7, 10, 13, 14\\
+10 &108&$8\,294\,738$&1, 2, 3, 4, 5, 7, 8, 13, 14, 17\\
+11 &135&$60\,494\,549$&1, 2, 4, 7, 8, 10, 11, 13, 16\\
+\bottomrule
+\end{tabular}
+\caption{The maximum excess $M(n)$ and the missing excesses for $1\le n\le11$.}
+\label{tab:spectrum}
+\end{table}
+
+\begin{proof}
+For $n\ge12$ combine Theorem~\ref{class} with Theorem~1 of the companion paper \cite{twenty}. The latter uses a separate finite calculation and its proof is required for this conclusion. For smaller sizes the table agrees with \cite[Part II, p.~126]{kurz} for $n\ge3$. The first two rows are immediate.
+
+We also reproduced the small census. Translate the lexicographically first point to the origin. Keep an ordered frontier of adjacent eligible sites. For each choice add that site, forbid all choices already tried at this node, and append the new undiscovered neighbours. Every larger connected target has an adjacent site, and the first such frontier choice in the target gives the unique branch leading to it. Coordinates have absolute value at most ten.
+
+The program counts all these sets and measures only those with sorted widths and centroid in the lower half of each coordinate range. Permutations and reflections put at least one representative of each isometry class in this position. It computes the exact volume as below, with the origin in the lower-corner set. Rebuild with \texttt{python3 -B checks/initial.py} using a C++17 compiler. This also verifies one concrete example per attainable pair in the table.
+\end{proof}
+
+\section{A second proof of the obstruction at 69 cells}
+This section gives a shorter verification route to the main counterexample. It uses the estimates in Sections 3 and 4, followed by a computation on five integers per layer. The file \texttt{lean/Scalar69.lean} performs the whole finite calculation in the Lean kernel. No external table of cap geometries is an input.
+
+\begin{theorem}
+A face-connected set of $69$ unit lattice cubes cannot have convex hull volume $433/6$.
+\end{theorem}
+\begin{proof}
+Suppose $m=19$. Saturate, writing $N=69+k$ and $m'=19-6k$ as before. The longest dimension $h$ is at least five.
+
+\paragraph{When no layer is full.}
+Then $h\le\sum p_i\le6$, so $k=0$. If $J\le1$ then a maximal doubled core area of at least two is impossible. Indeed take such a maximum next to a different core, moving to the boundary of the constant run. If the joint enlarges a nonpoint in area, \eqref{area} charges at least two. If only a point gains area, it gains at least two in doubled area. Equal polygons throughout would give a multiple of three for $m'$. With all doubled areas at most one each layer has at most six cells, an impossibility.
+
+Thus $J\ge2$, $h=\sum p_i=5$, $J\le4$ and $a,b\ge3$. Each layer is a rectangle with one unit corner cut or a rectangle shortened on just one side. Since $5\nmid69$, two adjacent layers have unequal sizes. They cannot both have a corner cut. For a cut next to a shortened rectangle, the doubled core areas differ by at least three. The same holds for unequal rectangles shortened on the same side. The mixed gain of the smaller core is at least two, since $\sqrt{u(u+3)}>u+1$ for its positive doubled area $u\ge2$. For a segment use its length of at least two. For rectangles shortened on different sides, each gains a triangle of doubled area at least two, and a positive mixed term. All alternatives give $J\ge5$.
+
+\paragraph{When some layer is full.}
+There are at most six proper layers, and at most nine missing cells in each by nesting and Lemma~\ref{tips}. With $S=abh-69$ we have
+\[
+       4\le S\le 6\cdot9+3=57,\qquad ab^2\le126.
+\]
+Indeed the solid box has volume at least $433/6$. Hence $2\le a\le5$, $a\le b\le7$. We examine two caps with these base dimensions.
+
+\paragraph{Scalar data.}
+Write a layer as $(\ell,x,y,d,r)$ where $\ell$ counts missing cells relative to $a b$, $x,y$ are its solid widths, $d$ is the defect and $r=2xy-2|K|$ is the doubled area cut from its own bounding rectangle. Use
+\begin{align*}
+ 1\le x\le a,\quad 1\le y\le b,\quad 0\le d\le6,\quad
+ &d\le r\le d\min(d,x-1,y-1),\quad r\equiv d\pmod2,\\
+ \ell=ab-xy+(d+r)/2,\quad &1\le\ell<ab,\qquad \ell+d\le9 .
+\end{align*}
+The last bound follows by comparing this layer to the full one in Lemma~\ref{tips}. For the bound on $r$, consider a corner cut on the lower-corner polygon with leg lengths $s,t$ and lattice length $g$ along its sloping chain. Its defect contribution is $d_j=s+t-g$, with $s,t\le d_j$. Pick's theorem gives doubled area $s+t+g-2+2I\ge d_j$ where $I$ counts interior points. It is at most $st$ by the chord triangle. Sum over corners, noting that adding a unit square preserves the sloping edges. A diagonal segment gives two complementary cuts. This is also the argument in \cite{prime}.
+
+Going outward, widths cannot increase and losses cannot decrease. Equal losses require identical sets by nesting. We keep every sequence passing these tests up to length six unless the excess bound exceeds $19$.
+
+\paragraph{Computing a lower bound.}
+Let $H\supseteq K$ be any earlier and later solid polygons, of doubled areas $P,Q$ and widths $X,Y$ and $x,y$. Write $r,d$ for the later parameters. We need a lower bound $B$ for $2V(H,K)-Q$. If either is a rectangle use the exact value
+\[
+ B=x(Y-y)+y(X-x)+r.
+\]
+Otherwise use $(X-x)+(Y-y)$, since $K$ has four axial supporting edges of length at least one and all support gains are nonnegative. Increase $B$ by one if $(Q+B)^2<PQ$, using integrality and the mixed area inequality. Set $c(H,K)=3d+P-Q+B$.
+
+For the $i$th layer of a cap let $L_i$ be the cumulative losses through that layer and $C_i$ a lower bound for the excess of the prefix, starting at $L_0=C_0=0$ on the full layer. At level $t$ with polygon $K$, maximize over earlier levels $i$ with polygon $H$ the expression
+\[
+       C_i+(t-i)c(H,K)-6\big((t-i)\ell_t-(L_t-L_i)\big).
+\]
+Indeed, keep the hull of the prefix through $i$ and interpolate from $H$ to $K$ over the next $t-i$ slabs. The last term corrects the cell count compared with identical copies of the final layer. The prefix remains a subset of the extended hull in its own slabs.
+
+\paragraph{One strict inequality.}
+In the adjacent step with $t=2$, increase the bound by one if the first proper layer lacks only one corner and the second is a rectangle shortened by one on a single side. To check strictness, take the diagonal support direction toward the missing corner. The first polygon loses one unit of support relative to the full rectangle. The second also loses one unit since it must avoid the missing corner. Halfway from the full rectangle to the second layer, convexity loses at most half a unit. Thus the consecutive interpolations strictly underestimate the hull on a positive interval. The prefix excess is integral, which gives the improvement. This increment is made only to the adjacent-step bound before maximizing.
+
+If all proper layers of a cap have identical data, the excess calculated is exact. They are identical sets by nesting. The single interpolation over the whole cap from the full rectangle describes its hull, with the exact rectangle formula for $B$. Include the empty cap of cost zero.
+
+\paragraph{The finite check.}
+For $b\ge3$, the following counts include the empty cap. The middle column in each group counts possible individual layer records before checking sequences.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}crr@{\qquad}crr@{\qquad}crr@{}}
+\toprule
+Base&Layers&Caps&Base&Layers&Caps&Base&Layers&Caps\\
+\midrule
+$2,3$&12&52&$2,7$&17&35&$3,6$&18&23\\
+$2,4$&16&46&$3,3$&23&39&$4,4$&21&20\\
+$2,5$&19&39&$3,4$&23&28&$4,5$&18&17\\
+$2,6$&18&36&$3,5$&21&23&$5,5$&16&14\\
+\bottomrule
+\end{tabular}
+\caption{Counts of layer records and caps for each base.}
+\label{tab:counts}
+\end{table}
+
+For each pair keep $k\ge0$ only if the sum of the costs plus $6k$ is at most $19$, with equality required if both costs are exact. Set $S$ to the sum of cumulative losses plus $k$. Require $S\ge4$, $ab\mid69+S$ and $ab^2\le69+S$.
+
+For $a=b=2$ directly list the four column extensions $x,y,z,w$ in row order from zero to six with minimum zero. Write $R=\max(x,y,z,w)$ and $s=x+y+z+w$. The loss is $4R-s$ and the exact cost is
+\[
+ \max(x+w,y+z)+6R-5s+3\big(\max(x,y)+\max(x,z)+\max(y,w)+\max(z,w)\big).
+\]
+This follows from the two triangles of the upper roof using the diagonal of larger sum, the four projection maxima and the width increment, as in \cite{twenty}. There are $115$ vectors of cost at most $19$. Test pairs with $0\le k\le3$, exact cost $19$ after adding $6k$, and $4\mid69+S$.
+
+The declaration \texttt{Scalar69.checked} proves that no pair survives in any base. This excludes the remaining case.
+\end{proof}
+
+\section{Reproduction and verification boundary}
+The four cap and construction checks use the standard library and exact integers. From the result directory run each command without disabling assertions.
+\begin{verbatim}
+python3 -B checks/caps.py
+python3 -B checks/peel.py
+python3 -B checks/tiny.py
+python3 -B checks/witnesses.py
+\end{verbatim}
+The first checks the cap table by the tip construction. The second reaches the same table from the other direction, visiting $199\,584$ planar sets and measuring $3\,374$ cap sequences after symmetry reduction. They share the final combination of pairs and the expected table. The third checks the short stacks. The fourth measures the seeds and compares their arithmetic coverage with the stated conditions for all $12\le n\le10\,000$. The comparison over these sizes is a regression test. The coverage proof in Section~7 handles all $n$.
+
+\paragraph{Signed volumes.}
+The supporting-plane calculation in \texttt{checks/volume.py} takes noncollinear triples, orients each supporting plane $v\cdot x=d$ outwards and uses it once. Project a facet by omitting coordinate $i$ with $v_i\ne0$. If the resulting polygon has doubled area $A$, its signed contribution to sixfold volume is $Ad/|v_i|$. Planes through the origin give zero. This rule follows from the pyramid formula and orthogonal projection of a planar face. It is used for the lower corners before adding the three projection terms, widths and unit cube. All planar examples in the test have $z=0$.
+
+\paragraph{Lean.}
+The files \texttt{lean/SmallSpectrum.lean} and \texttt{lean/Audit.lean} check the discrete support estimates, several bounds behind the finite reduction, cap-table implications and the parameter choices for $14,16,17,19$. They also certify arithmetic failures at $18,119,82,69$ respectively. The separate file \texttt{lean/Scalar69.lean} checks the finite scalar computation of Section~9 by kernel reduction. The actual volume argument, the correctness of the Python and C++ programs and the passage from boxes to geometric realizations require mathematical review. No claim of a machine-checked proof of Theorem~\ref{class} is made.
+
+\begin{thebibliography}{9}
+\bibitem{kurz}
+S. Kurz, \emph{Polyominoes with maximum convex hull. A diploma thesis and beyond}, December 2026. \href{https://arxiv.org/abs/2612.18485v1}{arXiv:2612.18485v1} [math.CO]. See in particular Part II, Sections II.6 and II.13.
+\bibitem{prime}
+\emph{A prime obstruction in the convex hull spectrum of polycubes}. Companion research draft, 15 December 2026, included under \texttt{results/missing-119}.
+\bibitem{twenty}
+\emph{Every polycube excess from twenty to the maximum}. Companion research draft, 15 December 2026, included under \texttt{results/from-twenty}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,39 @@
+{
+  "J_boxes": 4145,
+  "I_boxes": 23729,
+  "J_cases": 7,
+  "I_cases": 3,
+  "angle_unit": 8388608,
+  "value_unit": 4294967296
+}
+{
+  "bridge_boxes": 121400
+}
+{
+  "rate_1.97_residual_below": "-0.007",
+  "unfunded_I_residual_below": "-0.23"
+}
+PDF text matches the bundled copy
+Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'GroemerDisks.Outer.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.no_spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.forbidden_bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.double_fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.single_fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.restored_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.low_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.high_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.short_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.middle_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.restored_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.double_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.prefix_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.stretched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroemerDisks.Outer.count_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed both interval covers, two negative controls, PDF text comparison and 21 Lean audits

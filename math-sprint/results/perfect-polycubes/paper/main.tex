@@ -1,0 +1,345 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Counting polycubes of maximum convex hull volume},pdfauthor={Shishir Pai}}
+% Colours used only inside figures.
+\definecolor{navy}{HTML}{173955}
+\definecolor{jade}{HTML}{00796D}
+\definecolor{clay}{HTML}{B54827}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sq}{[0,1]^2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{Counting polycubes of maximum\\convex hull volume}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a test for equality in the convex hull bound for polycubes using only their edge-colored adjacency trees. The obstruction is a directed cycle on the coordinate axes. This gives a finite counting formula in each dimension and an explicit quasipolynomial in the number of cells. We derive a separate recurrence for translation classes and the leading coefficients. In dimension three, 149 reduced trees suffice for every cell count.
+\end{abstract}
+
+\section{The problem and results}
+A $d$-dimensional polycube is a finite union of distinct translates of $[0,1]^d$ by integer vectors, connected by whole facets. A \emph{free} class allows translations, permutations of coordinates and reflections of coordinates. A \emph{proper} class allows translations and orientation-preserving lattice symmetries. Write $F_d(n)$ and $R_d(n)$ for the respective numbers of classes maximizing convex hull volume among $n$-cell polycubes.
+
+Kurz \cite[Part II, \S II.5, p.~56 and \S II.11, problem 1]{kurz} asks for a combinatorial description of perfect polycubes and a counting theorem for the maximizers when $d\ge3$ and $n>d+1$. The planar count is known \cite{old,kurz}.
+
+\begin{theorem}\label{intro}
+Fix $d\ge2$. For $n\ge d+1$ each of $F_d(n),R_d(n)$ is a quasipolynomial of period dividing $2d$, of degree exactly $3d-3$ on each residue class. Write $n-1=dq+r$, $0\le r<d$. As $q\to\infty$,
+\[
+ F_d(n)=\binom dr\frac{L_d}{2^d d!}\,q^{3d-3}+O_d(q^{3d-4}),
+ \qquad R_d(n)=2F_d(n)+O_d(q^{3d-4}).
+\]
+Here $L_d$ starts $1,2,24,752,45120$ for $d=1,\ldots,5$.
+\end{theorem}
+
+Sections 2--6 give the structural criterion, Section 8 the finite count, and Sections 9--10 a second formula and the recurrence for $L_d$. Section 11 gives the explicit six rows for dimension three. Computation supplies the tables. The proofs of the general formulas do not require them.
+
+\paragraph{Status.} AI-generated draft awaiting independent review. The slice and contraction arguments have partial Lean verification. See Section 12 for the scope.
+
+\section{The directed graph of repeated directions}
+Let $C\subset\Z^d$ be the lower corners of the cells, $n=|C|$ and $w_i=\max_C x_i-\min_C x_i$. The graph on $C$ joins points differing by a signed coordinate vector. Color such an edge by its axis. A spanning tree with $a_i$ edges of color $i$ has $a_i\ge w_i$ since each intervening level must be crossed. Call $C$ \emph{tight} if $\sum_i w_i=n-1$.
+
+In a tight set the graph itself is a tree. Two edges crossing the same level would form a forest extendible to a spanning tree with $a_i>w_i$. Every edge of color $i$ therefore lies on the path from a minimum to a maximum in that coordinate. Along this path the $i$-steps all have the same sense. Let $H_i$ be the minimal path containing the edges of color $i$, ignoring unused axes.
+
+\paragraph{Rule.}
+On the active colors put an arrow $i\to j$ if $j\ne i$ and $H_i$ contains a $j$-edge. Equivalently some $j$-edge separates two $i$-edges. In the terminology of \cite{kurz}, a tight set is \emph{perfect} if for every nonempty $I\subseteq\{1,\dots,d\}$ its projection onto those axes satisfies
+\begin{equation}\label{perfect}
+           |I|!\,\vol_{|I|}(\conv \pi_I C)=\prod_{i\in I} w_i .
+\end{equation}
+
+\begin{theorem}\label{structure}
+A tight set is perfect exactly when the directed graph is acyclic. The volume maximizers are precisely the tight sets with this property and with all widths differing by at most one.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.98]
+\begin{scope}
+\foreach \a/\b/\c in {90/1/3,210/2/1,330/3/2}{
+ \draw[very thick,navy] (0,0)--node[midway,fill=white,inner sep=1pt]{\small\(\b\)}(\a:1.15);
+ \draw[very thick,clay] (\a:1.15)--node[midway,fill=white,inner sep=1pt]{\small\(\c\)}(\a:2.35);
+ \fill[navy] (\a:1.15) circle (2pt);
+ \fill[clay] (\a:2.35) circle (2pt);}
+\fill[navy] (0,0) circle (2pt);
+\node at (0,-1.72) {\small $1\to2\to3\to1$};
+\end{scope}
+\begin{scope}[shift={(7,0)}]
+\foreach \i/\c in {0/3,1/2,2/2,3/3,4/1,5/1,6/3}{
+ \draw[very thick,jade] ({.75*\i-2.6},.45)--node[above]{\small\(\c\)}({.75*\i-1.85},.45);
+ \fill[navy] ({.75*\i-2.6},.45) circle (2pt);}
+\fill[navy] (2.65,.45) circle (2pt);
+\node at (0,-1.72) {\small $3\to1,\ 3\to2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Colored trees, with no spatial embedding intended.}\label{fig:trees}
+\end{figure}
+Figure~\ref{fig:trees} shows two colored trees. At left every two-axis projection is perfect, while the normalized three-volume is $7$ instead of $8$. At right is the eight-cell example in \cite[Fig.~II.2]{kurz}. Its directed graph certifies maximality even though the proposed layer description there fails.
+
+\section{The bound and its behavior under contraction}
+Consider any finite abstract tree with each edge realized by a vector $\pm t_e e_i$, $t_e\ge0$. Fixing a root places all vertices up to translation. Write $K$ for their convex hull, $a_i$ for total length in direction $i$, and $D=\prod_i a_i-d!\vol_d K$.
+
+\paragraph{The axis-parallel bound.}
+One has $D\ge0$ \cite{bbh,kurz}. Here is a proof. Adding a leaf of length $s$ in direction $u$ to a convex hull $Y$ at $q\in Y$ increases volume by at most $s\vol_{d-1}(Y')/d$, with $Y'$ the projection perpendicular to $u$. Indeed each new point is $\lambda(q+su)+(1-\lambda)y$ with $y\in Y$. The increase of the fiber length at a projected point is at most $s$ times the largest possible $\lambda$, as replacing $q+su$ by $q$ returns to $Y$. The set where this largest weight is at least $z$ is $zq'+(1-z)Y'$. Integrate over $0\le z\le1$. Induct on the dimension and the number of edges, applying the bound to the previous hull and its projection. In dimension one it is the range bound.
+
+\paragraph{Recovering the polycube maximum.}
+For a polycube with corner hull $K$, extrusion one coordinate at a time gives
+\[
+ \vol_d(K+[0,1]^d)=\sum_{I\subseteq[d]}\vol_{|I|}(\pi_I K)
+ \le \sum_{I\subseteq[d]}\frac{1}{|I|!}\prod_{i\in I}a_i ,
+\]
+where the empty term is one and $a_i$ come from any unit spanning tree. Each extrusion adds the corresponding perpendicular projection volume, also for lower-dimensional sets by the fiber formula. With $a_i+a_j$ fixed the sum is strictly increasing in $a_i a_j$. Thus balance is necessary. Equality requires $w_i=a_i$ in each singleton term, then exactly \eqref{perfect}. The bound is attained by bars of balanced lengths meeting at a common endpoint, whose projections are simplices.
+
+\begin{lemma}\label{contract}
+$D$ is nondecreasing in each edge length with all other lengths fixed. In particular equality survives arbitrary contractions.
+\end{lemma}
+\begin{proof}
+Varying one length translates one component of the cut tree along the corresponding axis. For every point of the fixed perpendicular projection, the eligible convex combinations of vertices in its fiber are independent of the parameter. Their heights are affine functions, so the upper endpoint is convex and the lower endpoint concave. Integrating the fiber lengths shows that volume is convex. The product term is affine in the parameter. Thus $D$ is nonnegative and concave on the entire nonnegative ray. Any negative secant slope would force eventual negativity.
+\end{proof}
+
+\section{How a directed cycle costs volume}
+Apply Lemma \ref{contract} in any coordinate projection, contracting the omitted colors. Suppose the graph from Section 2 has a shortest directed cycle, indexed cyclically $1,\ldots,k$. Project to these colors. The minimal paths retain precisely their uncontracted edges, since contraction maps a path to a path after collapsing zero steps. By minimality, $H_i$ has only colors $i,i+1$ in this projection. Select an edge $e'_i$ of color $i$ in $H_{i-1}$ and mark its midpoint $p_i$.
+
+\paragraph{Two colors.}
+If $k=2$, the intersection of the paths contains the two selected edges. If along it their order is $1,2$, extend to an edge of color 2 before the first and an edge of color 1 after the second. They exist since the two paths each begin and end with their own color. Contract everything except those four edges. After changing axes the steps are $e_1,e_2,e_1,e_2$. The doubled area is three, less than four.
+
+\paragraph{At least three colors.}
+For $k\ge3$ take the minimal subtree $S$ joining the marked points. Cut any of its edges at an interior point distinct from the marks and original vertices. Reading the sides of $p_1,\dots,p_k$ cyclically gives at least two transitions. A transition from $p_i$ to $p_{i+1}$ forces that cut to lie in $H_i$. Yet any edge of color $j$ can belong only to $H_{j-1}$ and $H_j$. Hence both transitions occur immediately before and after the same $p_j$, and the cut isolates that mark.
+
+Each $p_i$ is a leaf of $S$. In fact, all other marks must be on the same side of $p_i$. If there were marks on both sides, cutting just beside $p_i$ would split the other marks into two nonempty groups. That cut has color $i$ and must isolate $p_i$, a contradiction.
+
+There is just one branch vertex. Two would give a cut with at least two marks on each side. The entire arm to $p_i$ has color $i$ by the cut test. In $H_{i-1}$ beyond $p_i$ away from the branch vertex lies an edge of color $i-1$ since both ends of $H_{i-1}$ have that color. These further choices lie in disjoint branches. Retain them and the selected edges $e'_i$, contracting all others.
+
+Orient the inner edges positively away from the common center. The outer edge on arm $i$ has to point in direction $-e_{i-1}$ by monotonicity along $H_{i-1}$. The resulting set is
+\begin{equation}\label{star}
+             0,\qquad e_i,\qquad e_i-e_{i-1}\quad(1\le i\le k).
+\end{equation}
+
+
+\section{Two volume computations}
+
+\begin{lemma}\label{starvol}
+The normalized $k$-volume of the convex hull of \eqref{star} is $2^k-1$.
+\end{lemma}
+\begin{proof}
+Cone to the origin from the facets avoiding it. Their supporting functionals $h$ normalized to have maximum one satisfy
+\[
+                h_i\le1,\qquad h_i-h_{i-1}\le1.
+\]
+The active equalities span rank $k$ since a facet has dimension $k-1$ and misses the origin. Call $i$ an anchor if $h_i=1$. The tight difference equations form a forest of consecutive paths on the cycle since they strictly increase along the direction of traversal. Each component, including isolated vertices, must contain an anchor to give full rank. Each contains only one, necessarily its last vertex.
+
+Thus every nonempty set of anchors gives exactly one facet. Starting at each anchor and moving backwards to the next anchor, decrease the value by one at each nonanchor. All inequalities are satisfied and exactly the prescribed $k$ equalities hold. Their coefficient matrix is unimodular by elimination along the paths. The corresponding facet is a simplex whose cone has normalized volume one. There are $2^k-1$ choices.
+\end{proof}
+
+Every width of the contracted tree is two. Lemma \ref{contract} gives a deficit of at least one in the cycle projection, proving necessity in Theorem \ref{structure}.
+
+\paragraph{A join for the reverse direction.}
+Suppose two polytopes $P,Q$ of dimensions $a,b$ lie in complementary coordinate spaces, with a distinguished point of each at the origin. In $\R^{a+b+1}$ translate the second by one in the remaining direction. The hull at height $z$ is a product $(1-z)P\times zQ$, so
+\begin{equation}\label{join}
+ (a+b+1)!\,\vol_{a+b+1}\conv(P\cup(Q+e_{a+b+1}))
+       = (a!\vol_a P)(b!\vol_b Q).
+\end{equation}
+Indeed $\int_0^1 (1-z)^a z^b\,dz=a!b!/(a+b+1)!$ by integration by parts. The zero-dimensional case uses volume one.
+
+This handles a direction with a single edge occurring between parts with disjoint color sets. The next step lets one sum these single-edge evaluations when the same direction occurs multiple times.
+
+\section{Why acyclicity suffices}
+\begin{proof}[Proof of sufficiency in Theorem~\ref{structure}]
+Prove the product formula for the full set of active colors by induction on their number, allowing arbitrary positive edge lengths. Assume the edges of each color occur on a single path and point consistently along it. The zero-color and one-color cases are immediate. Choose a source $i$ in the directed graph, so no other color path uses an $i$-edge. Removing the $m$ edges of color $i$ leaves components $T_0,\dots,T_m$ ordered along $H_i$ with pairwise disjoint sets of colors. Indeed a color appearing in two components would give an arrow into $i$.
+
+Orient $i$ positively. Write $t_1,\dots,t_m$ for its successive lengths. In the coordinate block of $T_j$ put its entry point at zero, its exit at $b_j$ and denote its vertex hull by $K_j$. At either end of the chain use the sole attachment for both points. A vertex in an earlier component projects to zero in this block, and one in a later component projects to $b_j$.
+
+\paragraph{Simultaneous fiber extrema.}
+For a fixed transverse point $y=(y_j)$ of the projected hull, let $z_j$ be the total weight assigned to components $T_j,\ldots,T_m$ in a convex combination over $y$. Precisely the feasible lists satisfy
+\[
+ 1=z_0\ge z_1\ge\dots\ge z_{m+1}=0,\qquad
+ y_j\in z_{j+1} b_j+(z_j-z_{j+1})K_j .
+\]
+Indeed the combination of the vertices of each component may be chosen independently with the indicated mass, including mass zero. The height is $\sum_{h=1}^m t_h z_h$.
+
+For any linear functional $f$ on block $j$ write $H=\max_{K_j} f$. By separation, the membership above is equivalent to all the inequalities
+\[
+                  f(y_j)\le H z_j-(H-f(b_j)) z_{j+1}.
+\]
+Both coefficients before subtraction are nonnegative. The feasible set is compact and closed under coordinatewise maximum and minimum. For maximum use the list giving the larger subtracted coordinate, and for minimum the one giving the smaller first coordinate. These arguments also preserve the ordering constraints. Taking maxima and minima of individual coordinate optimizers gives a greatest and a least feasible list.
+
+It follows that the fiber length is $\sum_h t_h(\max z_h-\min z_h)$. Integrate over the fixed projection. The coefficient of $t_h$ is exactly the volume obtained by retaining only the $h$-th edge of color $i$ with length one, contracting the others. The two resulting sides have disjoint color sets and inherit acyclicity. By induction and \eqref{join}, each coefficient is the product of the total lengths in the other active colors divided by the ambient factorial. This proves the product formula. Projecting to any subset of colors just contracts the other colors, preserving the hypotheses. This finishes Theorem \ref{structure}.
+\end{proof}
+
+\section{A bounded tree for every dimension}
+Start with an abstract tree whose edges have $d$ colors, each present. Require the edges of each color to lie along one path and the dependency graph of Section 2 to be acyclic. Give each color path a sense and orient its own edges accordingly. Assign each edge a positive integer length and subdivide it into unit steps.
+
+This realizes a tight polycube, unique up to translation and sign choices on the axes. In fact every simple path meets each color path in a connected interval or not at all. Its steps in each direction agree in sense. Hence graph distance between its ends is the $\ell^1$ distance, proving injectivity and excluding accidental adjacencies. The path for each color realizes its entire width. Conversely a perfect polycube gives precisely this type of colored tree.
+
+\paragraph{Reduction.}
+Suppress every degree-two vertex between edges of the same color, adding their lengths. The result is a \emph{core}. We identify cores under tree isomorphisms allowing a permutation of all colors. This suppression is canonical since it just replaces maximal unsubdivided chains of the stated type by one edge. It preserves the color path condition and the directed graph.
+
+\begin{lemma}\label{size}
+Every core with $d\ge1$ colors has at most $4d-3$ edges. There is a core of that size for every $d$. In any such largest core with $d\ge2$ each color occurs at least twice.
+\end{lemma}
+\begin{proof}
+A single color gives one edge. Delete a source color as before and let $k$ be the number of components having at least one edge. Every intermediate component is nontrivial since otherwise a degree-two vertex would have been suppressed. Only the two end components can be singletons. Thus at most $k+1$ edges were deleted.
+
+Reduce each nontrivial component. At most two additional vertices disappear per component, namely the marks where the deleted edges met it. Suppressing such a mark does not change the degree or the incident colors at any remaining vertex. With $d_j$ colors in component $j$ one has $\sum_j d_j=d-1$. Induction gives
+\[
+             |E|\le k+1+2k+\sum_j(4d_j-3)=4d-3 .
+\]
+To attain equality, subdivide an edge of a largest core at two distinct interior points and attach one new leaf of a fresh color at each of these points. The new color is a source. Conversely equality requires both singleton ends, two suppressed marks in each nontrivial component, and equality in each smaller bound. The source has $k+1\ge2$ edges. A single-color component has its one edge split into three, and the others satisfy the last assertion by induction.
+\end{proof}
+
+\section{A finite formula for free and proper counts}
+Take one representative of each core with $d$ colors. These can be generated without testing arbitrary polycubes. Use every ordered composition of $d-1$ into positive parts $d_j$ and cores on disjoint color sets of these sizes. Optionally place singleton components at either end. Join consecutive components by one edge of a new color, requiring at least one such edge. For each attachment choose a vertex or subdivide an edge at a new vertex. With two attachments choose them successively, allowing coincidence. Identify isomorphic results. This is precisely the inverse of the deletion proof. The only base core is the single edge for $d=1$.
+
+Let $G_T$ be the group of automorphisms of a core $T$ allowing color permutations. Choose a reference sense for each color path. An automorphism $g$ induces a signed permutation, with determinant $\delta(g)$, by its action on the paths and their senses. This representation is faithful: it acts on the realization with unit core lengths, and a translation stabilizing a finite set is zero.
+
+For a cycle $B$ of colors under $g$ let $k_B$ be its size, $b_B$ the number of core edges of any one color in it, and $\epsilon_B=+$ or $-$ according as $g^{k_B}$ preserves or reverses their order along the path. For a single edge either sign gives the same count. Let
+\[
+ A_b^+(t)=\binom{t-1}{b-1},\qquad
+ A_{2h}^-(t)={\bf1}_{2\mid t}\binom{\lfloor t/2\rfloor-1}{h-1},\qquad
+ A_{2h+1}^-(t)=\binom{\lfloor(t-1)/2\rfloor}{h}.
+\]
+All counts are zero for $t<b$. These count positive compositions and palindromic positive compositions. For an odd palindrome the first $h$ parts sum to at most $\lfloor(t-1)/2\rfloor$, and the center is then determined.
+
+\begin{theorem}\label{burn}
+For $n-1=dq+r$ with $q\ge1$ and $0\le r<d$, both counts are given by
+\[
+ \displaystyle
+ \sum_T\frac{1}{|G_T|}\sum_{g\in G_T}\omega(g)[z^r]
+ \prod_B\left(A_{b_B}^{\epsilon_B}(q)+z^{k_B}A_{b_B}^{\epsilon_B}(q+1)\right)
+\]
+where $\omega=1$ for $F_d$ and $\omega=1+\delta$ for $R_d$.
+\end{theorem}
+\begin{proof}
+A length assignment fixed by $g$ is determined on one color per cycle, with the stated reversal constraint upon return. Exactly $r$ colors are long. Burnside's lemma gives the free formula. A free orbit splits into two proper classes unless its stabilizer has a negative determinant. Summing $1+\delta$ over the stabilizer implements exactly this rule.
+\end{proof}
+
+
+\section{A second formula by inclusion and exclusion}
+Let $P(a)$ count perfect polycubes of specified positive widths $a=(a_i)_{i\in D}$ up to translation only, with named, oriented coordinate axes. Set $P(\varnothing)=1$ and $P(a)=1$ for one axis. Write $(x)_k=x(x-1)\cdots(x-k+1)$, with $(x)_0=1$.
+
+Choose a nonempty subset $S$ of axes required to be sources, $s=|S|$. Delete all their unit edges. Each remaining color lies in just one component, giving a partition $\pi$ of $D\setminus S$ into nonempty blocks, one per nonsingleton component. Component $B$ has $m_B=1+\sum_{i\in B}a_i$ vertices. For each $i\in S$, its edges run through $a_i+1$ distinct components in order from low to high. In fact between two consecutive such edges no other source color occurs.
+
+Form a bipartite incidence graph with parts $S$ and the components, recording those visits. It is connected and has $\sum_{i\in S}(a_i+1)$ edges and one more vertex, hence is a tree. Delete just the singleton components of degree one. The remaining right nodes are $\pi$ and $j$ singleton junctions of degree at least two. We have $j\le s-1$ by summing the right degrees minus one. Temporarily label the junctions and give them $m_B=1$.
+
+For such a bipartite tree $U$ and $N_i$ the neighbors of a source $i$, set
+\[
+ W_i=\sum_{\substack{H\subseteq N_i\\ |H|\le2}}
+ (2)_{|H|}\,(a_i-1)_{|N_i|-|H|}
+ \prod_{B\in H}m_B\prod_{B\in N_i\setminus H}m_B^2 .
+\]
+These are injections into the ordered positions for $i$. The set $H$ goes to end positions with one attachment, the rest to internal positions with two ordered attachments. Each attachment can use any vertex, independently. Fill all unused positions with singleton leaves of the incidence tree. Conversely replace each source node by the path through its neighbors in the chosen order, using the chosen attachments. This makes a tree: it is connected with one fewer edge than vertices. All old color paths stay within their components. The new color paths respect their orders and have no incoming arrows.
+
+Thus the construction is reversible. Junction labels give a factor $j!$ since a translation fixing a finite polycube fixes all its vertices. Including and excluding the nonempty set of sources gives
+\begin{equation}\label{inc}
+ P(a)=\sum_{\varnothing\ne S\subseteq D}(-1)^{s-1}\sum_{\pi}
+ \bigg(\prod_{B\in\pi}P(a_B)\bigg)
+ \sum_{j=0}^{s-1}\frac1{j!}\sum_U\prod_{i\in S}W_i ,
+\end{equation}
+where $a_B$ is the restricted vector. A lone source with no right vertices is allowed in the reduced tree. This recurrence involves only smaller color sets.
+
+\section{Degree and leading coefficients}
+Formula \eqref{inc} is polynomial in the widths on the positive integers. Let $p=|\pi|$. There are $s+p+j-1$ incidences in the reduced tree, at least $2j$ of them with singleton junctions. The injections contribute at most one degree per incidence, the attachments at most two per incidence with a nonsingleton. By induction the total degree is bounded by
+\[
+        3(d-s-p)+3(s+p+j-1)-4j=3d-3-j .
+\]
+In top degree $j=0$ and no end position is used by any distinguished component. For $d\ge2$, $p=0$ cannot then contribute, since $s=d$ isolated sources would be disconnected.
+
+Write $L_d$ for the coefficient of $q^{3d-3}$ in $P(q,\ldots,q)$. Give block $B$ weight $x_B=|B|^2$. For $j=0$, top-degree attachments contribute $\prod_{B\in\pi} x_B^{\deg B}$, and the falling factorials have leading coefficient one. The sum over bipartite trees is
+\[
+                   s^{p-1}\bigg(\sum_B x_B\bigg)^{s-1}\prod_B x_B .
+\]
+Indeed assign every edge at $B$ weight $x_B$. In the weighted Laplacian delete one left vertex. Eliminating the right diagonal $s\,\mathrm{diag}(x_B)$ leaves $(\sum x_B)(I-\mathbf1\mathbf1^\top/s)$ of size $s-1$, giving the formula by the matrix-tree theorem, also when $s=1$. Therefore $L_1=1$ and
+\[
+ L_d=\sum_{s=1}^{d-1}(-1)^{s-1}\binom ds
+ \sum_{\pi\ \mathrm{partition\ of}\ [d-s]}
+ s^{|\pi|-1}\left(\sum_{B\in\pi}|B|^2\right)^{s-1}
+ \prod_{B\in\pi}|B|^2 L_{|B|}.
+\]
+
+\begin{proof}[Proof of Theorem \ref{intro}]
+In Theorem \ref{burn} each term is polynomial in $q$ on each parity, of degree at most $\sum_i (b_i-1)\le3d-3$. Binomial polynomials also handle the initial zeros for $q\ge1$, with the even palindrome term interpreted as zero on odd arguments. For equality in the degree bound a largest core is necessary. Every color then occurs at least twice by Lemma \ref{size}. A nontrivial color cycle or a reversal strictly reduces the degree. Only the identity can remain.
+
+For fixed $r$ the identity terms count translation classes divided by $2^d d!$ by orbit-stabilizer, summed over the $\binom dr$ width vectors. Indeed each core has $2^d d!/|G_T|$ distinct orientations with named axes before lengths are assigned. Changing $q$ to $q+1$ on $r$ axes preserves the leading homogeneous contribution. It is positive because a largest core exists and the identity term for each such core has positive leading coefficient. For proper classes this term is doubled.
+\end{proof}
+
+\section{Explicit counts}
+For $d=3$, $n\ge4$, put $n-1=3q+r$ and $q=2x+1+e$ with $0\le r<3$, $e=0$ or 1. Each row gives coefficients $c_0,\ldots,c_6$ in the binomial basis:
+\[
+                      F_3(n)=\sum_{j=0}^6 c_j\binom{x}{j}.
+\]
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccrrrrrrr@{}}\toprule
+$r$&$e$&$c_0$&$c_1$&$c_2$&$c_3$&$c_4$&$c_5$&$c_6$\\\midrule
+0 & 0 & 2 & 379 & 7182 & 36829 & 76344 & 69360 & 23040\\
+0 & 1 & 48 & 2141 & 19717 & 68023 & 108240 & 80880 & 23040\\
+1 & 0 & 9 & 2026 & 30550 & 136893 & 258840 & 219600 & 69120\\
+1 & 1 & 260 & 9832 & 78000 & 243483 & 360096 & 254160 & 69120\\
+2 & 0 & 31 & 3621 & 42797 & 167943 & 290736 & 231120 & 69120\\
+2 & 1 & 532 & 14994 & 101952 & 288489 & 397560 & 265680 & 69120\\
+\bottomrule\end{tabular}
+\caption{Binomial-basis coefficients of the free count in dimension three.}\label{tab:rows}
+\end{table}
+For example, $n=13$ gives $q=4$, $r=0$, $x=e=1$, and hence $48+2141=2189$. The dip after $n=12$ continues indefinitely in the sense that $F_3(3q+1)<F_3(3q)$ for all sufficiently large $q$, by the leading coefficients.
+
+\paragraph{How the rows were obtained.}
+For dimensions two through four the recursion of Section 8 produces the following counts. The rightmost column is an independent computation from Section 10.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}crrr@{}}\toprule
+$d$ & Cores & Cores with $4d-3$ edges & $L_d$\\\midrule
+2 & 6 & 1 & 2\\
+3 & 149 & 9 & 24\\
+4 & 11,790 & 218 & 752\\
+\bottomrule\end{tabular}
+\caption{Core counts for dimensions two through four.}\label{tab:cores}
+\end{table}
+To identify a core, realize each of its edges with length one, translate all axis minima to zero, and sort the vertices. Minimize over signed coordinate permutations, first ordering the axis histograms up to reversal, then the vertex lists. This is a complete invariant because graph distance equals lattice distance. Presentations giving the same normalized set recover the automorphisms. Theorem \ref{burn} evaluated at $x=0,\ldots,3d-3$ determines the polynomial by successive forward differences. The degree bound proves validity for every $x\ge0$.
+
+\paragraph{Small sizes.}
+For a maximizer with $n\le d+1$ the active colors each occur once, so the free count equals the number of unlabelled trees on $n$ vertices as in \cite[\S II.5]{kurz}. If $n\le d$ a spare axis allows every reflection to be replaced by a proper isometry. For $n=d+1$ use Theorem \ref{burn} for the proper count.
+
+\section{Reproduction and verification boundary}
+From the result directory run the following with Python assertions enabled.
+\begin{verbatim}
+python3 -B checks/geometric.py
+python3 -B checks/formulas.py
+python3 -B count.py 3 13
+\end{verbatim}
+
+\paragraph{Independent geometric check.}
+The first program grows all tight sets by adding a cell beyond the box, allowing both ends of every active or inactive axis. This suffices because deleting a leaf from a tight tree removes the only edge crossing one level. It then compares the cycle condition with all the projected volume equalities. Normalized volumes are computed over the integers by coning to supporting faces. The table aggregates all sizes up to the indicated limit.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccrrr@{}}\toprule
+Dimension & Limit & Tight sets & Perfect sets & Disagreements\\\midrule
+2 & 9 & 419 & 212 & 0\\
+3 & 9 & 5,833 & 2,772 & 0\\
+4 & 7 & 661 & 550 & 0\\
+\bottomrule\end{tabular}
+\caption{Tight and perfect sets in the independent geometric check.}\label{tab:geom}
+\end{table}
+The star volumes were separately tested for $2\le k\le6$. The second program regenerates the formulas for both symmetry conventions in dimensions two through four. It compares the counts with the census and the published values \cite[\S II.13, p.~125]{kurz}. It also checks \eqref{inc} against the identity terms for fifteen width vectors.
+
+\paragraph{Lean.}
+The main formal statement \texttt{PerfectPolycubes.integral\_width} proves the slice identity of Section 6 after representing the transverse constraints as closed linear inequalities with one positive and one negative coefficient, allowing zeros. It assumes nonempty fibers on the integration domain and integrability of the coordinate widths. The file also proves monotonicity for separately concave nonnegative deficits and the arithmetic in Lemma \ref{size}. The geometric translation to these statements, tree structure, counting, and implementation are outside the formal proof.
+
+\begin{thebibliography}{9}
+\bibitem{bbh} K. Bezdek, P. Bra{\ss} and H. Harborth, \emph{Maximum convex hulls of connected systems of segments and of polyominoes}, Beitr. Algebra Geom. 35 (1994), 37--43.
+\bibitem{old} S. Kurz, \emph{Convex hulls of polyominoes}, Beitr. Algebra Geom. 49 (2008), 125--136.
+\bibitem{kurz} S. Kurz, \emph{Polyominoes with maximum convex hull. A diploma thesis and beyond}, \href{https://arxiv.org/abs/2612.18485v1}{arXiv:2612.18485v1}, 2026. See also \href{https://arxiv.org/html/2612.18485v1}{the HTML edition}.
+\end{thebibliography}
+\end{document}

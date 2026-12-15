@@ -1,0 +1,270 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Classifying polyiamonds of maximum convex hull area},pdfauthor={Shishir Pai}}
+% Colours used only inside figures.
+\definecolor{navy}{HTML}{173955}
+\definecolor{jade}{HTML}{00796D}
+\definecolor{clay}{HTML}{B54827}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sq}{[0,1]^2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{Classifying polyiamonds of maximum\\convex hull area}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a computer-assisted proof of Claim C in Section II.8 of Kurz: every extremal polyiamond of at least six cells is a straight row with up to four prescribed arms, possibly with one extra cell. The key is to vary long alternating strips. A restriction on subsequences of the path words forces three independently shortenable strips. Shortening each by two cells reduces the problem to a finite check through 84 cells. The same induction applies to certain equality trees one unit below the maximum.
+\end{abstract}
+
+\section{Results}
+A polyiamond is a finite, whole-edge-connected set of cells of the unit triangular tiling. Areas are measured in cells. Write $\A$ for the area of the convex hull of the union. For $n$ cells the maximum is \cite[Part II, \S II.8]{kurz}
+\[
+                  F(n)=\left\lfloor\frac{n^2+10n+4}{12}\right\rfloor .
+\]
+We use the family $H$ and the tree potential $\Psi$ of that paper, defined precisely in Section 2 below. Let $\HH$ consist of these $H$ with middle row of at least four cells and of such figures with a single additional cell.
+
+\begin{theorem}\label{result}
+\leavevmode
+\begin{enumerate}
+\item Every maximizer with $n\ge6$ belongs to $\HH$.
+\item For $n\ge13$ every maximizer is bimonotone: two of the three classes of parallel lattice lines have no repeated crossings by the cell tree.
+\item Suppose $n\ge13$, the cell graph is a tree with at most four leaves, and $\A=\Psi\ge F(n)-1$. Then the figure belongs to $\HH$.
+\end{enumerate}
+\end{theorem}
+These address Claim C (p.~105), Conjecture A and Conjecture C$'$ (p.~108), respectively, in \cite{kurz}. The third statement removes the bimonotonicity hypothesis in C$'$. The first is the classification requested in \S II.11, problem 2. We use several results proved in \cite{kurz}, including the leaf bound. The new reduction to a bounded check is in Sections 4--8.
+
+\paragraph{Status.} AI-generated research draft awaiting independent review. The finite base has been regenerated with integer arithmetic. Only selected implications and small computations are formalized in Lean.
+
+\section{Coordinates and the family}
+Use a basis of unit vectors at $60^\circ$. A cell $(x,y,0)$ has vertices $(x,y),(x+1,y),(x,y+1)$ and a cell $(x,y,1)$ has the latter two and $(x+1,y+1)$. They are up and down respectively. The three classes $1,2,3$ of sides are parallel to
+\[
+                u_1=(1,0),\qquad u_2=(0,1),\qquad u_3=(-1,1).
+\]
+An adjacency has the class of the common edge. A path is straight if its sequence of classes alternates between two letters. A tree with such class labels and distinct labels at each vertex determines its placement once the image of one cell is specified. Global permutations of the classes and exchange of the two cell orientations are realized by lattice isometries, since one can move a given cell to any given cell and permute its sides arbitrarily.
+
+\paragraph{Family words.}
+Here is an equivalent description of \cite[pp.~86--87, 98]{kurz}. Take a row of $m\ge4$ cells $M_0,\dots,M_{m-1}$ with alternate edge classes $a,b$ starting with $a$. Let $c$ be the third class. At each end, read toward the other end and denote the first two row classes in that reading by $s,t$. From the end cell allow an outgoing path with word $cscs\ldots$, and from the next cell an outgoing path with word $ctct\ldots$. Stop each path at any length, including zero. This is $H$. Figure~\ref{fig:family} shows an example. For a tree in $\HH$ the optional extra cell must be a leaf. Equivalently one may test for $H$ on the whole tree or after deleting a single leaf.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.82]
+\foreach \i in {0,...,9}{
+ \draw[very thick,navy] (\i,0)--node[above,inner sep=2pt,font=\small]{\ifodd\i $b$\else $a$\fi}(\i+1,0);}
+\foreach \i in {0,...,10}{\fill[navy] (\i,0) circle (2.2pt);}
+\foreach \x/\dx/\dy/\j in {0/-1/-1/a,1/-1/1/b,9/1/-1/a,10/1/1/b}{
+ \draw[thick,jade] (\x,0)--node[above right,font=\small]{$c$}++(.72*\dx,.72*\dy)
+   --node[above right,font=\small]{$\j$}++(.72*\dx,.72*\dy);
+ \fill[jade] (\x+.72*\dx,.72*\dy) circle (2pt);
+ \fill[jade] (\x+1.44*\dx,1.44*\dy) circle (2pt);}
+\end{tikzpicture}
+\caption{The labelled tree of $H(11;2,2,2,2)$. The drawing records adjacency only.}\label{fig:family}
+\end{figure}
+
+\paragraph{Potential.}
+Let $T$ be a spanning tree of the cell graph. Let $a_i$ be its edge counts, $\iota$ the number of up cells minus the number of down cells, and $Q(a)=a_1a_2+a_2a_3+a_3a_1$. Write
+\[
+        \Psi=n+Q(a)-\frac{(n-1)^2-1+\iota^2}{4}.
+\]
+An equality pair satisfies $\A=\Psi$. These pairs can be unbalanced. Keeping them in the induction is essential.
+
+\section{Inputs from Kurz}
+The following are the specific prior results used from \cite[Part II, \S II.8]{kurz}.
+\begin{itemize}
+\item The potential bound, P1 and E1--E3 give $\A\le\Psi\le F(n)$ and show that for equality the cell graph is exactly the tree. At the maximum the $a_i$ differ by at most one and $|\iota|$ is minimal. The bound $\Psi\le F(n)$ also follows by numerical balancing for any nonnegative counts summing to $n-1$ and any $\iota$ of the required parity.
+\item Theorem L10 and Lemma G1 give at most four leaves at the maximum. They imply at most two vertices of degree three. Lemma G2 identifies the absence of repeated crossings in class $i$ with $a_i+1=w_i$, the width of the union in the corresponding functional $y,x,x+y$ for $i=1,2,3$. On every path, crossings of such a class are monotone in that functional.
+\item Lemmas IV and V give the recursive deletion in Section 5. We use the sharp corner inequality (Lemma 8.4) and the equality consequences of the classical area bound described next.
+\end{itemize}
+
+\paragraph{A system of pieces.}
+Fix either bipartition color of $T$, say down. Retain the base points $(x,y)$ of the up cells. At each degree-two down cell join its two neighbors' base points by a segment. At a degree-three down cell take the unit up triangle spanned by its three neighbors' base points. The incidence graph is a tree, obtained by removing the down leaves. For the opposite choice apply point reflection first. If a degree-two cell uses classes $j,k$, the resulting segment is parallel to the missing class $i$.
+
+Write $s_i$ for the numbers of these segments and $t$ for the number of triangles. For the hull $K$ of the system put
+\begin{equation}\label{system}
+             \A(K)\le \Lambda(s,t):=Q(s)+t\sum_i s_i+\frac{t(t+1)}2 .
+\end{equation}
+This is precisely Lemma 8.8, on expanding its expression with $L_i=s_i+t/2$.
+
+For an equality pair, \eqref{system} is an equality in \emph{both} choices of bipartition color. Indeed Proposition L5 (pp.~84--85) gives $\A\le\chi_c\le\Psi$ for each choice $c$. In the first inequality the estimate on $\A(K)$ enters additively with coefficient one via Lemmas 8.3, 8.5, 8.6 and 8.8. Strict inequality in \eqref{system} would give strict inequality in that chain. We will use this consequence on the entire tree, without assuming equality on its individual paths.
+
+\section{Stretching the segments of the system}
+Keep all unit triangles unchanged in shape, but allow an independent nonnegative length for every segment. The totals in each direction are now $s_i$. Place pieces by the same abstract incidence tree, allowing coincidences.
+
+\begin{lemma}\label{weighted}
+The bound \eqref{system} holds throughout this family. If attained with every segment positive it remains an equality for every choice of nonnegative lengths.
+\end{lemma}
+\begin{proof}
+The deletion proof of Lemma 8.8 extends as follows. Any nontrivial tree of pieces has a piece attached at just one specified vertex, by pruning terminal point nodes. Each translation-invariant nonnegative combination of support values on the hull is at most the sum of its values on the individual pieces: root the tree at a point and put the hull inside the sum of the pieces translated to their entry vertices.
+
+A segment of length $h$ attached in direction $i$ raises area by at most $h$ times the transverse width of the old hull in the functional of Section 3. This follows by integrating the fiber estimate for a point extended along that segment, or by Lemma 8.1. The width is at most the sum of the lengths in the other two directions plus the number of triangles. This gives precisely the change in $\Lambda$.
+
+Attaching an up triangle raises area by at most $1+\omega(K)$, where $\omega(K)=\max_K(x+y)-\min_K x-\min_K y$ (Lemma 8.7, valid for an arbitrary convex base polygon). This functional is one on a unit up triangle and equals length on each allowed segment. Hence the increment is at most $1+t+\sum_i s_i$ using the old parameters, again the required change. Degenerate placements follow directly or by continuity. This proves the bound.
+
+Vary one segment length. The point nodes on one side translate together in its direction. Height extrema in each transverse fiber are extrema of affine functions over a fixed set of convex combination coefficients. Therefore area is convex in the length. The expression $\Lambda$ is affine in it. A nonnegative concave function on $[0,\infty)$ vanishing at an interior point vanishes everywhere: express that point between an arbitrary other point and a point on the opposite side. Apply this to $\Lambda-\A(K)$, one coordinate at a time.
+\end{proof}
+
+Select any subsequence of segment pieces traversed on a simple path in the incidence tree. Give them all length $R$ and divide coordinates by $R$. As $R\to\infty$ all other pieces collapse to points. The limiting hull is exactly the hull of the resulting ordered unit steps with their traversal signs, since every other branch collapses onto the path. By continuity and \eqref{system} its area must be $Q$ of the selected class counts.
+
+\section{Shortening an alternating strip}
+For local changes it is convenient to place abstract trees with distinct incident classes even if two abstract cells coincide. Compute $\Psi$ with multiplicities and take the ordinary area of the geometric hull.
+
+\begin{lemma}\label{formal}
+The bound $\A\le\Psi$ still holds. Equality forces distinct cells and no additional adjacencies. It survives deleting a pendant domino (a leaf and its degree-two neighbor) or a pendant cherry (two leaves and their common degree-three neighbor).
+\end{lemma}
+\begin{proof}
+We give the details of why \cite[Lemmas I--V, E2--E3]{kurz} apply with coincidences. Write $M_f=\max f$ on the hull, $\sigma=x+y$, $A_U=M_\sigma+M_{-x}+M_{-y}$, $A_D=M_{-\sigma}+M_x+M_y$, and $d_c=n_{\bar c}+1-A_c$, $b_i=a_i+1-w_i$. Their sums agree, $d_U+d_D=\sum b_i$. On deleting a leaf $p$ of color $c$ and edge class $k$, only its apex can be lost. Of the six support values only $M_{\phi_{c,k}}$ may fall, by $\delta_p\in\{0,1\}$, where $\phi_{U,k}=y,x,-\sigma$ respectively and $\phi_{D,k}=-\phi_{U,k}$. Thus $d_{\bar c}$ and $b_k$ fall by $1-\delta_p$ and the others stay fixed. All are nonnegative by reduction to one cell.
+
+The area gain of $p$ is at most $A_c-w_k$ on the smaller hull by the sharp corner lemma, since the two endpoints of its common side remain. Denote the slack by $s_p$. The potential gain is $1+n_{\bar c}-a_k$ using the larger tree. Thus the gain in $\Psi-\A$ is $s_p-b_k+d_c+1-\delta_p$. Sum over deleted leaves in order, updating parameters as above. For a domino $p,x$ it is $s_p+s'_x+b_i+1-\delta'_x$ with $i$ the unused class at $x$. For a cherry $p,q,x$ it is $s_p+s'_q+s''_x+d_c+1-\delta''_x$, $c$ the color of $p,q$. All terms are nonnegative. A longest path supplies one of the deletions for $n\ge3$, so induction from sizes one and two proves the bound and heredity.
+
+In equality a leaf cannot coincide with another cell or have an extra neighbor. Its three vertices would remain on deletion, yet its potential gain is at least one since the parent uses its class-$k$ edge on that leaf. By induction the remaining tree after a domino or cherry deletion is embedded with no extra adjacencies. The center $x$ cannot coincide with any remaining cell or have an additional neighbor there, since its apex would then remain when deleted last, giving $\delta_x=0$ at that step. This proves the assertion.
+\end{proof}
+
+
+\section{Two local rules}
+\begin{lemma}\label{short}
+In an equality tree a subpath with word $aba$ and both internal cells of degree two can be shortened to the edge $a$. This preserves equality.
+\end{lemma}
+\begin{proof}
+Write the repeatable word as $a(ba)^j$. If the first two cells are $P,Q$, following $ab$ translates $P$ by a lattice vector $u$ to an identically oriented cell. Thus the cells are $P+hu,Q+hu$ for $0\le h\le j$. Let $L$ be the first side including $P$, and $R$ the last side including $Q$ at $j=0$. For each integer $j\ge0$ the hull is
+\[
+        \conv\big(L\cup(R+ju)\cup (P+ju)\cup Q\big).
+\]
+This includes both end copies of each cell, so all intermediate copies are covered. Even for real $j$ the displayed area is convex in $j$ by the fiber argument. The potential changes by exactly $2+a_k$ per repeat, where $k$ is the missing class. Indeed $n$ increases by two, the two used counts by one each, and $\iota$ stays fixed. By Lemma \ref{formal} the area is bounded by this affine function at $j=0,2$. Equality at $j=1$ forces equality at $j=0$.
+\end{proof}
+
+\begin{lemma}\label{word}
+Along any simple path, keep the internal degree-two cells of just one bipartition color. Write down the class missing at each retained cell. In this word every letter occupies at most two blocks of consecutive occurrences.
+\end{lemma}
+\begin{proof}
+The retained cells correspond in order to segments along a path in the system of Section 3. Three blocks of $A$ would give a subsequence $ABABA$ or $ABACA$, with different letters denoting distinct directions. In the first case use just $ABAB$. No traversal signs give the required limiting area of Section 4.
+
+Indeed take $A=(1,0), B=(0,1), C=(-1,1)$ by symmetry and fix the first sign positive by central reflection. The table counts the sign choices according to area.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Word & Area 2 & 3 & 4 & 5 & 6 & Required\\\midrule
+$ABAB$  & 2 & 6 & 0 & 0 & 0 & 4\\
+$ABACA$ & 2 & 3 & 4 & 5 & 2 & 7\\\bottomrule\end{tabular}
+\caption{Sign choices counted by area for the two words.}\label{tab:signs}
+\end{table}
+For each sign list take the partial sums starting at zero and sum $\det(p,q)$ over entire counterclockwise supporting edges. Both small bounds are checked by kernel reduction in the accompanying Lean file.
+\end{proof}
+
+\section{Forcing a long strip in every direction}
+A segment of the cell tree here means a maximal path whose internal cells have degree two. On its internal cells, of both bipartition colors together, record the missing classes. A run of $h$ identical letters corresponds to $h+1$ alternating edges.
+
+\begin{lemma}\label{force}
+In an equality tree with at most four leaves, $n\ge85$ and $\Psi\ge F(n)-1$, each class is missing on at least four consecutive internal cells of some segment.
+\end{lemma}
+\begin{proof}
+Fix a class $k$. Within each segment count blocks of $k$ separately after filtering to each bipartition color as in Lemma \ref{word}. We claim that the sum of these block counts over all segments is at most 14.
+
+First consider just one bipartition color. On a path tree the count is at most two. With a single branch cell there are three legs. For any two legs the sum of their counts is at most three, since concatenation along a path can merge at most one pair of blocks. The total is at most four.
+
+For two branch cells let $x,y$ be the counts on the left legs, $z,w$ on the right legs and $m$ the count between the branches. By applying Lemma \ref{word} to two paths crossing the middle,
+\[
+                 x+m+z\le4,\qquad y+m+w\le4,
+\]
+allowing one merger at each join. If $m>0$ the total is at most $8-m\le7$. If $m=0$ there is at most one merger on each path, giving a total at most six. These exhaust the trees since a tree of maximum degree three has two fewer branch cells than leaves. Summing the two colors gives 14.
+
+Two distinct runs of missing class $k$ within one segment have at least two intervening cells. A single intervening degree-two cell would have both incident edges avoiding class $k$, so would itself miss $k$. Hence a run of length one contributes one block and a run of length two or three contributes two. If all runs have length at most three there are at most $3\cdot14/2=21$ degree-two cells missing $k$.
+
+On the other hand $a_k\le a_j+2$ for every $j$. Otherwise transferring one edge count from $k$ to $j$ raises the potential by at least two, contradicting the numerical upper bound $F(n)$. Thus $3a_k\le n+3$. If there are $\nu$ leaves, of which $\nu_k$ use class $k$, the number of degree-two cells missing $k$ is
+\[
+        n-\nu-2a_k+\nu_k\ \ge\ n-4-2(n+3)/3>21 .
+\]
+The last inequality uses $n\ge85$ (any $n\ge82$ would do).
+Here every branch cell uses all classes, so the identity follows by counting the ends of class-$k$ edges. This proves the lemma.
+\end{proof}
+
+\section{The six-cell induction}
+\begin{proof}[Proof of Theorem~\ref{result}]
+For each class choose a run from Lemma \ref{force} and five consecutive edges there. Change $ababa$ to $aba$ by shortening the middle triple via Lemma \ref{short}. The three chosen strips have disjoint internal cells, though their end edges can coincide. The operation keeps the two outer edges and their classes, so all three shortenings can be made. The leaf and branch counts are unchanged. Each edge class occurs in two of the shortened pairs. Consequently the counts decrease by $(2,2,2)$, $n$ decreases by six and $\iota$ is unchanged. The gap $F(n)-\Psi$ is unchanged since
+\[
+ F(N+6)-F(N)=N+8
+ =\Psi(N+6,a+(2,2,2),\iota)-\Psi(N,a,\iota)
+\]
+when $\sum a_i=N-1$.
+
+\paragraph{Restoring the cells.}
+Suppose a tree in $\HH$ has an alternating triple $aba$ with the two internal cells of degree two. Extending to $ababa$ preserves membership in $\HH$ provided the extension is an embedded tree. Indeed, after ignoring the optional leaf, at least two consecutive edges of the triple survive. Take such a pair. Its center has degree two in $H$. Inserting a repeat in that pair has the same effect on the whole triple as expanding the middle edge: the word is $ababa$ and no branch is moved within the triple.
+
+If the pair is in the row, at least one of its edges is not terminal since $m\ge4$. Expand that edge using the two row classes. The row gains two cells, preserving both end patterns and all arms. If the pair is in one arm, extend that arm. The only other possibility is a pair through the end cell from the next row cell into the outer arm. Its word $sc$ continues as $scsc$ by the definition in Section 2. This extends the arm by two. If the optional leaf is an endpoint of the triple, keep its edge at that end and lengthen the surviving pair. Otherwise its attachment lies outside the two internal cells and stays in place. This covers both ends.
+
+\paragraph{Restoring monotonicity.}
+A class with no repeated crossing retains this property after the same extension. Such edges lie on a single path, ordered monotonically by the crossed lines, by Lemma G2 of \cite{kurz} or by taking a path between extreme strips. In the longer alternating word, copies of each used class have the same crossing sense. Any other edge of that class lies beyond one end of the word since its internal cells have degree two. Thus its ordered path simply gains a crossing in the same sense. The missing class is unchanged.
+
+Together with the finite check of Section 9 this proves Theorem \ref{result} by induction, since the reduced size is at least 79. For part 3 there is no need to preserve any condition on the widths when shortening.
+\end{proof}
+
+\section{Finite verification}
+The induction base is computed by \texttt{checks/enumerate.cpp}. Run
+\begin{verbatim}
+python3 -B checks/base.py
+\end{verbatim}
+The input consists of a one-cell tree and a two-cell tree. At size $n$ keep all equality trees having at most four leaves, without a balance constraint. At every available side attach a domino in either possible continuation or a cherry using both. Keep exactly the results with at most four leaves and area equal to the new potential. The hull change from a new adjacent cell requires just its opposite vertex. The sum of the areas of triangles over visible edges gives the gain. All calculations use lattice integers.
+
+\paragraph{Completeness.}
+Deleting either pendant piece never increases the leaf count. Lemma \ref{formal} supplies equality of the smaller pair. Every equality tree of size at least three has one of these deletions by the longest path argument. Hence the generation covers all required trees. A placement with a collision or extra adjacency could not pass the equality test. For the size bound 84 all coordinates have absolute value at most 85 and each determinant or sum in the computation is well within signed 32-bit range.
+
+A tree is encoded by rooting it at a leaf and listing child-class masks in preorder, with children visited in increasing class order. This code decodes uniquely. Minimize over all root leaves and both permutations of the two classes other than the root edge, which is given the first label. Thus equality of the keys is precisely congruence. The hash table stores entire strings, so a hash collision does not identify two trees.
+
+\paragraph{Family test.}
+Try each possible row start and ordered pair of row classes. Follow the maximal alternating row, rejecting length below four. At the four prescribed bases follow exactly the arm words of Section 2 and require all cells to be covered. This test is exact: an $H$ row cannot extend through the unused alternating class at either end. For the optional extra cell, try every leaf deletion. The program also checks the three widths for each maximizer of size at least 13.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lr@{}}\toprule
+Objects checked & Count\\\midrule
+Equality trees with at most four leaves, sizes 1--84 & 4,813,459\\
+Maximizers, sizes 6--84 & 9,583\\
+Maximizers, sizes 13--72 & 6,284\\
+Equality trees one unit short, at most four leaves, sizes 13--84 & 18,881\\
+Violations of Theorem \ref{result} & 0\\\bottomrule\end{tabular}
+\caption{Objects checked in the finite verification.}\label{tab:base}
+\end{table}
+
+\section{Consequences and audit}
+\paragraph{Enumeration.}
+Using the enumeration of the extremal members of $\HH$ in \cite[\S II.8, pp.~103--105]{kurz}, the following count is now exhaustive subject to the proof above. The table itself is from Kurz \cite[p.~82]{kurz}. It counts congruence classes under all lattice symmetries, with $n=6k+r$.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccc@{}}\toprule
+$r$ & Number of maximizers & Range\\\midrule
+$1$ & $k(k+9)/2$ & $n\ge7$\\
+$3$ & $(3k^2+27k+4)/2$ & $n\ge15$\\
+$5$ & $(3k^2+29k+14)/2$ & $n\ge17$\\
+$4$ & $\lfloor(k^2+2k+3)/2\rfloor$ & $n=4$ or $n\ge16$\\
+$0$ & $\lfloor(3k^2+2k+5)/2\rfloor$ & $n=6$ or $n\ge18$\\
+$2$ & $\lfloor(3k^2+4k+6)/2\rfloor$ & $n\ge20$\\\bottomrule
+\end{tabular}
+\caption{Number of maximizers by residue class of the cell count.}\label{tab:counts}
+\end{table}
+The computed values through size 15 are
+\[
+       1,1,1,1,3,5,5,11,19,5,25,15,11,17,35 .
+\]
+In particular the induction does not require a formula for small sizes.
+
+\paragraph{Scope of verification.}
+The file \texttt{checks/base.json} records all 84 rows. Its companion program checks the maxima against the table above. For an independent small check run \texttt{python3 -B checks/small.py}. This generates connected figures by adding one neighboring cell at a time through size 11, allowing cycles, and measures the hull of every figure directly. It also computes the two signed-word tables independently.
+
+The Lean file \texttt{PolyiamondClaim.lean} uses kernel reduction on all 24 sign patterns for the two words, starting from lists of integer points and a definition by supporting-edge sums. It also checks the scalar transfer, strip, block and induction calculations. The support-sum interpretation, geometric reasoning, tree enumeration and dependency on prior results from \cite{kurz} require separate review. No claim is made that all figures of area $F(n)-1$ are covered. Part 3 requires equality with the potential and at most four leaves.
+
+\begin{thebibliography}{9}
+\bibitem{kurz} S. Kurz, \emph{Polyominoes with maximum convex hull. A diploma thesis and beyond}, \href{https://arxiv.org/abs/2612.18485v1}{arXiv:2612.18485v1}, 2026. Part II, \S II.8 and \S II.13. See \href{https://arxiv.org/html/2612.18485v1}{the HTML edition} and \href{https://arxiv.org/pdf/2612.18485v1}{the PDF with numbered pages}.
+\end{thebibliography}
+\end{document}

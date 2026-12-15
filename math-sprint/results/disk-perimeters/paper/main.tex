@@ -1,0 +1,541 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Shortest hulls of six through ten equal disks},pdfauthor={Shishir Pai}}
+% Colours used only inside figures.
+\definecolor{navy}{HTML}{173955}
+\definecolor{jade}{HTML}{00796D}
+\definecolor{clay}{HTML}{AE4927}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tht}{\vartheta}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{Shortest hulls of six through ten equal disks:\\a visual angle estimate for separated points}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We propose exact perimeter minima for five cases of Sch\"urmann's conjecture. The main estimate concerns a segment seen by several points on the same side. With all distances at least one, for a segment of length between one and two the sum of the angles seen by $m$ observers is bounded by $(m+1)$ times the angle at the circumference of a unit circle through the endpoints. This couples the winding constraints for different interior centers. In the eight-disk problem one also needs a long-edge estimate and a quadrilateral area comparison. For nine and ten disks we use a sharper estimate for groups of up to five observers.
+\end{abstract}
+
+\section{Statement}
+For $n$ unit disks with pairwise disjoint interiors, minimize the perimeter of the convex hull of their union. Equivalently, scale the centers by $1/2$ and minimize their hull perimeter $p$ under the constraint of pairwise distances at least one. Recover the disk perimeter as $2p+2\pi$, by parallel expansion. A segment counts twice.
+
+\begin{theorem}\label{main}
+The minimum values for the scaled centers and the original disks are listed in Table~\ref{tab:values}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccc}
+\toprule
+$n$ & Minimum $p$ & Minimum perimeter of the disk hull\\
+\midrule
+$6$ & $4+\sqrt3$ & $8+2\sqrt3+2\pi$\\
+$7$ & $6$ & $12+2\pi$\\
+$8$ & $7$ & $14+2\pi$\\
+$9$ & $6+\sqrt3$ & $12+2\sqrt3+2\pi$\\
+$10$ & $8$ & $16+2\pi$\\
+\bottomrule
+\end{tabular}
+\caption{Minimum perimeters for six through ten disks.}\label{tab:values}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.08]
+\foreach \dx/\n in {0/6,4/7,8/8}{
+\begin{scope}[shift={(\dx,0)}]
+\fill[jade!7] (0,0) circle (.5);
+\draw[navy] (0,0) circle (.5);
+\fill[navy] (0,0) circle (1.5pt);
+\foreach \a in {0,60,120,180,240,300}{
+\ifnum\n=6\ifnum\a=300\else
+\draw[navy,fill=jade!7] (\a:1) circle (.5);
+\fill[navy] (\a:1) circle (1.5pt);
+\fi\else
+\draw[navy,fill=jade!7] (\a:1) circle (.5);
+\fill[navy] (\a:1) circle (1.5pt);
+\fi}
+\ifnum\n=6
+\draw[jade,thick] (0:1)--(60:1)--(120:1)--(180:1)--(240:1);
+\draw[clay,thick] (240:1)--(0:1);
+\fi
+\ifnum\n=7
+\draw[jade,thick] (0:1)--(60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+\fi
+\ifnum\n=8
+\draw[navy,fill=jade!7] (30:1.73205) circle (.5);
+\fill[navy] (30:1.73205) circle (1.5pt);
+\draw[jade,thick] (0:1)--(30:1.73205)--(60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+\fi
+\node[below,navy] at (0,-1.47){$n=\n$};
+\end{scope}}
+\end{tikzpicture}
+\caption{Center configurations for six, seven and eight disks. The coloured segments mark the hull of the centers.}\label{fig:fig1}
+\end{figure}
+These examples give the first three upper bounds. Start with a center and its six nearest triangular lattice neighbors. Delete one neighbor, or add the sum of two consecutive neighbor vectors. The long edge at left has length $\sqrt3$. Some minimizers need not be lattice configurations. A regular heptagon of side one with its center also gives $p=7$.
+
+Sch\"urmann \cite[Conjecture 10]{S} asks for lattice attainment up to $53$. Ayala Hoffmann and Henry Vilaxa \cite[Theorem 6.1]{AHV} treat $n=5$. We address five more sizes. See \S\S8--9 for nine and ten disks.
+
+\section{One edge seen from many points}
+Throughout, separated means mutual distances at least one, including distances to both endpoints. Write $\tht(d)=\arcsin(d/2)$ on $[1,2]$. Angles are in radians unless marked otherwise.
+\begin{lemma}\label{view}
+Let $AB$ have length $d\in[1,2]$, and let $m\ge1$ observers be in the same open half-plane bounded by its line, with all $m+2$ points separated. Then
+\[
+                 \sum_P\angle APB\le (m+1)\tht(d).
+\]
+\end{lemma}
+\begin{proof}
+Set $\theta=\tht(d)$, $g=\pi/2-\theta$. Draw the unit circle through $A,B$ with center $O$ on the observers' side (on $AB$ for $d=2$). Take $A=(0,0)$, $B=(d,0)$, $O=(d/2,\cos\theta)$. An observer on or outside the circle contributes at most $\theta$, by the inscribed angle theorem. Equivalently, at height $y>0$,
+\[
+ \cot\angle APB=\frac{2\cos\theta}{d}+\frac{|OP|^2-1}{dy}.
+\]
+It suffices to bound the sum from those strictly inside. One observer contributes at most $2\theta$ by the cosine law, since for $u=AP,\ v=BP$,
+$d^2=(u-v)^2+4uv\sin^2(\angle APB/2)$. An observer at $O$ excludes every other inside observer.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.48]
+\coordinate (A) at (-.5,0);
+\coordinate (B) at (.5,0);
+\coordinate (O) at (0,.8660254);
+\coordinate (P) at (-.673648,.984808);
+\coordinate (R) at (.673648,.984808);
+\coordinate (Q) at (0,1.723866);
+\draw[navy!50] (-1.7,0)--(1.7,0);
+\draw[navy] (O) circle (1);
+\draw[navy,dashed] (A)--(O)--(B) (P)--(O)--(R) (O)--(Q);
+\draw[clay,dashed] (A)--(Q)--(B) (P)--(R);
+\draw[jade,very thick] (A)--(P)--(Q)--(R)--(B)--cycle;
+\foreach \pt/\pos in {A/below left,B/below right,P/left,R/right,Q/above,O/below}{
+\fill[navy] (\pt) circle(1.3pt) node[\pos,font=\small] {$\pt$};}
+\node[align=left,text width=5.1cm,font=\small] at (3.8,.9) {After reducing the three-observer case, all four green links from $A$ to $B$ have length one. The dashed chord $PR$ determines the angle at $Q$.};
+\end{tikzpicture}
+\caption{Reduced configuration for three observers.}\label{fig:fig2}
+\end{figure}
+
+Inside observers lie in the major sector from $OA$ through the upper vertical to $OB$. Indeed the triangle $OAB$ is covered by the two closed unit disks about $A,B$ by splitting at the midpoint of $AB$, and its interior has strict coverage. On each ray of the minor sector, points above $AB$ lie in this triangle. For $d=2$ the sector claim is immediate.
+
+Two points of positive radii at most one have angular separation at $O$ at least $\pi/3$ when their distance is at least one. This is strict if either radius is less than one, by the cosine law. The available angle is $2\pi-2\theta\le5\pi/3$. Thus there are at most three inside observers, and their directions span less than $\pi$ after the two end gaps are subtracted.
+
+
+\paragraph{Reduction to endpoint contacts.}
+When at least two observers are strictly inside, maximize their sum with the closed circle constraint. This maximum exists. On the baseline the only possible limit is $O$ when $d=2$, with its angle continuously extended to $\pi$. A maximizer with a point on the circle, or one at $O$, is covered inductively by fewer inside observers. Hence assume all are strictly inside and distinct from $O$. They form a strictly convex chain with $A,B$. In fact if a point is a convex combination of other points, the weighted mean squared distance to them is at most $1-|OP|^2<1$.
+
+We may arrange that the first and last directions straddle the upward vertical, allowing equality. With three observers this follows because the remaining three gaps after the first exceed $\pi$ in total, and likewise at the other end. With two observers on the same side of the vertical, reflect the one nearer the vertical across it. This preserves the endpoint distances as an unordered pair and its visual angle. The angular separation increases, staying below $\pi$ by the end-gap bound, so the mutual distance does not decrease.
+
+Rotate the first observer $P$ at fixed radius toward $OA$. This lowers its height while its angular separation from every other observer increases and stays below $\pi$ until the first contact with $A$. Indeed all other directions and the moving one stay more than $\pi/3$ from their adjacent endpoint directions. Distance to $B$ stays at least one since the remaining angular gap to $OB$ lies between $\pi/3$ and $2\pi-2\theta-\pi/3\le4\pi/3$ and is at least $2\pi/3$ with another observer intervening. A sufficiently small motion stays above $AB$. The cotangent formula gives strict improvement unless $AP=1$. Similarly the last observer $R$ satisfies $BR=1$. Each new endpoint gap is now less than $\pi/2$ by the cosine law. Every intervening gap is less than $\pi$ by the span bound. The closing gap is $2\theta\le\pi$. Thus $O$ lies in the convex polygon, so the radial order is the polygonal order.
+
+Write $\gamma=\angle PAB$, $\delta=\angle RBA$. Each belongs to $(g,g+\pi/3)$ since $AP=AO=1$ and $0<OP<1$, and likewise at $B$. The two contributions are $f(\gamma), f(\delta)$, where
+\[
+ f(w)=(\pi-w)/2+\arctan\left(\frac{d-1}{d+1}\cot(w/2)\right).
+\]
+This follows by the angle bisector half-angle identity in the triangle with adjacent sides $1,d$, or by taking the argument of $1-d e^{-iw}$. The function is decreasing and convex. Indeed $f'=d(\cos w-d)/(1+d^2-2d\cos w)$ and $f''=d(d^2-1)\sin w/(1+d^2-2d\cos w)^2$. Also $f(g)=2\theta$ (by limit for $d=2$) and $f(g+\pi/3)=\theta$.
+
+\paragraph{Two observers.}
+Put $M=(\gamma+\delta)/2$, $v=(\gamma-\delta)/2$. We claim $M\ge g+\pi/6$. This holds if $M\ge\pi/2$. Otherwise $|v|\le M-g$ and
+\[
+ 1\le PR^2=d^2+4\cos^2 M-4d\cos M\cos v\le4\sin^2(M-g).
+\]
+The last value results from setting $\gamma=g$ so $P=O$. This proves the claim. By convexity, using the chord of $f$ on the indicated interval, $f(\gamma)+f(\delta)\le3\theta$.
+
+\paragraph{Three observers.}
+Let $Q$ be the middle point. Put $u=\angle AOP$, $w=\angle ROB$. They satisfy
+\[
+ u=\pi/2-(\gamma-g)/2,\qquad w=\pi/2-(\delta-g)/2.
+\]
+The gap $POQ$ must exceed $u$. For a point of radius $r=OP$, the distance to the point of radius one at angular separation $u$ is one. At a smaller angle or smaller positive second radius the distance is strictly less, by convexity of squared distance along the ray. Similarly $QOR>w$. Consequently $2(u+w)<2\pi-2\theta$, giving $M>\pi/2$ and $PR>d$ by the distance formula above. Also $\theta<\pi/3$, since four strict angular gaps are required.
+
+In the maximizing configuration $PQ=QR=1$. Otherwise, for example if $PQ>1$, decrease $\gamma$ slightly on the circle about $A$. The gap to $B$ in distance is strict since $\gamma>g$, and $PR>d$. This improves $f(\gamma)$. The other case is identical.
+
+Set $t=M-\pi/2\in(0,\pi/3-\theta)$ and $\lambda=\angle PQR$. The angles at $P,R$ of the pentagon $APQRB$ sum to $3\pi-\gamma-\delta-\lambda$. Subtracting at $Q$ the two base angles of the isosceles triangles $APQ$ and $BQR$ gives
+\[
+                \angle AQB=\lambda/2-t.
+\]
+Moreover $PR=2\sin(\lambda/2)\le d+2\sin t$ by the distance formula. Here is a direct bound. Put $v=\theta+t-\pi/6\in[0,\pi/6]$. The two angles $\theta,t$ have the same sum as $\pi/6,v$ and are more spread out, so by concavity
+\[
+ \sin(\lambda/2)\le\sin\theta+\sin t\le1/2+\sin v\le\sin(\pi/6+2v).
+\]
+The final difference is $\sin v\,(2\cos(v+\pi/6)-1)\ge0$. Both arguments are in $[0,\pi/2]$, hence $\lambda/2\le2\theta+2t-\pi/6$.
+
+Finally $\gamma,\delta\in[\pi/3,2\pi/3]$ because each is below $g+\pi/3\le2\pi/3$ and their sum exceeds $\pi$. On that interval $\cot(w/2)$ is decreasing and convex, so the sum at $\gamma,\delta$ is bounded by the sum at the two endpoints, $4/\sqrt3$. Since
+\[
+ \frac{d-1}{d+1}\le\frac{2\sin\theta-1}{2}
+     \le \frac{\sqrt3}{2}(\theta-\pi/6),
+\]
+we get $f(\gamma)+f(\delta)\le\pi/2-t+2(\theta-\pi/6)$. Adding $\lambda/2-t$ now gives $4\theta$ as required.
+\end{proof}
+
+\section{Long edges}
+We will sometimes need short-edge estimates even if a hull side is slightly longer than two. Define
+\[
+ V(d)=\begin{cases}
+   \arcsin(d/2),&1\le d\le 2,\\
+   \pi/2+(\pi/3)(d-2),& d>2.
+ \end{cases}
+\]
+By convexity of the first piece, $V(d)\le\pi/6+(\pi/3)(d-1)$ everywhere.
+
+\begin{lemma}\label{long}
+For three observers, the sum of the visual angles is at most $4V(d)$ for every $d\ge1$.
+\end{lemma}
+\begin{proof}
+Only $d=2+e$ with $0<e<3/4$ needs proof, since three angles sum to at most $3\pi$. Suppose their sum exceeds $2\pi+(4\pi/3)e$. At the largest angle $P$ write $\angle APB=\pi-t$, so
+$0<t<\pi/3-(4\pi/9)e$. Put $x=AP,y=BP$. Then
+\[
+ x+y\le d\sec(t/2)\le d(1+3t^2/20)\le 2+e+t/3 < 11/4.
+\]
+Indeed the cosine law gives $d^2\ge (x+y)^2\cos^2(t/2)$. For the next inequalities use $\cos(t/2)\ge1-t^2/8$, $t^2<4/3$ and $dt\le 2\pi/3$ by the bound on $t$. The final affine bound follows by checking $e=0,3/4$.
+
+\paragraph{The triangle contains no other observer.}
+For the base angle $\gamma$ at $A$ the sine law gives
+\[
+ x^2+4\sin^2\gamma\le x^2+3y^2/4
+ \le x^2+3(11/4-x)^2/4 <4.
+\]
+Check the last convex quadratic at $1,7/4$. Thus $x<2\cos\gamma$. Drop the altitude from $P$ to $F$ on $AB$. Since $PF=xy\sin t/d\le(d/2)\tan(t/2)\le11/(8\sqrt3)<1$, $F$ is covered by the open unit disk at $P$. Cut $APF$ by the perpendicular bisector of $AP$. Its crossing of $AP$ is the midpoint. The other crossing lies either on $PF$, within distance one of $P$, or on $AF$ at distance $x/(2\cos\gamma)<1$ from $A$. Each crossing lies in both open disks. By convexity each piece lies in its nearer open disk. Apply the same argument at $B$.
+
+\paragraph{Splitting the viewed edge.}
+For each remaining observer $Q$ outside the triangle, the signed angles along $AP$ and $PB$ add to the positive angle along $AB$, by winding number. Use the sign convention making the angle along $AB$ positive. Drop negative summands. The positive summands on each piece come from observers on the same side, so Lemma~\ref{view} bounds their sums by $3\tht(x)$ and $3\tht(y)$. Collinearity on an extension contributes zero.
+
+For $1\le u\le7/4$, convexity gives $\tht(u)\le\pi/6+(u-1)$, by checking the two endpoints. At $7/4$ use $\arcsin(7/8)<3\pi/8<\pi/6+3/4$. Consequently the total is at most
+\[
+ \pi-t+3\big(\pi/3+e+t/3\big)=2\pi+3e<4V(d),
+\]
+a contradiction.
+\end{proof}
+
+\section{From angles to perimeter}
+Count all $h$ centers on the boundary, splitting sides at intervening collinear centers. The collinear case is immediate from $p\ge2(n-1)$. Otherwise $p\ge h$. At each interior center the angles along the boundary sum to $2\pi$. If there are at least three interior centers, choose any three. By Lemma~\ref{long},
+\[
+  6\pi\le4\sum_{i=1}^h V(d_i),\qquad
+  \sum V(d_i)\le h\pi/6+(\pi/3)(p-h),                 \tag{1}
+\]
+where $d_i$ are the boundary lengths. Thus $p\ge (9+h)/2$ in that case.
+
+We will use the Oler inequality for separation one \cite{O} and the polygonal isoperimetric inequality. With $A$ the area of the center hull,
+\[
+     n\le 1+p/2+2A/\sqrt3,\qquad
+     A\le p^2/(4h\tan(\pi/h)).                      \tag{2}
+\]
+These exclude $h=3$ for $n=6,8$ below their asserted minima. They also exclude $h\le5$ for $n=7$ and $p\le6$, since $5\tan(\pi/5)>3.6$ and $h\tan(\pi/h)$ decreases. The bounds for $n=6,8,7$ are respectively below $5.70$, $7.23$ and $6.89$.
+
+\paragraph{Six centers.}
+Suppose $p<4+\sqrt3$. If $h=5$ the excess length above five is less than $\sqrt3-1$. Convexity and monotonicity of $\tht$ give
+\[
+ \sum\tht(d_i)<4\tht(1)+\tht(\sqrt3)=\pi,
+\]
+by concentrating excess on one side. Lemma~\ref{view} contradicts winding at the remaining center. For $h=4$ and all lengths at most two, concentrate the excess first up to two, then on another edge. We obtain $\sum\tht(d_i)<\pi/2+\pi/3+2\pi/6=7\pi/6$. The two observers need at least $4\pi/3$. If one length exceeds two, its contribution to the two observers totals at most $2\pi$ and the other three have sum of $\tht$ strictly less than $\pi/3+2\pi/6=2\pi/3$. This too is impossible.
+
+\paragraph{Seven centers.}
+Only $h\ge6$ remains, so $p\ge6$. Moreover equality forces $h=6$ and every edge of length one. To get a full turn at the unique interior point every angle must be $\pi/3$, forcing the regular configuration.
+
+\paragraph{Eight centers.}
+Suppose $p<7$. For $h=6$ all lengths are below two. The sum of $\tht$ is strictly below $\pi/2+5\pi/6=4\pi/3$, impossible with two observers. For $h=5$ apply (1). It remains to rule out $h=4$.
+
+\section{The quadrilateral}
+Dilate to $p=7$ while preserving separation. Write $a\ge b\ge c\ge d$ for the lengths in decreasing order. By (2) and the quadrilateral area bound by the cyclic quadrilateral of the same sides,
+\[
+             147/16\le A^2\le\prod_{u=a,b,c,d}(7/2-u).
+\]
+Therefore
+\[
+                a<2.10,\qquad d>1.30,\qquad a+b<3.86 .       \tag{3}
+\]
+For either single length $u$ use the arithmetic-geometric mean on the other three factors. The upper bound is $(7/2-u)((7/2+u)/3)^3$, increasing up to $7/4$ and decreasing thereafter. At both indicated cutoffs it is too small. For the pair, average within each pair. The resulting area bound at $a+b=3.86$ is $1.57\cdot1.93=3.0301<7\sqrt3/4$ and it decreases thereafter.
+
+Use degrees for the rest of this calculation. If $a\le2$, the ordered vector is majorized by $(2,1.86,1.84,1.30)$, by (3) and the fixed sum. Thus the sum of $V$ is at most the sum on that vector by convexity. If $a=2+e$ with $0\le e\le0.10$, the remaining three lengths are majorized by
+\[
+ \begin{cases}
+ (1.86-e,\ 1.84,\ 1.30), & 0\le e\le0.02,\\
+ (1.86-e,\ 1.86-e,\ 1.28+e), & 0.02\le e\le0.10.
+ \end{cases}
+\]
+Indeed $b\le1.86-e$, $b+c\le 3.70-e$, and $b+c\le2(1.86-e)$. The resulting upper bound on the sum of $V$ is convex on each interval, since the first term is affine. It suffices to check three rows.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccc}
+\toprule
+Lengths & Upper bounds in degrees & Sum at most\\
+\midrule
+$2,\ 1.86,\ 1.84,\ 1.30$ & $90,\ 69,\ 68,\ 41$ & $268$\\
+$2.02,\ 1.84,\ 1.84,\ 1.30$ & $92,\ 68,\ 68,\ 41$ & $269$\\
+$2.10,\ 1.76,\ 1.76,\ 1.38$ & $96,\ 62,\ 62,\ 44$ & $264$\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds on the angle sums in three extreme cases.}\label{tab:quad}
+\end{table}
+For the inverse sines substitute the angle bound in $x-x^3/6+x^5/120-x^7/5040$, a lower bound for $\sin x$ in radians. One may use $x=3.14159$ times the degree bound divided by $180$, since sine is increasing here. Every row contradicts the $270^\circ$ required by (1). This proves the first three rows of Theorem~\ref{main}.
+
+
+\section{A sharp comparison within the triangular lattice}
+The preceding proof compares unrestricted packings. Here we give an independent way to compute the triangular-lattice benchmark throughout the range of \cite[Conjecture 10]{S}. Sch\"urmann already discusses computation of the best lattice examples. Restrict to a unit triangular lattice, with distances still scaled to one. Set
+\[
+ F(p)=\frac{(p+3)^2+3}{12},\quad L=\lceil\sqrt{12n-3}\rceil-3,\quad
+ c_p=\lfloor F(p)\rfloor-n,\quad \alpha=2-\sqrt3.
+\]
+
+\begin{theorem}\label{bench}
+For $3\le n\le53$ the least triangular-lattice center perimeter is
+\[
+ \min_{p=L,\ldots,\lfloor2L/\sqrt3\rfloor}
+ \left[p-\alpha\min\left(c_p,\frac{c_p+6}{2}\right)\right].
+\]
+\end{theorem}
+\begin{proof}
+Consider a convex hull with $N\ge n$ lattice points in and on it, and let $b$ be its number of primitive boundary steps, i.e., the sum of the coordinate gcds of the edges. The collinear case cannot beat the examples below. In each of the six successive $60^\circ$ direction sectors, write the oblique edge vectors in the sector basis as $(x_i,y_i)$ with $x_i,y_i$ positive integers and slopes increasing. Replace the chain by $\sum x_i$ first-direction steps followed by $\sum y_i$ second-direction steps. Axial steps stay unchanged. This creates a circumscribed convex lattice hexagon, allowing zero sides, of perimeter $p$. Indeed the new edges are in cyclic angular order and each old chain is inside the wedge bounded by the replacement. Equivalently the two replacement lines are supporting lines at the ends of the chain.
+
+Write $M$ for its lattice point count. In units of a fundamental parallelogram its area is $M-1-p/2$ by Pick's theorem. The hexagonal isoperimetric inequality gives area at most $p^2/12$ in those units. Thus $n\le N\le M\le F(p)$, so $p\ge L$. A vector of step sum $d=x+y$ has length $\sqrt{x^2+xy+y^2}\ge\sqrt3\,d/2$. Hence $p>2L/\sqrt3$ cannot improve a candidate of perimeter at most $L$.
+
+For a nonempty sector the gain in lattice point count by the replacement is
+\[
+ C=\sum_i\frac{x_i y_i+x_i+y_i-\gcd(x_i,y_i)}2+\sum_{i<j}y_i x_j.
+\]
+Indeed the determinant area gain is $\sum x_i y_i/2+\sum_{i<j} y_i x_j$, and the boundary contribution follows from Pick. Each summand of the first sum is at least $d_i-1$, since $(x_i-1)(y_i-1)+1\ge\gcd(x_i,y_i)$. The cross terms contribute at least the number of edges minus one. Thus $\sum d_i\le C+1\le 2C$.
+
+The perimeter reduction relative to $p$ is at most $\alpha\sum d_i/2$, summed over all nonempty sectors. Their $C$ values sum to $M-N\le c_p$. With at most six sectors this gives the stated bound.
+
+\paragraph{Attainment.}
+Here are finite instructions to reproduce all 51 upper bounds. Choose $p=L$ except as listed.
+\[
+\begin{array}{c|c}
+ p=L+1 & 31\text{--}33,\ 38\text{--}40,\ 42\text{--}44,\ 46\text{--}48,\ 50\text{--}53
+\end{array}
+\]
+For all these choices before $n=53$ put $k=c_p\le6$. Choose a lattice triangle of side $s$ and truncate its corners by triangles of sides $x\le y\le z$ with $y+z\le s$, $3s-x-y-z=p$ and $M=\lfloor F(p)\rfloor$. List the retained lattice points, including the boundary, as
+\[
+  0\le i\le s-y,\qquad \max(0,x-i)\le j\le\min(s-i,s-z).
+\]
+Delete $k$ hull vertices so that the perimeter is $p-\alpha k$. It is enough to try $\lceil p/3\rceil\le s\le\lfloor2p/3\rfloor$, the indicated cuts and subsets of at most six vertices. For $53$ take $s=12$, $x=y=z=4$, delete all six vertices and also $(1,3),(0,5)$ adjacent to the deleted vertex $(0,4)$. The resulting $k=7$ gives perimeter $10+7\sqrt3$. The companion \texttt{lattice.py} checks all minima by rational bounds $1.73205<\sqrt3<1.73206$ and constructs witnesses by these instructions. The integer hull test sums lengths of the form $j$ and $j\sqrt3$ using the squared norm $u^2+uv+v^2$. This completes the finite check.
+\end{proof}
+
+\section{A change of optimizer for expanded hulls}
+We retain the triangular lattice restriction and now take lattice steps of length \emph{two}. Write $C$ for the center hull, $B$ for the unit disk, and minimize $A(C+\rho B)$ for $\rho>0$. Up to the constant $\pi\rho^2$ this is $A(C)+\rho P(C)$. The arithmetic facts we need are due to B\"or\"oczky and Ruzsa \cite{BR}: existence of shortest full lattice hexagons at ordinary sizes is \cite[Theorem~1.3]{BR}, and the upper bound $L+1$ and its attainment at exceptional sizes are \cite[Theorem~1.2]{BR}. Set $\epsilon=1$ when
+\[
+ (L+3)^2+3-12n=9^j(3m+2),\qquad j\ge1,\quad m\ge0
+\]
+for integers $j,m$, and $0$ otherwise. The shortest full lattice hexagons of $n$ points have $p=L+\epsilon$, measured in steps. They are the optimal Groemer candidates.
+
+\begin{theorem}
+Let $\sqrt3/2<\rho<\rho_*=\sqrt3/(2\alpha)$, and $n\ge3$. Write $a=2\rho-\sqrt3$ and $g=\sqrt3-2\rho\alpha$. The triangular-lattice minimum of $A(C)+\rho P(C)$ equals
+\[
+         2\sqrt3(n-1)+aL+\epsilon\min(a,g).
+\]
+At exceptional sizes the transition occurs exactly at $\rho=\sqrt3/(1+\alpha)=(1+\sqrt3)/2$. Below it the minimizing shapes are the best Groemer candidates. Above it they are full lattice hexagons on $n+1$ points with perimeter $L$ steps and a single $120^\circ$ corner vertex removed. At transition both types minimize. At ordinary sizes only the Groemer candidates minimize in the indicated interval.
+\end{theorem}
+\begin{proof}
+With the notation of Theorem~\ref{bench}, put $W=p-P(C)/2$. We have $W\le\alpha(p-b)$ since each oblique edge has gcd at most $d_i/2$. By Pick,
+\[
+ A(C)+\rho P(C)-2\sqrt3(n-1)
+ =2\sqrt3(N-n)+ap+\sqrt3(p-b)-2\rho W
+ \ge 2\sqrt3(N-n)+ap+g(p-b).
+\]
+The same bound holds on a segment, taking $p$ as the doubled step sum and $b=2(N-1)$, by direct substitution. Both $a,g$ are positive. For $p\ge L+\epsilon$ the best value is therefore the full Groemer value. To tie it there must be no missing points or oblique edges.
+
+Only $p=L$ at an exceptional size remains. Then $N>n$ or $p-b\ge1$, since the full hexagon on $n$ points is impossible. Missing points cost more than $g$. To achieve $aL+g$ one must have $N=n$, $p-b=1$ and $W=\alpha$. This requires one oblique edge with $x=y=1$ and no others, precisely the stated corner deletion.
+
+For existence, the exceptional discriminant $D$ is at least 18 and divisible by nine. Increasing $n$ by one preserves $L$ since $D\ge12$, and $D-12$ is not divisible by nine. Thus $n+1$ is an ordinary size, and a full hexagon on $n+1$ points with perimeter $L$ exists by \cite[Theorem~1.3]{BR}. It has a $120^\circ$ corner, since otherwise it would be an equilateral triangle, or a segment. A triangle has only $(L/3+1)(L/3+2)/2$ points and a segment $L/2+1$, both below $n+1$ since $n>F(L-1)$ and $L\ge36$ for exceptional sizes. Delete any such corner. Comparing $a$ and $g$ gives the transition.
+\end{proof}
+These examples place an upper bound on the unrestricted range of Groemer optimality. The lattice argument gives no exclusion of earlier nonlattice competitors.
+
+\section{Nine disks}
+\begin{theorem}\label{nine}
+For nine centers at separation one the minimum hull perimeter is $6+\sqrt3$. For nine unit disks the minimum perimeter is $12+2\sqrt3+2\pi$.
+\end{theorem}
+For attainment use the axial coordinates
+\[
+ (0,2),\ (1,0),\ (1,1),\ (1,2),\ (2,0),\ (2,1),\ (2,2),\ (3,0),\ (3,1)
+\]
+in the basis $(1,0),(1/2,\sqrt3/2)$. We establish the lower bound over arbitrary configurations. Throughout this section angles and the arguments of trigonometric functions are in \emph{degrees} unless explicitly stated otherwise.
+
+\paragraph{Reduction to one inequality per edge.}
+Suppose $p<6+\sqrt3$. Again $h$ counts all boundary centers. The collinear case and $h\ge8$ are immediate. Equation (2) excludes $h=3$, since $1+p/2+p^2/18<9$. If $h=7$, then $\sum\tht(d_i)<6\cdot30+60=240$ by convexity. Lemma~\ref{view} contradicts the two interior turns.
+
+Let $m=9-h\in\{3,4,5\}$. The area by (2) exceeds $\sqrt3(8-p/2)/2>3.58$. For $m=3$ each side is below $2.733$ since the other five have length at least one. For $m=4$, reflect the pentagon across the line of a side of length $d$. The two copies have disjoint interiors. Their convex hull has at most eight vertices, since each endpoint of the shared edge is either a boundary vertex or can be omitted, and the combined boundary walk has eight edges. Its perimeter is at most $2(p-d)$. Hence
+\[
+  7.16 < \frac{(p-d)^2}{8\tan(22.5)},\qquad d<2.862 .
+\]
+For $m=5$, by the quadrilateral area estimate of \S5 with $s=p/2$,
+\[
+ 3.58^2<(s-d)((s+d)/3)^3 .
+\]
+In fact use the sharper lower bound $3.58012$ from (2). The expression increases with $s$ and decreases for $d>s/2$. Substitution gives $d<2.565$.
+
+Write $r=\sqrt3-1$, $a=30(m+1)/r$, $b=120/(1-r)$ and $H=180+60m$. For a side of length $d$, set $u=d-1$ and $q=\max(0,\min(1,u)-r)$. We claim that the sum $S$ of its visual angles at all $m$ interior centers satisfies
+\begin{equation}
+ S\le 30(m+1)+au+(b-a)q.                         \tag{4}
+\end{equation}
+The bound is linear between consecutive knots at $d=1,\sqrt3,2$, with values $30(m+1),60(m+1),H$. Above two its slope returns to $a$.
+
+To see why this suffices, put $k=m-2$. Then $\sum u=p-h<k+r$ and $\sum q\le k(1-r)$. Indeed, if at most $k$ terms are positive this is immediate, and otherwise subtract at least $(k+1)r$ from the total of the $u$'s. Since $b>a>0$, summing (4) gives
+\[
+ \sum S < 30h(m+1)+a(k+r)+(b-a)k(1-r)=360m .
+\]
+This contradicts winding. We prove (4) in the remaining steps.
+
+\paragraph{Three counts for large viewing angles.}
+For $d\le2$ at most one observer sees more than $90$, and at most three see more than $70$. For $2\le d\le2.565$ at most three see more than $90$. To prove the first two claims dilate to $d=2$. The first then follows by spacing in the unit semicircle, since the two endpoints would leave less than three gaps of $60$ for two strictly inside observers.
+
+Here is a spacing rule for the other two claims. In a disk of radius $R\ge1$, restrict to radii between $B=R-1/R$ and $R$. Two separated points must have angular gap at least $\phi=2\arcsin(1/(2R))$ at the center. Indeed at gap $\phi$ their squared distance is at most one, by separate convexity in the two radii. At the four corners of $[B,R]^2$ the values are $B^2/R^2,1,1,1$. All radii to which we apply the rule are positive.
+
+For the $70$ claim use the disk through $A,B'$ (the two endpoints) of radius $R=1/\sin70$, with center above their midpoint at height $\cot70$. All observers seeing more than $70$ are strictly inside. We have $R<1.065$, $B<0.13$ and $\phi>55$. The major sector has angle $220$, so at most two additional points of radius at least $B$ can occur there. Any inside observer in the minor sector lies in the triangle of the center and endpoints. Its height above the baseline is below $0.365$ and its horizontal offset from the midpoint is below $0.07$ by separation from each endpoint. Its radius is thus below $0.4$. Together with all points of radius less than $B$ these give at most one further observer.
+
+For the $90$ claim with $d\ge2$ use the open diameter disk, $R=d/2\le1.2825$. Now $\phi>45$, so at most two observers in the upper semicircle can have radius at least $B$. For the others, $B<0.504$, and their horizontal offsets from the midpoint are bounded by $(R^2+B^2-1)/(2R)<0.352$, by endpoint separation. The bounding rectangle has diagonal below one. This proves all three counts.
+
+\paragraph{The second largest angle above length two.}
+For $d=2+e$ with $0\le e\le0.565$, at most one observer sees more than $90+90e$. Take endpoints $(0,0),(d,0)$ and put
+\[
+ x_0=(d-1)/2,\qquad y_0=\sqrt{1-x_0^2},\qquad
+ K=\frac{dx_0-1}{2y_0}=\frac{e(d+1)}{4y_0}.
+\]
+The circle through the endpoints centered at $(d/2,-K)$ passes through $U=(x_0,y_0)$ and its reflection $U'=(d-x_0,y_0)$ in the vertical midline. Its inscribed angle on the upper arc is $90+\arctan(2K/d)\le90+90e$ since $y_0>0.6$ and $(d+1)/(2dy_0)<\pi/2$. Thus each such observer is strictly inside the disk.
+
+The part available to it lies in the interior of the convex hull of $(1,0),(d-1,0)$ and the upper arc from $U$ to $U'$. Indeed, below height $y_0$ the left coordinate bound $\sqrt{1-y^2}$ is strictly above its chord from $0$ to $y_0$ at intermediate heights. Use symmetry for the right bound. At and above $y_0$ use the strict disk constraint. This hull has diameter one. The arc has diameter $UU'=1$. For distances to $(1,0)$ the farther half is the right half, where both the horizontal offset and the squared distance $1+(d-2)x-2Ky$ increase toward $U'$. At $U'$ the distance is one. Apply symmetry at the other foot. The feet are only $e$ apart. Taking convex hulls preserves diameter, proving the assertion.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.58]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2.5,0);
+\coordinate (U) at (.75,.661438);
+\coordinate (V) at (1.75,.661438);
+\draw[navy!60] (-.14,0)--(2.64,0);
+\draw[navy!60] (1,0) arc (0:57:1);
+\draw[navy!60] (1.5,0) arc (180:123:1);
+\draw[clay] (0,0) arc (152.114:27.886:1.414);
+\path[fill=jade!16] (1,0)--(U) arc (110.705:69.295:1.414)--(1.5,0)--cycle;
+\draw[jade,thick] (1,0)--(U) arc (110.705:69.295:1.414)--(1.5,0)--cycle;
+\draw[navy,dashed] (1,0)--(V) (1.5,0)--(U) (U)--(V);
+\foreach \pt/\pos/\txt in {A/below/A,B/below/B,U/above left/U,V/above right/U'}{
+\fill[navy] (\pt) circle (.74pt) node[\pos] {$\txt$};}
+\node[below] at (1,0) {\small $1$};
+\node[below] at (1.5,0) {\small $d-1$};
+\end{tikzpicture}
+\caption{The diameter-one enclosure for $d=5/2$. Each dashed segment has length one.}\label{fig:fig3}
+\end{figure}
+
+\paragraph{Splitting at a large angle.}
+At the largest angle $180-t$ put $x=AP,y=BP$ as in \S3. When $0<t<90$ set $Z=d\sec(t/2)-1$. Suppose
+\begin{equation}
+ Z<2,\qquad (d-2)Z<2\cos t,\qquad (d/2)\tan(t/2)<1. \tag{5}
+\end{equation}
+
+Since $x+y\le1+Z$, each of $x,y$ lies in $[1,Z]$. At the base angle $\gamma$ adjacent to $x$, we have $d\cos\gamma=x+y\cos t$. Hence $x<2\cos\gamma$ by (5), also when $d\le2$. The same holds on the other side. The altitude is at most $(d/2)\tan(t/2)$. The coverage and signed splitting arguments in \S3 now apply to the remaining $m-1$ observers. Convexity gives
+\begin{equation}
+ S\le180-t+m(\tht(x)+\tht(y))
+ \le H-t+m(\tht(Z)-30).                              \tag{6}
+\end{equation}
+
+\paragraph{Proof of (4) up to length two.}
+Apply Lemma~\ref{view} and convexity up to $d=\sqrt3$, and for $m=3$ also from $\sqrt3$ to $2$. For $m=4,5$ the same argument extends from $\sqrt3$ to $1.90$, since $\tht(1.90)<72$ and $b<448$. On $[1.90,1.98]$ use the three largest angles in Lemma~\ref{view} and the $70$ bound on the rest. This gives the convex upper bound $4\tht(d)+70(m-3)$, sufficient at both endpoints since $\tht(1.98)<82$.
+
+Suppose (4) fails with $z=2-d\in[0,0.02]$. Bounding the second and third angles by $90$ and subsequent ones by $70$ gives $t<20+448z<29$. Thus (5) holds. Write $\tau=\pi t/180<0.51$ in radians. Then
+\[
+ z\le 2-2\cos(\tau/2)\le\tau^2/4,\qquad
+ Z-1\le 2(\sec(\tau/2)-1)\le0.26\tau^2 .
+\]
+The first inequality uses the cosine law bound $180-t\le2\tht(d)$ and the last uses $\cos(\tau/2)\ge1-\tau^2/8$. On $[1,1.07]$ the derivative of $\arcsin(u/2)$ in radians is below $0.61$. Hence
+\[
+ \frac{\pi}{180}\big[m(\tht(Z)-30)+bz\big]\le
+ \left(5\cdot0.61\cdot0.26\cdot0.51+
+ \frac{\pi}{180}\frac{448\sqrt{0.02}}{2}\right)\tau<\tau .
+\]
+This contradicts (6) and proves the short-edge case.
+
+\paragraph{Proof of (4) above length two.}
+Write $e=d-2$ and $s_3=163$, $s_4=204$, $s_5=245$, each below its corresponding $a$. Suppose $S>H+s_m e$. The mean angle gives $t<180-(H+s_m e)/m$. In addition, when $m\ge4$ and $e\le0.565$, the counts above give
+\[
+  S\le180-t+2(90+90e)+(m-3)90.
+\]
+
+Consequently $0<t<T(e)$ on the following ranges.
+\[
+\begin{array}{ccc}
+m&e&T(e)\\\hline
+3&[0,0.733]&60-50e\\
+4&[0,0.1]&60-50e\\
+4&[0.1,0.862]&75-51e\\
+5&[0,0.565]&60-50e
+\end{array}
+\]
+We check (5) and $m(\tht(Z)-30)\le t+s_m e$. This contradicts (6).
+
+For fixed $e$, $Z$ is increasing convex in $t$. For $t=0$ it is affine in $e$, and for $t=T(e)$ it is convex in $e$. Indeed, with $v=\pi T(e)/360$ and $c=-v'$, the second derivative of $(2+e)\sec v$ divided by $c\sec v$ is
+\[
+ (2+e)c(1+2\tan^2 v)-2\tan v>0
+\]
+since $2c>1/\sqrt2$. Thus it suffices to check $Z<2$ and the angle bound at $t=0,T(e)$ at both ends of each interval. On the upper line $Z$ also increases in $e$, since $(2+e)c\tan v<1$ using $2+e\le2.862$, $c\le51\pi/360$, $v\le70\pi/360$. Therefore $eZ-2\cos T(e)$ is convex as well. Finally $(2+e)\tan v$ decreases since $\sin v\cos v<(2+e)c$. At each left endpoint its value is below two.
+
+The following rational upper bounds at the endpoints complete the checks. The last column gives upper bounds in degrees for $\tht(Z)$ at $t=0,T$ respectively. Use the appropriate row or rows for each $m$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrcr}
+\toprule
+$e$ & $T$ & $Z$ at $T$ & lower bound on $2\cos T$ & angle bounds\\
+\midrule
+0 & 60 & 1.310 & 1 & 30,\ 41\\
+0.733 & 23.35 & 1.791 & 1.83 & 61,\ 64\\
+0.1 & 55 & 1.368 & 1.14 & 34,\ 44\\
+0.1 & 69.9 & 1.563 & 0.68 & 34,\ 52\\
+0.862 & 31.038 & 1.971 & 1.71 & 69,\ 81\\
+0.565 & 31.75 & 1.667 & 1.70 & 52,\ 57\\
+\bottomrule
+\end{tabular}
+\caption{Rational endpoint checks.}\label{tab:enc}
+\end{table}
+For reproduction use $3.14159<\pi<3.14160$ and the alternating Taylor polynomials through degrees $11,13$ for sine and $10,12$ for cosine. The value at $60$ for cosine is exact. All comparisons are implemented with fractions in \texttt{checks/visual.py}. This proves Theorem~\ref{nine}.
+
+\section{Ten disks}
+\begin{theorem}\label{ten}
+For ten centers at separation one the minimum hull perimeter is $8$. For ten unit disks the minimum perimeter is $16+2\pi$.
+\end{theorem}
+\begin{proof}
+Add $(0,1)$ to the nine points of \S8. Their hull now has six unit-direction sides of lengths $1,2,1,1,2,1$ in cyclic order. For the converse, suppose $p<8$. Apart from the trivial collinear case, $h\le7$ and (2) gives
+\[
+ A>5\sqrt3/2>4.33 .
+\]
+Hence $h\ge5$, since a quadrilateral or triangle of perimeter below eight has area below four.
+
+Again put $m=10-h$. Estimate (4) is local. Its proof uses only separation, position in the open half-plane and the side length cutoff for the particular value of $m$. We verify these cutoffs again.
+\begin{itemize}
+\item For $h=7$, $m=3$, all sides are shorter than two.
+\item For $h=6$, $m=4$, reflect across a side as in \S8. The ordinary isoperimetric inequality gives $8.66<(p-d)^2/\pi$, hence $d<2.862$.
+\item For $h=5$, $m=5$, suppose $d\ge2.565$. Attach an exterior isosceles triangle with base that side and altitude $1/2$. The convex hull of the union has at most six vertices and perimeter at most
+\[
+ p-d+\sqrt{d^2+1}<8.19 .
+\]
+Its area is at least $A+d/4$. The hexagonal isoperimetric inequality now gives
+\[
+ 4.33+2.565/4 < 8.19^2/(8\sqrt3),
+\]
+which is false. Thus $d<2.565$.
+\end{itemize}
+The scalar inequality $q\le(1-r)u$ holds for all $u\ge0$, by separating $u\le1$ from $u\ge1$. Thus (4) implies
+\[
+ S\le30(m+1)+\big(ar+b(1-r)\big)u=30(m+1)+30(m+5)u.
+\]
+Since $\sum u=p-h<m-2$, summing over the sides yields
+\[
+ 360m\le\sum S<30\big((10-m)(m+1)+(m+5)(m-2)\big)=360m ,
+\]
+a contradiction. This completes the proof of Theorem~\ref{main}.
+\end{proof}
+
+\begin{thebibliography}{9}\small
+\bibitem{S} A.~Sch\"urmann. \href{https://doi.org/10.1007/s00454-002-0747-6}{On extremal finite packings}. \emph{Discrete Comput. Geom.} 28 (2002), 389--403. Problem 2 and Conjecture 10.
+\bibitem{AHV} J.~Ayala Hoffmann and F.~Henry Vilaxa.
+\href{https://arxiv.org/abs/2608.06513v1}{Intrinsic geometry of hard disk clusters}. 2026, Theorem 6.1.
+\bibitem{O} N.~Oler. A finite packing problem. \emph{Canad. Math. Bull.} 4 (1961), 153--155.
+\bibitem{BR} K.~J.~B\"or\"oczky and I.~Z.~Ruzsa. \href{https://doi.org/10.1007/s00454-006-1277-4}{Note on an inequality of Wegner}. \emph{Discrete Comput. Geom.} 37 (2007), 245--249.
+\end{thebibliography}
+\end{document}
+

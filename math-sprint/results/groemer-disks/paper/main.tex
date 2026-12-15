@@ -1,0 +1,1537 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,tikz,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Minimum hulls of equal disks via angular defect},pdfauthor={Shishir Pai}}
+% Colours used only inside the figures.
+\definecolor{navy}{HTML}{173955}
+\definecolor{jade}{HTML}{00796D}
+\definecolor{clay}{HTML}{AE4927}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{Minimum hulls of equal disks via angular defect}\\[6pt]
+{\large A proposed proof of the B\"or\"oczky--Ruzsa conjecture}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We propose a proof that every packing of unit disks minimizing the area of its convex hull is a Groemer packing, including at exceptional sizes starting at 121. We combine a capped cotangent area estimate with a common rounding shift for all edge directions. Below area excess $2-\sqrt3$, a single distance test recovers the contact graph of a minimizer. We determine the exact window at every size and the second smallest hull area of edge-connected regular dodecagons whenever it exists. We also obtain formulas for edge-connected regular polygons with $6\mid k$, $k\ge12$, and for parallel radii up to $(16-5\sqrt3)/6$ for all sizes and $(8-3\sqrt3)/2$ at ordinary sizes.
+\end{abstract}
+
+\section{The question}
+Take $n\ge2$ points at mutual distances at least two. Write $C$ for their convex hull and $A,P$ for area and perimeter, counting a segment twice. The convex hull of the closed unit disks about them has area $A(C)+P(C)+\pi$ by parallel expansion. Put
+\[
+ \alpha=2-\sqrt3,\quad L=\lceil\sqrt{12n-3}\rceil-3,\quad
+ D=(L+3)^2+3-12n.
+\]
+Set $\epsilon=1$ if $D=9^j(3m+2)$ for integers $j\ge1,\ m\ge0$, and $\epsilon=0$ otherwise. A \emph{Groemer packing} has its centers at the vertices of a tiling of $C$ by equilateral triangles of side two, or equally spaced at distance two along a segment.
+
+\begin{theorem}\label{main}
+The minimum of $A(C)+P(C)$ is
+\[
+             2\sqrt3(n-1)+\alpha(L+\epsilon).
+\]
+Every minimizer is a Groemer packing with $P(C)=2(L+\epsilon)$, and conversely.
+\end{theorem}
+
+Wegner \cite{W} proved the bound with $\epsilon$ omitted and characterized equality. B\"or\"oczky and Ruzsa \cite{BR} proved the arithmetic criterion for equality, the upper bound with $\epsilon$ included and density $1/24$ of the exceptions. We use their existence result for the upper bound. The issue in their Conjecture 1.4 is whether, in an exceptional size, an arbitrary packing can improve on or tie the best Groemer packing without being one. For $121$ disks the claimed minimum hull area is $74+203\sqrt3+\pi$.
+
+
+\paragraph{Strategy.} Trim a Delaunay triangulation at its boundary. If the new boundary has $b<L$ steps, successive layers require at least $L-b$ units of positive curvature. Each costs at least $2\alpha$. The available area then limits the angular error to one sixth of a turn. Rounding all edges together yields an arithmetic obstruction without first having to embed a new triangulation.
+
+\section{Paying for angle errors}
+Write $\beta=6\alpha/\pi\in(0,1)$ and $q=2-\beta$. For a triangle with sides $a,b,c\ge2$ and corresponding angles $X,Y,Z$, define
+\[
+ Q=\sum_{\rm cyc}\min(a^2/4,q)\cot X,\qquad
+ d=\max_{U\in\{X,Y,Z\}}|U-\pi/3|.
+\]
+\begin{lemma}\label{local}
+We have $Q\ge\sqrt3+\beta d$. Equality requires an equilateral triangle of side two or a right isosceles triangle with legs two. Both attain it.
+\end{lemma}
+\begin{proof}
+Order $X\ge Y\ge Z$. We use $\cot Y+\cot Z=\sin X/(\sin Y\sin Z)\ge 2\tan(X/2)$, with equality only if $Y=Z$, and likewise for permutations. The uncapped sum $\sum (a^2/4)\cot X$ equals the area, by the cosine law.
+
+First suppose $a^2/4\ge q$. Both other cotangents are positive. Hence
+\[
+ Q\ge 2\tan(X/2)+q\cot X\ge 2+\beta(X-\pi/2)
+   =\sqrt3+\beta(X-\pi/3).
+\]
+The derivative after subtracting the tangent line at $\pi/2$ is
+$(\beta\cos^2 X-2\cos X)/\sin^2 X$, negative before $\pi/2$ and positive after it. Equality requires $X=\pi/2$, $Y=Z$ and $b=c=2$.
+
+If $u=\pi/3-Z>X-\pi/3$ we also need a lower bound at the other end. Then $Y>\pi/3$. Write $g(z)=2\tan(z/2)+\cot z$. For $0<z\le\pi/3$,
+\[
+ -g'(z)=\frac{2\cos z-1}{\sin^2 z}
+ =\frac{2\int_z^{\pi/3}\sin t\,dt}{\sin^2 z}\ge2(\pi/3-z).
+\]
+Thus $\sum\cot X\ge g(Z)\ge\sqrt3+u^2$. Also
+\[
+ Q-\sum\cot X\ge(1-\beta)(\pi/6-u).
+\]
+In fact if $X\le\pi/2$, use $\cot X\ge \pi/2-X\ge\pi/6-u$. If $X>\pi/2$, then $Z<\pi/6$, so $b/c=\sin Y/\sin Z>\sqrt3$. Both larger sides are capped and $\cot X+\cot Y>0$, giving a positive left side. Combining,
+\[
+ Q-\sqrt3-\beta u\ge u^2-u+\pi/6-\alpha>0,
+\]
+since $\pi/6-\alpha>1/4$.
+
+Finally if $a^2/4<q$, all angles are acute and $Q$ is the ordinary area. It is at least $2\sin X$, which lies above the chord from $\pi/3$ to $\pi/2$ of slope $\beta$, strictly at interior points. If $u>X-\pi/3$, both larger angles are at least $\pi/3$ and the sine law gives $Q\ge 2\sin X\sin Y/\sin Z\ge 3/(2\sin Z)\ge\sqrt3+u$. The last function of $Z$ before the inequality has derivative at most $-1$. This proves all assertions.
+\end{proof}
+
+\section{Trimming a Delaunay triangulation}
+For a noncollinear set use a Delaunay triangulation of $C$ with all centers as vertices, subdividing cocircular faces arbitrarily. We need only that opposite angles across each interior edge sum to at most $\pi$. This follows from the empty circumcircle property, or one can obtain the subdivision by projecting the lower hull of the points lifted to $(x,y,x^2+y^2)$.
+
+As long as a triangle has an outer edge opposite an angle $X\ge\pi/2$, remove the open triangle and that open edge, retaining all vertices and the other two edges. The remaining plane graph stays connected and every bounded face is a triangle. Count a bridge twice in its boundary walk. Write $b$ for the final length of that walk in edges, $P_*$ for its metric length, and $A_*$ for the remaining area. The original boundary may contain collinear vertices.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05, every node/.style={font=\small}]
+\foreach \dx in {0,6}{
+\begin{scope}[shift={(\dx,0)}]
+\coordinate (a) at (0,1.5); \coordinate (b) at (4,1.5); \coordinate (c) at (2,1);
+\draw[fill=jade!8,draw=navy,thick] (a)--(1,-.5)--(3,-.5)--(b)--(c)--cycle;
+\draw[navy] (1,-.5)--(c)--(3,-.5);
+\ifnum\dx=0
+\draw[fill=clay!12,draw=clay,thick] (a)--(b)--(c)--cycle;
+\node[above] at (2,1.5) {remove edge $a$};
+\node[clay] at (2,1.28) {$X$};
+\else
+\draw[jade,very thick] (a)--(c)--(b);
+\node[above] at (2,1.5) {one more boundary step};
+\node[clay] at (2,1.29) {gap $X$};
+\fi
+\foreach \pt in {a,b,c}{\fill[navy] (\pt) circle(2pt);}
+\fill[navy] (1,-.5) circle(2pt) (3,-.5) circle(2pt);
+\end{scope}}
+\draw[->,navy,thick] (4.45,.7)--(5.55,.7);
+\end{tikzpicture}
+\caption{Removing the outer edge $a$ opposite an angle $X$ adds one boundary step and opens a gap $X$.}\label{fig:trim}
+\end{figure}
+
+\begin{lemma}\label{pay}
+With $d_T$ from Lemma~\ref{local} on surviving faces and $\rho=\sum_{\rm removed}(\pi-X)$, we have
+\[
+ A(C)+P(C)\ \ge\ 2\sqrt3(n-1)+\alpha b
+      +(P_*-2b)+\beta\Big(\rho+\sum_T d_T\Big).
+\]
+This is strict if any face was removed. Every final outer angular gap at a vertex is at least $\pi-\rho$.
+\end{lemma}
+\begin{proof}
+For a removal with sides $a,x,y$, the decrease in the area plus boundary length is
+\[
+ xy\left(\frac{\sin X}2-\frac{2(1+\cos X)}{a+x+y}\right)
+ \ \ge\ (2\sqrt2-2)\sin X\ >\ \beta(\pi-X).
+\]
+Use $a\ge2\sqrt2$, $x,y\ge2$, $1+\cos X\le\sin X$ and $\sin X\ge 2(\pi-X)/\pi$, with $4(\sqrt2-1)>6\alpha$. Initially gaps facing the unbounded face are at least $\pi$. The deletion enlarges the old gap at each endpoint and opens a new gap of size $X$ at the third vertex, even if that vertex already has another exterior sector.
+
+On summing the area formula over the surviving faces we can lower each coefficient $a^2/4$ to its cap. An interior edge still has both original triangles, hence nonnegative sum of opposite cotangents. A one-sided edge has a positive opposite cotangent by the stopping rule. Euler's formula gives $2n-2-b$ triangles, so Lemma~\ref{local} finishes the proof.
+\end{proof}
+
+\section{An isoperimetric bound with a curvature allowance}
+Consider any connected finite straight-line plane graph with triangular bounded faces. Repeatedly remove all vertices incident with the unbounded face and their incident edges, treating each remaining component recursively. Count an isolated vertex as boundary with walk length zero. Each child again has triangular bounded faces. Indeed, deleted vertices and edges can reach infinity avoiding the child, so none can be enclosed by a cycle of the child. Nor can a sibling be enclosed, by connectivity before deletion.
+
+At each node of this recursion let $I$ be the vertices off the boundary, and put
+\[
+ K=\sum_{v\in I}(6-\deg v), \qquad
+ r=\sum_{\text{all nodes}}\max(0,K).
+\]
+Degrees in $K$ are taken before the node's deletion. For $b$ the boundary walk length at the root let $F(x)=((x+3)^2+3)/12$.
+
+\begin{lemma}\label{iso}
+If the root has $n$ vertices then $n\le F(b+r)$. Moreover
+\[
+ (\pi/3)r\le\sum_T d_T
+\]
+for the triangular faces of the root in its given drawing.
+\end{lemma}
+\begin{proof}
+For the angular statement, multiply $K$ by $\pi/3$ and add the incident angles minus $\pi/3$ at the interior vertices, using their full angle sums. A triangle wholly inside contributes zero. A triangle meeting both sets contributes a single deviation or the negative of one, since the three deviations sum to zero. Such a triangle disappears immediately, so no face pays twice.
+
+For the first assertion use induction. The singleton has $F(0)=1$. Otherwise the number $s$ of distinct boundary vertices satisfies $s\le b$, and $F(b)-b=((b-3)^2+3)/12>0$, handling $I=\varnothing$. Suppose there are $t\ge1$ children with total boundary length $b'$ and let $e$ count edges between boundary vertices. We have
+\[
+ e\ge 3s-2b.
+\]
+Indeed the walk connects the $s$ vertices, giving $e\ge s-1$ if $s<b$. If $s=b$ the walk is a simple cycle, since the two-step bridge case has no interior.
+
+Euler's formula gives $3n-3-b$ edges, with $3(n-s)-3t-b'$ inside $I$. Counting degrees on $I$ by adding its internal edges to all edges except the $e$ boundary-to-boundary ones gives
+\[
+ K=3t+3+b'+b+e-3s,\qquad
+ b'+3(t-1)\le b-6+K .
+\]
+For $x,y\ge0$, $F(x)+F(y)\le F(x+y+3)$ by expansion. Let $r'=r-\max(0,K)$. Combining the child bounds and using monotonicity yields
+\[
+ n\le s+F\big(b'+r'+3(t-1)\big)
+    \le b+F(b+r-6)\le F(b+r),
+\]
+since $F(z)-F(z-6)=z$. The argument of $F$ before the last two inequalities is nonnegative, so the use of monotonicity is valid.
+\end{proof}
+
+\section{Rounding directions and the arithmetic obstruction}
+Use units of $\pi/3$ for headings and turns in this section. Traverse the outer walk with the graph on the left, counting bridges in both directions. Lift the successive headings to real numbers so the turn at a corner is the exterior gap minus a half turn. The total turn is six. Indeed it starts at six and a trim adds the two base angles to old turns and inserts the negative of their sum. Let $g$ be the sum of the absolute values of the negative turns after trimming. Thus $g\le3\rho/\pi$. Put
+\[
+ W=g+(3/\pi)\sum_T d_T,\qquad N=2n-2-b .
+\]
+Here $N$ is the number of surviving faces. We will use the following integer obstruction, with no prior assumption that a flattened mesh is embedded.
+
+\begin{lemma}\label{round}
+Suppose $W<1$. Alternatively suppose $W\le1$, $g=0$, every boundary step has length two and every surviving face is equilateral of side two or right isosceles with legs two. In either case, for some integers $x,y,z$,
+\[
+ (b+3)^2+3-12n=b^2-6N=x^2+3y^2+3z^2 .
+\]
+\end{lemma}
+\begin{proof}
+Round a heading $h$ to $R_t(h)=\lfloor h+t\rfloor$ with one real shift $t$ for the entire graph. An interval $[l,u]$ counts $R_t(u)-R_t(l)$ hits. This has mean $u-l$ for $0\le t<1$, by integrating the two floor functions. Equivalently the total on the grid $t=i/M$, $0\le i<M$, is $\lfloor Mu\rfloor-\lfloor Ml\rfloor$, by grouping the integer steps. Thus if the sum of the widths of a finite list is below an integer $k$, some shift gives strictly fewer than $k$ hits. The grid proof uses $M$ larger than the list length divided by the margin.
+
+For each negative turn include the interval from the new heading to the preceding one. No hits ensures nondecreasing rounded headings, including the return to the starting heading plus six. For each face take its counterclockwise headings $h_0,h_1,h_2$, starting with a longest side, lifted by the usual positive turns. Include the interval spanned by
+\[
+                     h_0,\quad h_1-2,\quad h_2-4 .
+\]
+The three pairwise differences in absolute value are precisely the angular errors in units of $\pi/3$, so its width is $3d_T/\pi$. No hits means that the three rounded steps are spaced by two, forming a positive equilateral triangle. Reversing an edge always changes its rounded heading by three modulo six.
+
+In the first case take $k=1$. In the second case take $k=2$. For the latter case the only nonzero intervals come from right triangles, and each interval has endpoints $h_0\pm1/4$. The hypotenuse has length $2\sqrt2$, so it occurs twice, in opposite directions, and both incident faces are right triangles. Their intervals differ by an integer translation. Hence the hit count is even, so a shift with fewer than two hits has none.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.02]
+\fill[jade!8] (0,0) rectangle (1.8,1.8);
+\draw[navy,thick] (0,0) rectangle (1.8,1.8);
+\draw[clay,very thick] (0,0)--(1.8,1.8);
+\node[above left,clay] at (.92,.92) {\small $h$};
+\node[below right,clay] at (.92,.92) {\small $h+3$};
+\draw[->,navy] (2.22,.9)--(3.15,.9);
+\foreach \y/\name in {1.37/{$h$},.44/{$h+3$}}{
+  \node[anchor=east,navy] at (4.45,\y){\small \name};
+  \draw[navy!60] (4.75,\y)--(9.65,\y);
+  \draw[clay,very thick] (5.975,\y)--(8.425,\y);
+  \foreach \x in {4.75,5.975,7.2,8.425,9.65} \draw[navy] (\x,\y-.08)--(\x,\y+.08);}
+\node[below,navy] at (7.2,.25) {\small A period of length one};
+\end{tikzpicture}
+\caption{The paired intervals for a shared hypotenuse coincide modulo one.}\label{fig:hypotenuse}
+\end{figure}
+
+\paragraph{A determinant sum.}
+Represent directions $0,\ldots,5$ in the lattice basis by
+\[
+ (1,0),\ (0,1),\ (-1,1),\ (-1,0),\ (0,-1),\ (1,-1).
+\]
+For a word of such steps let $U$ be the sum and $T$ the sum of determinants of all ordered pairs of steps in their order of appearance, each earlier step paired once with each later one. Concatenation obeys
+\[
+       (U,T)(V,S)=(U+V,T+S+\det(U,V)).
+\]
+Each face gives $(0,1)$ and any edge followed by its reverse gives $(0,0)$. A closed word can be cyclically shifted without changing its pair. It follows that the exterior word gives $(0,N)$.
+
+To justify the last step even for a nonsimple outline, induct on the bounded faces. A tree reduces by deleting leaf excursions. Otherwise delete an exposed face and one incident outer edge. This leaves the other two edges consecutive along the new exterior, including any new bridge traversals. Reinsert the face by joining its closed word to the new boundary word, cycling and canceling the two reverse pairs. This adds one to $T$. This induction is also a construction of the \texttt{Paved} certificate used in Lean.
+
+The exterior headings run monotonically through one revolution. After an integer change of shift put equal directions into six consecutive blocks with counts $a_0,\ldots,a_5$, combining the first and last runs and permitting zero counts. Set $q=a_0-a_3$. Closure gives
+$a_4=a_1+q$ and $a_5=a_2-q$. Summing the determinants gives
+\[
+ N=2(a_0a_1+a_0a_2+a_1a_2)-2a_1q-q^2.
+\]
+With $b=\sum a_i$ this gives the identity in the lemma with
+\[
+           x=a_0+a_2-2a_4,\qquad y=a_0-a_2,\qquad z=q.
+\]
+\end{proof}
+
+\paragraph{Descent.}
+A represented integer is nonnegative and cannot be $2$ modulo three. If divisible by nine, $x$ is divisible by three and $y^2+z^2$ is divisible by three, so all three variables are multiples of three. Dividing by nine preserves representability. Thus Lemma~\ref{round} forces $b\ge L$ and rules out $b=L$ when $\epsilon=1$.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+A segment has perimeter at least $4(n-1)$, with equality only for a straight contact chain. This gives the result for two points. For $n\ge3$ we have $2n-2>L+\epsilon$ by direct comparison, using that the first exception is $121$. For a noncollinear set put
+\[
+ E=\frac{A(C)+P(C)-2\sqrt3(n-1)}{\alpha}.
+\]
+Suppose $E\le L+1$. Lemmas~\ref{pay} and~\ref{iso} give
+\[
+ b+r\ge L,\qquad E\ge b+2W+(P_*-2b)/\alpha,\qquad W\ge r.
+\]
+Consequently $2W\le 1+r\le1+W$, so $W\le1$. If $W=1$ all inequalities are tight. No face was removed, $g=0$, every boundary step has length two and equality holds in the local triangle lemma for every face. In either case Lemma~\ref{round} and descent give $b\ge L+\epsilon$.
+
+Therefore $E\ge L+\epsilon$, also clear if $E>L+1$. Equality requires $W=0$, no removals, and equality on every face. All faces are then equilateral of side two. Conversely such a triangulation with $b=L+\epsilon$ has $E=b$ by face counting. The existence of a Groemer packing with these data is the published upper bound \cite[Theorems 1.2 and 1.3]{BR}. This completes the proof.
+\end{proof}
+
+\section{Regular polygon animals}
+Kurz asks for minimum hulls of edge-connected regular $k$-gons \cite[Part II, \S II.11, question 6]{K}. Take congruent closed cells with disjoint interiors, connected by full common sides. Normalize the apothem to one and write $a_k=k\tan(\pi/k)$ for one cell's area.
+
+\begin{corollary}\label{poly}
+For every $12\mid k$ and $n\ge2$, the minimum hull area in cell units is
+\[
+              1+\frac{2\sqrt3(n-1)+\alpha(L+\epsilon)}{a_k}.
+\]
+Exactly the minimizing disk configurations give the centers, oriented so that the contact directions are cell side normals. For one cell the answer is one.
+\end{corollary}
+\begin{proof}
+Since $k$ is even, every common side forces the same orientation as a translate, hence the hull is $C+K$ for one centered cell $K$. The unit incircles give a disk packing. The mixed area formula for polygons gives
+\[
+ A(C+K)=A(C)+a_k+\sum_{e\subset\partial C}|e|h_K(\nu_e)\ge A(C)+a_k+P(C),
+\]
+where $h_K$ is the support function and $\nu_e$ the exterior unit normal to a side. For a segment use the two opposing normals.
+
+
+For completeness, the oriented edge list of $C+tK$ merges the cyclic lists of $C$ and $tK$ by angle, adding parallel edges. Its area is quadratic in $t\ge0$ by the determinant formula, with quadratic coefficient $a_k$. The linear coefficient follows by moving each side line out by $t h_K(\nu_e)$, leaving only $O(t^2)$ at the corners. The segment case follows by extrusion.
+
+To attain the bound orient a minimizing triangular lattice packing so that all its nearest-neighbor directions are cell side normals. Their perpendiculars are also side normals because $12\mid k$. Thus every support in the formula is one. At distance two the corresponding cells share a side, and other distances are at least $2\sqrt3>2\sec(\pi/k)$, so they are disjoint. Connectivity follows from the triangulation or the two-cell segment. Conversely equality forces the incircles to be optimal and each contact direction must be a side normal. Indeed two translates at distance two in a different direction would overlap by central symmetry and the inradius. 
+\end{proof}
+
+\paragraph{Scope.} The incircle argument has a precise limitation. Other side counts generally lose sharpness in passing to incircles. For example, for even $k$ and $n\ge3$, attaining the disk lower bound above would require an equilateral contact triangle, hence $6\mid k$, and a boundary contact direction perpendicular to another side normal, hence $4\mid k$.
+
+
+\section{Six more sides than a multiple of twelve}
+The extra factor in this family comes from the support function. For $k\equiv 6\bmod 12$, $k\ge18$, set
+\[
+ h=\pi/k,\qquad R=\sec h,\qquad \alpha_k=2R-\sqrt3.
+\]
+We have $1<R<1.016$, $\tan h<0.18$ and $\alpha<\alpha_k<0.30$ by $\cos h\ge1-h^2/2$ and $\sin h\le h$.
+
+\begin{theorem}\label{offset}
+For $k\equiv 6\bmod 12$, $k\ge18$, $n\ge2$, the minimum hull area in cell units is
+\[
+              1+\frac{2\sqrt3(n-1)+\alpha_k(L+\epsilon)}{a_k}.
+\]
+The same configurations as in Corollary~\ref{poly} attain it, with the contact directions again chosen among the side normals. There are no other minimizers.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{offset}. Boundary cost]
+Let $w(e)=|e|h_K(\nu_e)$, where $\nu_e$ is a unit perpendicular to the center difference $e$. If $u\in[0,h]$ is the angular distance from $e$ to the nearest side normal, then
+\[
+            |e|\cos u\ge2,\qquad w(e)=R|e|\cos u\ge2R.
+\]
+Indeed disjoint interiors mean $e$ is off the interior of $K-K=2K$, and a quarter turn now sends the set of side normals to the vertex directions. This proves the boundary estimate even for noncontact edges. It is exact on the aligned lattice perimeter. As in the previous section, an optimal Groemer candidate gives an admissible animal. For $n=2$ adjacency finishes the proof. For $n\ge3$ a collinear chain is more expensive since $2n-2>L+\epsilon$ (check $n=3$ separately).
+
+\paragraph{Trimming with weights.}
+Use the same triangulation and trimming, with $P_w$ the sum of $w(e)$ on a boundary walk. At each deletion the decrease in area plus $P_w$ exceeds $0.4v$, where $v=\pi-X\in(0,\pi/2]$. To check this, use the notation $a,x,y$ of Lemma~\ref{pay}. When $v\ge\pi/6$, the two-edge cost minus the one-edge cost is at most $R(x+y)-a$. Thus the decrease is at least
+\[
+ xy\left[\left(\frac12-\frac2{4+2\sqrt2}\right)\sin v-(R-1)\right]
+ > 0.70\sin v>0.4v,
+\]
+using $x+y\le xy$, $\sin v\ge1/2$ and $\sin v\ge2v/\pi$.
+
+When $v<\pi/6$, the angular function $w(e)/|e|$ is Lipschitz with constant $\tan h$, by its piecewise cosine formula. The directions of the two new edges in traversal order differ from that of the old edge by angles summing to $v$. The increase of boundary cost is at most
+\[
+ R(x+y-a)+\tan h\,\max(x,y)v
+ \le xy\big(0.09\sin v+0.09v\big)
+\]
+since $x+y-a=2xy\sin v\tan(v/2)/(x+y+a)$. Subtracting from $xy\sin v/2$ gives the assertion.
+
+\paragraph{Cost of an interior vertex of low degree.}
+Write $B=P_{w,*}-2Rb\ge0$ for the boundary surplus after trimming, and put
+\[
+ U=A(C)+P_w(C)-2\sqrt3(n-1)-\alpha_k b.
+\]
+As before
+\[
+ U\ge 0.4\rho+B+\sum_T (Q_T-\sqrt3)
+    \ge 0.4\rho+B+\beta\sum_T d_T.
+\]
+We claim that if $r>0$ then $U>0.60$. A node with $K>0$ has an interior vertex $z$ of degree at most five. Its entire star is present in the trimmed graph with the same degree. Losing a neighbor to an earlier peeling would make $z$ a boundary vertex, since the deleted neighbor is accessible from outside. The sum of angle excesses over $\pi/3$ at $z$ is at least $\pi/3$, so its incident faces already pay at least $2\alpha$.
+
+A triangle with any capped side pays more than $0.19$. Indeed for its largest angle $X$ we have
+\[
+ Q\ge (2-\beta\cos X)/\sin X\ge\sqrt{4-\beta^2}>\sqrt3+0.19,
+\]
+where the second inequality is Cauchy--Schwarz and $\beta<0.52$. If an angle at $z$ is at least $13\pi/30$ ($78^\circ$), the opposite edge has length at least $4\sin(13\pi/60)>2.50$ by the cosine law and $\sin t\ge t-t^3/6$ here. Such an edge is capped since $\beta>0.50$. Either the neighboring triangle across that edge pays more than $0.19$ outside the star, or the edge adds at least $2.50-2R$ to $B$. Both give the claim.
+
+Otherwise all incident angles $X$ at $z$ with $X>\pi/3$ have $X-\pi/3<\pi/10$. For each such face,
+\[
+               Q-\sqrt3 > \frac{1.8}{\pi}(X-\pi/3).
+\]
+For a capped face use $0.19>0.18$. For an uncapped face use $Q\ge 2\sin X$ and concavity on $[\pi/3,13\pi/30]$, since $2\cos(\pi/15)\ge2-(\pi/15)^2>\sqrt3+0.18$. The positive excesses sum to at least $\pi/3$, proving the claim.
+
+\paragraph{Final comparison.}
+Assume the cost is at most the candidate's, so $U\le\alpha_k(L+1-b)$. If $b<L$ then $r\ge L-b\ge1$. When $r\ge2$ the angular bound yields
+\[
+ U\ge 2\alpha r>0.30(r+1)\ge \alpha_k(L+1-b).
+\]
+For $r=1$ the claim $U>0.60$ also contradicts the budget. If $b=L$, we have
+\[
+ \rho+\sum_T d_T\le U/0.4<0.75<\pi/3 .
+\]
+Since $g\le 3\rho/\pi$, Lemma~\ref{round} and descent give $\epsilon=0$. We conclude $b\ge L+\epsilon$, and equality with the candidate entails $U=0$. This forces an untrimmed equilateral triangulation of side two with all contacts in side-normal directions, proving Theorem~\ref{offset}.
+\end{proof}
+
+The two results cover every multiple of six beyond the hexagon itself. The case $k=6$ is treated in \cite[\S II.10]{K}. Side counts not divisible by six are outside the scope of these two formulas.
+
+
+\section{An interval of parametric densities}
+In Sch\"urmann's Problem 1 \cite{Sch}, the disks remain of radius one but one minimizes $A(C+\rho B)$, where $B$ is the unit disk. The variable part is $A(C)+\rho P(C)$. Sch\"urmann specifically discusses the gap above $\rho=1$ and proves that for sufficiently large $\rho$ and $n$ the optimizers cannot be lattice packings.
+
+\begin{theorem}\label{para}
+Put $\rho_0=\sqrt3/2$ and $\rho_1=(6-\sqrt3)/4$. For every $n\ge2$ and
+$\rho_0<\rho\le\rho_1$ the minimum of $A(C+\rho B)$ is
+\[
+ \pi\rho^2+2\sqrt3(n-1)+(2\rho-\sqrt3)(L+\epsilon).
+\]
+Its minimizers are exactly those of Theorem~\ref{main}. For $0<\rho<\rho_0$ the minimum is $\pi\rho^2+4\rho(n-1)$, attained precisely by straight contact chains. At $\rho=\rho_0$ all Groemer packings and only they minimize.
+\end{theorem}
+\begin{proof}
+At $\rho_0$ this is the Thue--Groemer inequality with its equality characterization as stated in \cite{BR}. Below $\rho_0$ interpolate with $A(C)\ge0$ at zero. Up to one interpolate with Theorem~\ref{main}. The two-center case is immediate for every $\rho>0$.
+
+Take $1<\rho\le\rho_1$ and $a=2\rho-\sqrt3\le3\alpha/2<0.402$. Repeat Section 7 with $w(e)=\rho|e|$, $R=\rho$ and $\alpha_k$ replaced by $a$. The straight-chain exclusion is unchanged. Each trimming cost is at least
+\[
+  [2-\rho(4-2\sqrt2)]\sin v>0.4v,
+\]
+by Lemma~\ref{pay} and $\rho<1.068$. Put $B=\rho(P_*-2b)$ and $D_T=Q_T-\sqrt3$. The triangle and peeling bounds imply
+\[
+ U:=A(C)+\rho P(C)-2\sqrt3(n-1)-ab
+ \ \ge\ 0.4\rho_{\rm trim}+B+\sum_T D_T\ \ge\ 2\alpha r ,
+\]
+where $\rho_{\rm trim}$ is the sum of angular shortfalls. Suppose the cost is no larger than that of the best Groemer candidate, so $U\le a(L+\epsilon-b)$. If $b=L$, the total angular error including gaps is at most $a/0.4<\pi/3$, sufficient for Lemma~\ref{round} and descent. Equality with $b=L+\epsilon$ entails $U=0$, forcing the stated minimizers.
+
+Consider $b<L$. We must have $b+r=L$, since otherwise $L+1-b\le r$ is impossible by $2\alpha>a$. We will show
+\[
+ U\ge 0.77\pi/3\quad(r=1),\qquad
+ U\ge 0.65\pi/3+2\alpha(r-1)\quad(r\ge2).
+\]
+Both contradict $U\le(3\alpha/2)(r+1)$. For the second inequality compare first at $r=2$, then compare slopes.
+
+\paragraph{A face with a specified short angle.}
+Order the angles $X\ge Y\ge Z$. Write $u=\pi/3-Z$ and $v=X-\pi/3$. We claim $D_T\ge0.65u$. If no side is capped then $X<75.5^\circ$, since a side opposite such an angle has length at least $4\sin(151\pi/720)>2\sqrt{1.49}>2\sqrt q$. The strict numerical inequality follows from $\sin x\ge x-x^3/6$ at that argument. On $[60^\circ,75.5^\circ]$,
+\[
+  2\sin X-\sqrt3\ge0.65v
+\]
+by concavity, using $2\cos(\pi/12)>\sqrt3+0.19$ and $0.65(15.5\pi/180)<0.19$. This proves the claim if $v\ge u$. Otherwise Lemma~\ref{local}'s proof gives $D_T\ge u$.
+
+For capped faces retain the imbalance of the two smaller angles in the proof of Lemma~\ref{local}. Set $H(X)=(2-\beta\cos X)/\sin X$. Then
+\[
+ Q_T\ge H(X)+\frac{2\tan(X/2)}{\cos^2(X/2)}
+              \sin^2((Y-Z)/2).
+\]
+Indeed $\sin Y\sin Z=\cos^2(X/2)-\sin^2((Y-Z)/2)$ in the cotangent sum. Since $0\le(Y-Z)/2\le\pi/4$, the chord of sine gives
+\[
+ D_T\ge\max(0.19,0.51v)+c(2u-v)^2,\qquad
+ c=\begin{cases}0.25&v<0.2,\\0.40&v\ge0.2.\end{cases}
+\]
+Here we used the two lower bounds on $H$ from Sections 2 and 7, and $\beta>0.51$. The coefficient from the chord is $4\tan(X/2)\sec^2(X/2)/\pi^2$, increasing. At $X=\pi/3+0.2$ use $\tan(\pi/6+0.1)>1/\sqrt3+4(0.1)/3$. To finish, subtract $0.65u$ and complete the square. The remainder is bounded below by
+\[
+ \max(0.19,0.51v)-0.325v-\frac{0.65^2}{16c}>0 .
+\]
+For $c=0.25$ use $v\le0.2$, and for $c=0.40$ the minimum is at $v=0.19/0.51$.
+
+\paragraph{The opposite edge of a large angle.}
+Fix any angle $J=\pi/3+w$ with $w>0$. Let $\ell$ be its opposite edge length. Besides the face cost, use the neighboring face across this edge, or the surplus $\rho(\ell-2)$ of this edge if exposed. This additional amount is at least
+\[
+                 \min(0.19,0.65w).
+\]
+For an exposed edge use $\ell\ge4\sin(J/2)$ and concavity on the interval from $\pi/3$ to $\pi$. For a capped neighbor use Section 7. For an uncapped neighbor, all sides are in $[2,2\sqrt q)$ and the area is increasing in each side in that box, by Heron's formula since all triangles are acute.
+
+In the last case $\ell<2\sqrt q$ forces $J<75.5^\circ$. Reduce the other two sides to two, and $\ell$ to $4\sin(J/2)$. The resulting area $2\sin J$ proves the bound. For $w\ge\pi/6$, the original face also satisfies the stronger estimate
+\[
+ D_T\ge\beta w+(w-\pi/6)^2 .
+\]
+Indeed $X\ge J$, the face is capped, and $H(\pi/2+t)=2\sec t+\beta\tan t\ge2+t^2+\beta t$ for $0\le t<\pi/2$.
+
+Thus the original face and the additional amount together pay at least $0.77w$. For $w\le\pi/6$, use $\beta>0.51$ and $0.19>0.26\pi/6$. Above $\pi/6$ use $0.19>0.26\pi/6+0.26^2/4$.
+
+\paragraph{A single unit of positive curvature.}
+For $r=1$ take an interior vertex of degree at most five as in Section 7. Apply the preceding estimate to all positive deviations there. The sum of these deviations is at least $\pi/3$. Distinct opposite edges can use the same neighboring face only if those edges are consecutive in the star. If a face is shared this way, the two star angles at their common endpoint are both below $120^\circ$ because both angles at the center exceed $60^\circ$. The three faces fill a full turn at the common endpoint, so the neighboring face has an angle above $120^\circ$. It pays at least $2\alpha>2(0.19)$ by Lemma~\ref{local}, enough for both uses. No exterior face can share three such edges, since a triangle of all three star neighbors would enclose the central vertex. This proves the first bound on $U$.
+
+\paragraph{The first layer with positive curvature.}
+For $r\ge2$ follow the peeling until the first node with $K>0$. We justify that there is only one child at each preceding step and there are no chords between boundary vertices at the first positive node. At a node write $n,b,r$ locally and put $z=b+r$. Initially $n>F(z-1)$ because $z=L$. Suppose this holds and $r\ge1$. An interior is present. The peel estimate gives $b'+r'+3(t-1)\le z-6$. If $t\ge2$, combine two child estimates using $F(x)+F(y)\le F(x+y+2)$, immediate by expansion, saving one. If $K<0$ or $e>3s-2b$, the Euler estimate already saves one. In all such cases
+\[
+ n\le b+F(z-7)=F(z-1)+1-r\le F(z-1),
+\]
+impossible. Hence $t=1$, $K\ge0$ and $e=3s-2b$. This forces $s=b$ by the bound $e\ge s-1$ when $s<b$, so the boundary has no chords. If $K=0$ then $b'+r'=z-6$ and $n'=n-b>F(z-7)$, propagating the argument to the child.
+
+At the first positive node each crossing triangle with two interior vertices contributes the \emph{negative} of the boundary angle deviation to $K\pi/3$. It pays at rate $0.65$ by the short-angle estimate. For one interior vertex the contribution is the deviation at that vertex. If positive, the opposite edge lies on the boundary of the node by absence of chords. Apply the opposite-edge estimate. The extra face across such an edge, if present, was removed in a preceding peel and so is available, since all preceding $K$'s are zero. It contains a previously removed vertex and can share only one edge with the current node. No surplus or face is used twice.
+
+Consequently $U\ge 0.65 K\pi/3+2\alpha(r-K)$ by the original estimate at all later nodes. Since $K\ge1$ this proves the second bound and finishes the proof.
+\end{proof}
+
+Section 14 improves this sufficient endpoint to $2-\sqrt3/2$. The companion manuscript on perimeters, Section 7, gives an upper bound $(1+\sqrt3)/2$ on the first loss of universal optimality. It obtains this obstruction by deleting one corner in an exceptional size. The actual first parameter among all packings remains a separate question.
+
+\section{A sharp stability threshold}
+There is a uniform area window in which one can recover the optimal contact graph by measuring distances. Label the centers $p_1,\ldots,p_n$ and set
+\[
+  p=L+\epsilon,\quad
+  \Delta=A(C)+P(C)-2\sqrt3(n-1)-\alpha p,\quad
+  \kappa=\frac{2\sqrt2-2}{2-\sqrt3}.
+\]
+The constant $\pi$ from parallel expansion cancels, so $\Delta$ is also the excess in the area of the hull of the disks.
+
+\begin{theorem}\label{stability}
+If $\Delta<\alpha=2-\sqrt3$, there is a minimizing packing $q_1,\ldots,q_n$ such that for every pair of labels
+\[
+ -\frac{10}{7}\Delta\le |p_i-p_j|-|q_i-q_j|\le\kappa\Delta .
+\]
+Its contact graph has precisely the pairs with $|p_i-p_j|<2\sqrt2$. This determines the labeled minimizing packing up to a plane isometry. The area threshold for this graph recovery is sharp, already for seven disks.
+\end{theorem}
+\begin{proof}
+For $n=2$ the excess is twice the change in the center distance. For $n\ge3$ a straight chain is at least $\alpha$ above the minimum since $2n-2\ge p+1$.
+
+\paragraph{The number of boundary steps.}
+Use the notation of Section 5. We have
+\[
+  b+r\ge L,\qquad b+2r\le b+2W\le p+\Delta/\alpha<p+1 .
+\]
+Thus $b+2r\le p$ and $r\le\epsilon$. If $r=1$ then $\epsilon=1$ and $b=L-1$. The single-unit star estimate in Section 8 applies also at $\rho=1$, since the trim and boundary estimates there include that value. It gives
+\[
+ A(C)+P(C)-2\sqrt3(n-1)-\alpha b\ge 0.77\pi/3>3\alpha ,
+\]
+a contradiction. Thus $L\le b\le p$. If $b=L$ and $\epsilon=1$, then $W<1$, violating Lemma~\ref{round} and descent. We conclude $b=p$ and $W<1/2$. Every surviving angle is strictly smaller than $\pi/2$.
+
+\paragraph{The reference packing.}
+Use a shift from Lemma~\ref{round} and interpret the lattice vectors at scale two. Assign a position to each vertex by summing rounded steps along a path from a base vertex. This is well defined. Any simple cycle encloses faces whose oriented boundaries sum to the cycle, and closed walks decompose into cycles and backtracks.
+
+The rounded outer walk is closed with nondecreasing directions over one revolution and positive signed area, since $N=2n-2-p>0$. It bounds a convex polygon once. Indeed, relative to any oriented side the signed heights first increase and then decrease back to zero. After combining parallel runs the heights stay strictly positive on the open complementary chain, since every positive increment precedes every negative one and there are nonparallel steps. Each side is therefore a supporting side. The positive elementary triangles fill this polygon exactly once. Their boundary chains sum to the outer walk, so at every point off the edges their summed winding number is one inside and zero outside.
+
+By Pick's theorem the number of lattice points in and on this polygon is $N/2+b/2+1=n$. Every such point is a vertex of an elementary tile. Hence the map from the original $n$ vertices is bijective. There are no extra bridges, since traversing a bridge twice would repeat a boundary edge. This identifies the surviving triangles affinely, face by face, with a genuine triangulation of the optimal polygon. Its vertices are the $q_i$. Every unit lattice step between them is an edge because the elementary triangles of the standard triangular grid fill the polygon.
+
+\paragraph{Distortion on a single face.}
+Let $X$ be the largest angle and let $b',c'$ be the sides adjacent to it. Start with a reference equilateral triangle and form an intermediate isosceles triangle with apex angle $X$ and legs two. The affine map scales the base and the altitude in perpendicular directions by
+\[
+ u=2\sin(X/2),\qquad s/\sqrt3=2\cos(X/2)/\sqrt3,
+ \qquad 1\le u\le\sqrt2,\quad \sqrt2\le s\le\sqrt3 .
+\]
+Extend the two legs to lengths $b',c'$. Each point changes by a barycentric combination of the two endpoint motions and zero. Each chord length changes in this second operation by at most $e=b'+c'-4$.
+
+Write $u=1+(\sqrt2-1)t$, $0\le t\le1$. Because $u^2+s^2=4$, concavity of the quadrant circle gives $s\ge\sqrt3-(\sqrt3-\sqrt2)t$. Multiplication by $u$ yields $us\ge\sqrt3+\alpha t$ by expansion. The area $A_T$ of the original triangle satisfies
+\[
+ A_T=\tfrac12 b'c'\sin X\ge us+0.8e\ge\sqrt3+\alpha t+0.8e .
+\]
+Indeed $us=2\sin X$, $b'c'\ge4+2e$ and $\sin X\ge\sqrt3/2$. For a reference chord of length $l\le2$ and corresponding actual chord of length $l'$,
+\[
+ \begin{aligned}
+ l'-l&\le2(u-1)+e\le\kappa(A_T-\sqrt3),\\
+ l-l'&\le2(1-s/\sqrt3)+e\le(10/7)(A_T-\sqrt3).
+ \end{aligned}
+\]
+For the latter use $2(1-\sqrt{2/3})<(10/7)\alpha$.
+
+\paragraph{Paths and deleted triangles.}
+Put $H=\sum_{\rm surviving}(A_T-\sqrt3)$ and $J=\sum_{\rm removed}(A_T-S_T)$, where $S_T=x+y-a$ is the detour along the two retained sides instead of the deleted side. Face counting and $b=p$ give $\Delta=H+J+(P_*-2p)$. All terms are nonnegative. Also
+\[
+ S_T=\frac{2xy(1+\cos X)}{x+y+a}\le\frac{10}{17}A_T,
+ \qquad S_T\le\frac{10}{7}(A_T-S_T)
+\]
+since $a\ge2\sqrt2$, $1+\cos X\le\sin X$ and $x+y+a>6.8$.
+
+From $q_i$ to $q_j$ use the straight segment, a chord in each triangle it crosses. Map back by the affine identifications and sum. The resulting route has length at most $|q_i-q_j|+\kappa H$, proving the upper bound.
+
+From $p_i$ to $p_j$ a shortest path in the trimmed complex has length at most $|p_i-p_j|+\sum S_T$ over removed faces. Indeed take a shortest path before each deletion. Such paths exist by compactness, using a uniformly Lipschitz minimizing sequence. Within any closed triangle the path is a single chord, since the straight segment is a shortest connection and is unique. At a deletion, the endpoints of this chord are on retained sides, since the open deleted side is exposed and neither path endpoint lies in its interior. If necessary go via the common tip. This adds at most $S_T$, since the difference between a broken line and its chord is nondecreasing in each leg length by the triangle inequality.
+
+The final shortest path again meets each closed triangle in at most one chord. Assign parts along shared sides to one incident triangle only. Mapping to the reference polygon now gives
+\[
+ |q_i-q_j|\le |p_i-p_j|+\tfrac{10}{7}(J+H).
+\]
+This proves both distance bounds.
+
+\paragraph{Recovery.}
+Model contacts give distances below $2+\kappa\alpha=2\sqrt2$. Other pairs have model distance at least $2\sqrt3$ by the triangular lattice norm. Their actual distances exceed $2\sqrt3-10\alpha/7>2\sqrt2$. The model contact graph determines its labeled realization. Fix one triangle by an isometry, then each triangle across a shared edge must use the opposite side. The face adjacency graph is connected, and every three-clique is an elementary triangle.
+
+\paragraph{Sharpness.}
+For $n=7$, take two adjacent rows of four and three disks. In the basis $(2,0),(1,\sqrt3)$ these are $(i,0)$ for $0\le i\le3$ and $(j,1)$ for $0\le j\le2$. Its hull has $b=7$ and five elementary triangles, whereas the minimum has $b=6$ and six triangles. Hence $\Delta=2-\sqrt3$. The distance test gives eleven edges. Every minimizing packing has twelve by the triangulation count $3n-3-b$. This proves sharpness for noncollinear packings. With collinearity allowed, three disks in a straight contact chain already have excess $\alpha$ and two contacts instead of three.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.90]
+\foreach \dx in {0,7.4}{
+\begin{scope}[shift={(\dx,0)}]
+\ifdim\dx pt<1pt
+\fill[jade!9] (0:2)--(60:2)--(120:2)--(180:2)--(240:2)--(300:2)--cycle;
+\foreach \a in {0,60,120,180,240,300}{
+\draw[navy!55] (\a:2) circle (1);
+\draw[jade,thick] (0,0)--(\a:2)--({\a+60}:2);
+\fill[navy] (\a:2) circle (1.8pt);}
+\draw[navy!55] (0,0) circle (1);
+\fill[navy] (0,0) circle (1.8pt);
+\node[navy] at (0,-3.32) {\small Minimum, 12 edges};
+\else
+\fill[clay!9] (-3,-.866)--(3,-.866)--(2,.866)--(-2,.866)--cycle;
+\foreach \x in {-3,-1,1,3}{
+\draw[navy!55] (\x,-.866) circle (1);
+\fill[navy] (\x,-.866) circle (1.8pt);}
+\foreach \x in {-2,0,2}{
+\draw[navy!55] (\x,.866) circle (1);
+\draw[clay,thick] ({\x-1},-.866)--(\x,.866)--({\x+1},-.866);
+\fill[navy] (\x,.866) circle (1.8pt);}
+\draw[clay,thick] (-3,-.866)--(3,-.866) (-2,.866)--(2,.866);
+\node[navy] at (0,-3.32) {\small Excess $2-\sqrt3$, 11 edges};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{Sharpness for $n=7$: a minimum with 12 edges and two rows of four and three disks with excess $2-\sqrt3$ and 11 edges.}\label{fig:sharp}
+\end{figure}
+
+\paragraph{Continuous motion.}
+As a consequence, two labeled minima with different contact graphs cannot be joined through nonoverlapping configurations of excess below $\alpha$. Indeed no pair distance can equal the threshold in that open sublevel, so by continuity the threshold graph is constant along a path there. The example establishes sharpness for graph recovery. It gives no matching claim for the minimum energy of a path between distinct minima.
+
+\section{What happens at the cutoff}
+The endpoint is completely determined by the number of boundary steps.
+
+\begin{theorem}\label{endpoint}
+Suppose $\Delta\le\alpha$. Exactly one of the following holds.
+\begin{enumerate}
+\item The conclusions of Theorem~\ref{stability} on distances and contact recovery hold.
+\item $\Delta=\alpha$ and the packing is Groemer with $p+1$ boundary steps. Its threshold graph has one edge too few to be the contact graph of a minimizer.
+\end{enumerate}
+In particular, if the threshold graph fails to be an optimal contact graph, the excess is at least $\alpha$, with equality precisely in the second case.
+\end{theorem}
+\begin{proof}
+Two disks satisfy the first alternative directly. For three or more collinear centers the only possibility is a contact chain with $2n-2=p+1$. Hence assume the configuration is noncollinear.
+
+\paragraph{Rounding at equality.}
+We first strengthen the second case of Lemma~\ref{round}. The same representation holds with \emph{no bound on $W$} if $g=0$, all boundary lengths are two, and every face is equilateral of side two or right isosceles with legs two. Pair the right triangles across their common hypotenuses to make squares. For any shift $t$, rounding a square gives consecutive directions differing alternately by one and two, with opposite sides still opposite. The resulting rhombus has determinant sum two. Each equilateral triangle still contributes one. Thus the determinant argument is unchanged.
+
+One may also work directly with the triangular words, as in \texttt{mosaic\_form} in Lean. For a hypotenuse of heading $h$, let $i=R_t(h+9/4)$ and $j=R_t(h+15/4)$ be the rounded headings of the other two sides in counterclockwise traversal. Write $v_i,v_j$ for the corresponding unit lattice vectors. Use $-v_i-v_j$ as the hypotenuse displacement. It negates under reversal, and $j-i\in\{1,2\}$ gives determinant one on each half-square.
+
+\paragraph{The step count.}
+Recall $b+r\ge L$ and $b+2r\le b+2W\le p+1$. For $b=L-2$ these inequalities force $\epsilon=1$, $r=W=2$ and equality in the cost estimate. This means no trims, no negative turns, all boundary lengths two and only the two equality faces. The strengthened rounding result forces $b\ge L$, an impossibility. Smaller values of $b$ are already excluded by the two inequalities.
+
+For $b=L-1$ and $\epsilon=0$ we have $r=W=1$ and the same contradiction. If $b=L-1$ and $\epsilon=1$ then $r=1$ and Section 8 gives cost above $3\alpha$ in excess of the baseline for $b$, which is impossible. For $b=L$ and $\epsilon=1$ we have $W\le1$. Lemma~\ref{round} applies again, since $W=1$ would force equality throughout, and descent gives a contradiction.
+
+It follows that $p\le b\le p+1$. If $b=p+1$ we have $\Delta=\alpha$ and equality throughout, forcing an untrimmed equilateral triangulation of side two. Conversely a Groemer packing with $p+1$ boundary steps has exactly this excess. Its graph has $3n-3-(p+1)$ edges since all noncontacts have distance at least $2\sqrt3$. This count holds also for chains. Hence it fails recovery.
+
+\paragraph{The surviving edges.}
+If $b=p$, we have $W\le1/2$. All angles are at most $\pi/2$. The development and both chord estimates of Section 9 remain valid with this weak inequality. The noncontacts are still strictly separated from the cutoff. To see why the contacts remain strictly below it, we give a counting argument.
+
+Call an edge long if its length is at least $2\sqrt2$. The perimeter surplus is at most $\alpha$, so no boundary edge is long. Each surviving triangle with a long side has area at least two. Indeed take its longest side as base. At altitude below $\sqrt2$, both projections of the other sides onto that base would have length greater than $\sqrt2$, making the apex angle obtuse by the dot product. If there are at least two long sides, the area is at least $\sqrt6$ by using the largest angle and its adjacent sides.
+
+Thus each face with $j$ long sides contributes at least $j/6$ to $H$, including $j=0$ by the nonobtuse angle bound. The total number of long-side occurrences is even because all are internal, and cannot exceed $6\alpha<2$. Hence there are none. This proves the claimed dichotomy.
+\end{proof}
+
+\paragraph{Direct reconstruction.} In fact every pair at distance below $2\sqrt2$ forms a Delaunay edge. For a third point, its squared distance from the midpoint is at least $4-|p_i-p_j|^2/4>|p_i-p_j|^2/4$ by the parallelogram identity. Thus the closed diameter disk is strictly empty of other centers. No trim can delete this edge. In the first alternative, all retained edges are therefore recovered by the strict distance comparison alone.
+
+\section{An area gap for regular polygon animals}
+Take $6\mid k$, $k\ge12$ and apothem one as in Sections 6 and 7. Put $R=1$ for $12\mid k$ and $R=\sec(\pi/k)$ otherwise. Define $\delta$ to be the excess of the animal's hull area over
+\[
+ a_k+2\sqrt3(n-1)+(2R-\sqrt3)p .
+\]
+We measure area in the plane with apothem one. For cell units divide by $a_k$.
+
+\begin{theorem}\label{gap}
+Every nonminimizing animal satisfies $\delta\ge12\alpha/k$. Equality holds precisely for $k=12$ with a Groemer packing of centers having $p+1$ boundary steps. In particular the gap is sharp for seven dodecagons.
+\end{theorem}
+\begin{proof}
+It suffices to consider $\delta\le12\alpha/k$. The case $n=2$ is immediate. Assume $n\ge3$. Collinear animals have a straight contact chain, with excess $(2R-\sqrt3)(2n-2-p)$, so the assertion follows in this case.
+
+\paragraph{The case $12\mid k$.}
+The disk excess satisfies $\Delta\le\delta\le\alpha$. In the second alternative of Theorem~\ref{endpoint} this forces $k=12$. Conversely a Groemer packing of these centers has all contact directions among the side normals, so the support formula in Section 6 gives exactly the stated excess for $p+1$ steps when $k=12$.
+
+In the first alternative the trimmed mesh has $b=p$ and $W\le1/2$. The angular estimate gives
+\[
+              \beta\sum_T d_T \le \delta\le 12\alpha/k.
+\]
+In fact $\sum_T d_T<2\pi/k$. Otherwise every comparison must be tight, forcing all faces to be equilateral or right isosceles and all boundary steps to have length two. A right isosceles face would require a second one on the same hypotenuse, giving total deviation at least $\pi/3$, a contradiction. We will use this strict estimate below.
+
+\paragraph{The case $k\equiv6\bmod12$.}
+Here $k\ge18$ and $\delta\le2\alpha/3<0.179$. We detail two improvements to the estimates of Section 7. First the weighted trimming cost is greater than $0.46v$. For $v<\pi/6$ use the existing bound $xy(0.41\sin v-0.09v)$ and $\sin v\ge 2v/\pi$. For $\pi/6\le v\le\pi/3$ use $0.70\sin v$ and the chord on $[0,\pi/3]$. For larger $v$, the first display on weighted trimming gives at least $4(0.207-0.016/0.8)\sin v>0.46v$.
+
+Second, the opposite-edge argument of Section 8 still gives $0.77w$ for a positive angle deviation $w$ together with its extra charge. Only an exposed edge needs checking. For $w\ge0.1$, the surplus is at least
+\[
+ \ell-2R\ge(3/\pi)w-0.032>0.63w
+\]
+by the sine chord. This is enough in the proof there since only $\min(0.19,0.26w)$ is needed up to $w=\pi/6$, and the surplus exceeds $0.19$ above it. For $0<w<0.1$ the face alone pays $0.77w$. A capped face pays more than $0.19$, and an uncapped one pays at least $2\sin(\pi/3+w)-\sqrt3>0.77w$ by the derivative lower bound on this interval. No edge charge is required in this last case.
+
+Write $a=2R-\sqrt3<0.30$. If $b<L$ we have $2\alpha r\le U\le a(L+1-b)+\delta$, with $U$ as in Section 7. This forces $b+r=L$, since $2\alpha r>0.30r+0.179$ for $r\ge1$. Thus the first positive layer argument in Section 8 applies verbatim with the modified opposite-edge payment. It gives
+\[
+ U\ge\begin{cases}0.77\pi/3&r=1,\\
+ 0.65\pi/3+2\alpha(r-1)&r\ge2,\end{cases}
+\]
+both greater than $0.30(r+1)+0.179$, a contradiction. If $b=L$ with $\epsilon=1$, the combined angular error in radians is at most $U/0.46<0.479/0.46<\pi/3$, contradicting Lemma~\ref{round}. Since $\delta<a$, we conclude $b=p$. Then $W\le(3/\pi)\delta/0.46<1/2$, and $\beta\sum_T d_T\le\delta$ again gives $\sum_T d_T<2\pi/k$, strictly because a right triangle would already exceed this allowance.
+
+\paragraph{Discrete directions.}
+In both families the development of Section 9 applies. All full-side contacts survive as edges by the diameter disk observation. Between any two such edges take a simple path of adjacent triangles in the trimmed mesh. Modulo $\pi/3$ the direction changes within each triangle by at most $d_T$. The two contact directions therefore differ modulo $\pi/3$ by less than $2\pi/k$. They are side normals of the same translated cell and $6\mid k$, so the difference is zero modulo $\pi/3$.
+
+Full-side connectivity now places every center on a single triangular lattice of spacing two. All retained edges have length below $2\sqrt2$. For the second family this follows from $U=\delta<\alpha$ and the long-side area estimate of Section 10, since all surviving faces are nonobtuse and the weighted trim costs and perimeter surplus are nonnegative. Thus every retained edge has length two. The triangles agree with their reference triangles up to a single isometry by propagation through shared sides. The animal is optimal. The aligned seven-center strip of Section 9 with dodecagons realizes the claimed equality.
+\end{proof}
+
+\section{The exact recovery window and the second area}
+Some sizes admit twice the uniform window from Theorem~\ref{stability}. The same integer decides the next attainable area for dodecagons.
+
+\begin{theorem}\label{second}
+Let $n\ge14$, $p=L+\epsilon$ and $D_+=(p+4)^2+3-12n$. Put
+\[
+ g_n=\begin{cases}
+ 2 & D_+=9^j(3m+2),\quad j\ge1,\ m\ge0\text{ integers},\\
+ 1 & \text{otherwise}.
+ \end{cases}
+\]
+Then the largest $d$ such that every disk packing with $\Delta<d$ recovers the labeled contact graph of a minimizer at the strict distance cutoff $2\sqrt2$ is
+\[
+                         d=g_n(2-\sqrt3).
+\]
+The two distance bounds in Theorem~\ref{stability} hold throughout this open window. At the endpoint, failure occurs precisely for Groemer packings with $p+g_n$ boundary steps.
+
+Among edge-connected regular dodecagons of apothem one the second smallest \emph{distinct} hull area is
+\[
+           12\tan(\pi/12)+2\sqrt3(n-1)+(2-\sqrt3)(p+g_n).
+\]
+Exactly the aligned Groemer center sets with $p+g_n$ steps attain it.
+\end{theorem}
+
+For instance, at $n=31$ we have $L=p=17$ and $D_+=72$. There is no 18-step lattice hexagon of this size. The first two dodecagon hull areas are $12\tan(\pi/12)+34+43\sqrt3$ and $12\tan(\pi/12)+38+41\sqrt3$.
+
+\paragraph{Plan of proof.}
+First identify the next attainable Groemer perimeter. If it skips a step, we need a stronger statement than Theorem~\ref{endpoint}. We show that a cost smaller than two units of $\alpha$ above the baseline at the trimmed step count precludes \emph{every} long edge. Then we control the directions of all contacts together. This last step is essential for dodecagons, where even a packing with an optimal threshold graph might conceivably have nonoptimal area.
+
+\paragraph{Lattice frames.}
+Use axial coordinates with basis $(2,0),(1,\sqrt3)$. Take integers $P,Q,l,h\ge0$ with $\max(l,h)\le\min(P,Q)$. Use all lattice points satisfying
+\[
+             0\le i\le P,\quad 0\le j\le Q,\quad l\le i+j\le P+Q-h.
+\]
+Write $B$ for the perimeter step count. Cutting two opposite corners from the rectangle gives
+\[
+ \begin{aligned}
+ n&=(P+1)(Q+1)-\tfrac12l(l+1)-\tfrac12h(h+1),\\
+ B&=2(P+Q)-l-h,\qquad A(C)=(2PQ-l^2-h^2)\sqrt3,\\
+ D_B&=(B+3)^2+3-12n\\
+    &=(P+Q-2l-2h)^2+3(P-Q)^2+3(l-h)^2 .
+ \end{aligned}
+\]
+These frames are Groemer packings. The sides follow the three grid directions, so the elementary triangles tile the region. Conversely a Groemer packing has such a description after an isometry, since all its equilateral triangles propagate along the same lattice and all six supporting lines are grid lines. Segments are allowed. At $n=31$ the 19-step frame $(7,9,7,6)$ has 41 triangles.
+
+We record the arithmetic sufficient condition of Kurz \cite[Part II, Lemmas 10.2--10.3]{K} in these coordinates. Dickson's theorem \cite[Theorem IV]{Dickson} represents any $D_B\ge0$ outside $9^j(3m+2)$, $j,m\ge0$, as $x^2+3y^2+3z^2$. For our discriminants $j=0$ cannot occur since $D_B$ is a square modulo three. Provided $B^2\ge7D_B$, such a representation suffices. Choose the sign of $x$ so $x+B\equiv0\bmod 3$. Interchange $y,z$ so $x\equiv y$, $B\equiv z$ modulo two. Indeed $x^2-y^2-z^2\equiv B^2+2B\bmod4$ gives exactly these possibilities. Solve
+\[
+    U=(2B-x)/3,\quad V=(B-2x)/3,\qquad
+    P,Q=(U\pm y)/2,\quad l,h=(V\pm z)/2 .
+\]
+The congruences give integers. Cauchy--Schwarz gives $2x+3|z|\le B$ and $-x+3|y|+3|z|\le B$. Thus $V\ge|z|$ and $U-V\ge|y|+|z|$, as required. The discriminant identity then recovers the desired $n$.
+
+\paragraph{The next step.}
+At most one of $L,L+1,L+2$ can be forbidden, since divisibility of $D_B$ by nine implies $3\mid B$. In particular $g_n=2$ implies $\epsilon=0$. For $n\ge162$ we have $L\ge42$. The desired $B=p+g_n$ is $L+1$ or $L+2$, is never forbidden, and satisfies $D_B<(B+3)^2-B^2=6B+9$. If $B\ge44$ this gives $7D_B\le B^2$. For $B=43$ use $B=L+1$ and the stronger $D_B<(B+3)^2-(B+1)^2$.
+
+For $14\le n\le161$, the complete finite check below gives precisely $31,55,67,85,100,139$ as sizes with a skipped step. It uses $B\ge2\max(P,Q)$, $B\le43$, and interchange of the axes and of the two cuts. The unabridged code is in \texttt{checks/second.py}.
+\begin{quote}\small
+\begin{verbatim}
+pairs = set()
+for Q in range(22):
+    for P in range(Q+1):
+        for h in range(P+1):
+            for l in range(h+1):
+                n = (P+1)*(Q+1) - l*(l+1)//2 - h*(h+1)//2
+                pairs.add((n, 2*(P+Q)-l-h))
+for n in range(14, 162):
+    p = bound(n)["steps"]
+    j = 2 if forbidden((p+4)**2+3-12*n) else 1
+    assert (n, p+j) in pairs
+    assert ((n, p+1) in pairs) == (j == 1)
+\end{verbatim}
+\end{quote}
+Thus the $p+g_n$ examples exist and have two fewer contact edges when $g_n=2$, one fewer otherwise. This supplies both upper bounds in Theorem~\ref{second}. The lower bounds and equality claims for $g_n=1$ follow from Sections 9--11.
+
+\paragraph{Why start at 14?}
+The congruence test alone is insufficient at small sizes. For instance $n=11$ has $p=9$, $D_+=40$, but there is no 10-step frame. This is a failure of nonnegativity constraints in the inverse problem. The same finite check with lower limit two finds further small exceptions.
+
+\section{Charging long edges and controlling directions}
+Return to the unit disk problem. Write
+\[
+    U=A(C)+P(C)-2\sqrt3(n-1)-\alpha b
+\]
+at the actual trimmed boundary length $b$ in steps. Call a retained edge long if its length is at least $2\sqrt2$.
+
+\begin{lemma}\label{long}
+If $U<2\alpha$ all retained edges are short. At $U=2\alpha$ a long edge forces an untrimmed convex tiling by one square of side two and otherwise equilateral triangles of side two, necessarily with $n\le6$.
+\end{lemma}
+\begin{proof}
+Repeat the cap argument of Section 3 with level 2 in place of $q$. A triangle with all sides short is acute, so it pays its ordinary area, at least $\sqrt3$, with equality only for a side-two equilateral triangle. If a triangle has a long side, its largest side is capped. Its new contribution is at least
+\[
+           2\cot X+\cot Y+\cot Z\ge 2/\sin X\ge2.
+\]
+Equality requires $X=\pi/2$, $Y=Z$ and both legs two. An edge incident to just one face, or a bridge, is already excluded from being long by $P_*-2b\le U\le2\alpha$. Thus any long edge has two incident triangles and together they spend at least $2\alpha$. Equality forces precisely these two right triangles and only equilateral faces elsewhere, with no trimming.
+
+Their union is a square. Each square vertex must be on the boundary since $360-90$ is not divisible by 60 in degrees. Convexity allows at most one triangle at each such vertex. Hence triangles can attach only on two opposite sides at most. No further triangle can attach to those triangles since it would also touch a square vertex. Face adjacency is connected, proving $n\le6$.
+\end{proof}
+
+\paragraph{Prices for short sides.}
+For $2\le a\le2\sqrt2$ define
+\[
+ \psi(a)=2\arcsin(a/4)-\pi/3,\qquad
+ \phi(a)=a\sqrt{16-a^2}/4-\sqrt3 .
+\]
+These are the angle and area excesses in an isosceles triangle with legs two and base $a$. By concavity of sine as in Lemma~\ref{local},
+$\phi(a)\ge\beta\psi(a)$, strictly between the two endpoints. Also $\phi(a)\le a-2$, since $\phi(2)=0$ and $\phi'(a)=(8-a^2)/(2\sqrt{16-a^2})<1$ on the interval.
+
+\begin{lemma}\label{price}
+For an all-short triangle of area $A_T$ with sides $a,b',c'$ and angle $X$ opposite $a$,
+\[
+ \begin{aligned}
+ A_T-\sqrt3 &\ge \phi(a)+\phi(b')+\phi(c'),\\
+ -\tfrac12\big(\psi(b')+\psi(c')\big)&\le X-\pi/3\le \psi(a).
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+The entire box of three short sides gives acute triangles. Write $Y,Z$ for the other two angles. Direct differentiation gives
+\[
+ \frac{\partial A_T}{\partial a}=\frac a2\cot X,\qquad
+ \frac{\partial X}{\partial b'}=-\frac{\cot Z}{b'} .
+\]
+The first identity follows by differentiating $b'c'\sin X/2$ using the cosine law. Increasing either other side decreases $X$, so the first derivative is at least its value with the other sides two. Integrate one side at a time starting at $(2,2,2)$ to obtain the area inequality.
+
+The maximum $X$ for fixed $a$ occurs with legs two, giving the upper angle bound. For the lower bound reduce $a$ to two, since $X$ increases with $a$. Now $\partial X/\partial b'$ is increasing with $c'$ since $Z$ increases with its opposite side $c'$. Integrating in $b'$ yields
+\[
+ X(2,b',c')\ge X(2,b',2)+X(2,2,c')-X(2,2,2).
+\]
+The two isosceles base angles here are $\pi/3-\psi(b')/2$ and $\pi/3-\psi(c')/2$, proving the assertion.
+\end{proof}
+
+\begin{lemma}\label{spread}
+Suppose $U\le2\alpha$, every retained edge is short and the retained faces form a triangulated disk. Then the directions of any two retained edges differ modulo $\pi/3$ by strictly less than $\pi/6$.
+\end{lemma}
+\begin{proof}
+Each internal edge pays $\phi$ twice and each boundary edge pays it once through area and once through the perimeter surplus. Trim costs are nonnegative. Hence
+\[
+          2\beta\sum_e\psi(|e|)\le 2\sum_e\phi(|e|)\le U .
+\]
+The first inequality is strict if any edge exceeds length two. In all cases the sum of $\psi$ is strictly less than $\alpha/\beta=\pi/6$.
+
+Connect the two edges by a shortest sequence $e_0,\ldots,e_m$ in which each consecutive pair shares a triangle. Such a sequence exists by face connectivity. For a transition write $f_i$ for the third edge. It is outside the sequence, since otherwise one could shortcut the path. The $f_i$ are distinct. Two consecutive triangles sharing both the traversed and third edges would be identical, and a repetition further apart would replace at least three transitions by two through that third edge.
+
+Modulo $\pi/3$, the angular distance across this transition is at most the absolute deviation of the included angle. By Lemma~\ref{price} a positive deviation costs at most $\psi(|f_i|)$ and a negative one costs at most half the sum of the two traversed prices. Thus each edge contributes at most its full price, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{second} for $g_n=2$]
+Here $p=L$. Suppose $\Delta\le2\alpha$. A collinear packing is excluded by $2n-2>L+2$ for $n\ge14$. We have
+\[
+ b+r\ge L,\qquad b+2r\le b+2W\le L+2 .
+\]
+If $b=L-2$ equality forces the situation of Section 10 with $r=W=2$. Rounding the squares contradicts $b<L$. If $b=L-1$ we have $r=1$ and $U\le3\alpha$, contradicting the single-star estimate in Section 8. Smaller $b$ are impossible. The case $b=L+1$ gives $W\le1/2$ and violates the arithmetic obstruction at that very step. At $b=L+2$ we have $\Delta=2\alpha$ and equality forces an untrimmed equilateral triangulation, with all edges two.
+
+It remains to treat $b=L$. Lemma~\ref{long} gives only short edges, hence all triangles are acute. We have $W\le1$, with equality impossible since it would force only equality faces with $g=0$ and no right triangles. Apply the development in Section 9. It uses only $W<1$, $N>0$ and the common shift for this step, and gives a minimizing reference polygon. The chord bounds apply since the faces are acute. Every retained edge is strictly below the cutoff. Conversely every pair below it is retained by the diameter disk argument of Section 10. Thus the graph is recovered even at the endpoint in this branch.
+
+For a dodecagon animal with $\delta\le2\alpha$ the incircles satisfy $\Delta\le\delta$. In the $b=L$ branch all full-side contacts have the same direction modulo $\pi/3$ by Lemma~\ref{spread}, since the side normals are spaced by $\pi/6$. As in Section 11, all retained edges then have length two and the animal is optimal. The $L+2$ branch gives exactly the stated aligned equality examples.
+\end{proof}
+
+\section{A larger interval of parametric densities}
+The bounds used for contact recovery allow a stronger answer to the radius question of Section 8. The boundary coefficient can reach twice its value at radius one.
+
+\begin{theorem}\label{wider}
+Theorem~\ref{para} holds with the upper limit replaced by
+\[
+                     \rho_2=2-\sqrt3/2=1.133974\ldots .
+\]
+\end{theorem}
+
+\paragraph{Two prices for an angle deficit.}
+We need a sharp improvement for the smallest angle, while retaining the original cap $q=2-\beta$. As in Section 2 write $X\ge Y\ge Z$.
+
+\begin{lemma}\label{twice}
+For every triangle of sides at least two we have
+\[
+                  Q\ \ge\ \sqrt3+2\beta(\pi/3-Z).
+\]
+Equality holds just for the side-two equilateral triangle and the right isosceles triangle with legs two.
+\end{lemma}
+\begin{proof}
+With angles fixed, first scale down to $c=2$. This cannot raise $Q$. Only $X$ could have negative cotangent, in which case its coefficient remains capped. Scaling back up strictly increases the term for $Z$, since the cap is greater than one.
+
+If both larger sides reach the cap, then
+\[
+ Q\ge 2q\tan(Z/2)+\cot Z\ge q Z+1/Z-Z/2 .
+\]
+Here $\cos Z\ge1-Z^2/2$ and $\sin Z\le Z$. Adding $2\beta Z$ gives at least $2\sqrt{3/2+\beta}>2\sqrt2>\sqrt3+4\alpha$.
+
+If no side reaches it then $\sin^2 Z>\sin^2 X/q\ge3/(4q)>1/2$ since $60^\circ\le X<90^\circ$. Also
+\[
+ \sin X\sin Y-\sin(2Z)\sin Z=\sin(Y-Z)\sin(Y+2Z)\ge0 .
+\]
+Hence the area $2\sin X\sin Y/\sin Z$ is at least $2\sin(2Z)$. Apply the sine chord on $[\pi/3,\pi/2]$ at $\pi-2Z$. Equality forces $Z=\pi/3$.
+
+Suppose only the largest side reaches the cap. Compare $Q$ with $Q_0=q\cot(\pi-2Z)+2\cot Z$. This expression uses $q$ regardless of whether the comparison triangle would have a capped edge. Subtracting and applying the sine subtraction formulas gives
+\[
+ Q-Q_0=\frac{\sin(Y-Z)}{\sin^2 Z\sin X\sin(2Z)}
+ \big(q\sin^2 Z-\cos X\sin X\sin(2Z)\big).
+\]
+The bracket is positive. This is immediate if $X\ge\pi/2$. Otherwise $Y>\pi/4$ and $q\sin^2 Z>\sin^2 Y>1/2$. The tangent inequality of Section 2 at $\pi-2Z$ now gives
+\[
+ Q\ge Q_0\ge 2+\beta(\pi-2Z-\pi/2)=\sqrt3+2\beta(\pi/3-Z).
+\]
+Equality requires $Y=Z$ and $\pi-2Z=\pi/2$, as claimed.
+\end{proof}
+
+\paragraph{Two prices for an angle excess.}
+Consider a face with a marked angle $J=\pi/3+w$, $w>0$, and opposite side $a$. Give $a$ cap 2 and give the other sides cap $q$. Charge also the triangle across $a$ with all caps 2, or $\rho(a-2)$ if $a$ is exposed, where $\rho\ge1$. For each triangle the charge means its capped sum minus $\sqrt3$.
+
+\begin{lemma}\label{both}
+This combined charge is at least $2\beta w$. Equality requires two right isosceles triangles with legs two joined along their hypotenuses.
+\end{lemma}
+\begin{proof}
+First suppose $J\le\pi/2$. If another angle is obtuse then the marked face pays at least $\alpha$ by the tangent of Section 2, since raising the cap on $a$ only helps. Otherwise its capped sum is at least
+\[
+ \min(a^2/4,2)\cot J+2\tan(J/2)\ge2\sin J ,
+\]
+using $a\ge4\sin(J/2)$ from the cosine law. Thus the face pays at least $\beta w$ by the chord, strictly if $J<\pi/2$. The exposed case adds at least $(3/\pi)w>\beta w$ by concavity. A neighbor with any long side pays at least $\alpha$ by Section 13. An all-short neighbor pays at least $\phi(a)\ge\beta\psi(a)\ge\beta w$ by Lemma~\ref{price}. The equality rules at $J=\pi/2$ follow from $a\ge2\sqrt2$ and the equality conditions of the cotangent estimate.
+
+Now $J=\pi/2+t$ with $t>0$. The marked face has capped sum at least $2\sec t\ge 2+t^2$. The latter follows by integrating $(\sec t)''\ge1$ twice. The edge cannot be exposed. Let $I$ be the angle opposite $a$ in the neighboring face. Then
+\[
+          I\le\pi/2-t,\qquad a^2\ge8+8\sin t .
+\]
+If this neighbor has another long side then its capped sum is at least $\sqrt7$. Indeed, for the smallest angle $Z'$ it is at least $4\tan(Z'/2)+\cot Z'=(4-3\cos Z')/\sin Z'\ge\sqrt7$ by Cauchy--Schwarz. The two sums together exceed $4+2\beta t$ since $\sqrt7-2>\beta^2$.
+
+Otherwise the remaining sides $x,y$ are short. The cosine law yields
+\[
+ x^2+y^2=a^2+2xy\cos I\ge8+16\sin t .
+\]
+Thus $t<\pi/6$. Both angles opposite $x,y$ have cotangent at least $1/(2\sqrt2)$. Indeed,
+\[
+ \frac{a^2+y^2-x^2}{2ay}\ge\frac{8+y^2-8}{4\sqrt2\,y}\ge\frac{1}{2\sqrt2}.
+\]
+The first inequality follows by replacing $x^2$ by 8 and then decreasing $a$ to $2\sqrt2$, since $y^2\le8$. The neighbor's sum is therefore at least
+\[
+ 2/\sin I+\frac{(x^2+y^2)/4-2}{2\sqrt2}
+ \ \ge\ 2+\sqrt2\sin t\ >\ 2+2\beta t .
+\]
+For the last step use $\sin t\ge 3t/\pi$ on this interval. In both cases subtracting $2\sqrt3$ proves the result strictly.
+\end{proof}
+
+\paragraph{Where to change caps.}
+The freedom to choose a cap separately on each edge is important. The two incident triangles must use the same cap on their shared edge, since it is the \emph{sum} of the two cotangents that has a fixed sign.
+
+\begin{proof}[Proof of Theorem~\ref{wider}]
+Take $1\le\rho\le\rho_2$ and put $a=2\rho-\sqrt3\le 2\alpha$. Use $U$ and the trimming estimate of Section 8. Each trim costs at least $[2-\rho(4-2\sqrt2)]\sin v>0.67\sin v$. Suppose $U\le a(L+\epsilon-b)$ as in that section. We have $U\ge2\alpha r$, with strict inequality if there is any trimming.
+
+If $b\ge L$ the only new case is $b=L$ and $\epsilon=1$. Here $U\le2\alpha$. No trim has $v\ge\pi/3$ since $0.67\sin(\pi/3)>2\alpha$. All trims therefore cost strictly more than $\beta v$ by the sine chord. It follows that $W\le1$, with equality only in the untrimmed equilateral and square case. Rounding contradicts exceptionality.
+
+Now $b<L$. If $b+r>L$ then $2\alpha r\le U\le2\alpha(L+1-b)\le2\alpha r$. Equality forces no trimming, no perimeter surplus and only equilateral faces or paired right triangles. The square rounding of Section 10 contradicts $b<L$. Hence $b+r=L$.
+
+Use the first positive node of Section 8. Its boundary has no chords. Use cap 2 on its boundary edges and on all edges in earlier layers outside this node. Use $q$ on every other edge, including those from this boundary to the interior. A face with two interior vertices uses only $q$, so its contribution to $K\pi/3$ is paid at rate $2\beta$ by Lemma~\ref{twice}. A face with one interior vertex has its opposite edge on the boundary. For a positive contribution use Lemma~\ref{both}. For a nonpositive one its cost is nonnegative, since its angle opposite the raised cap is acute. As in Section 8 every extra neighboring face comes from an earlier layer and can be used only once. All unused earlier faces have nonnegative charge by the cap-2 estimate. Later layers retain the original estimate. Thus
+\[
+          2\alpha(r+1)\ge U\ge 4\alpha K+2\alpha(r-K)\ge2\alpha(r+1).
+\]
+Equality leaves only side-two equilateral faces and right isosceles faces with legs two, no trims and all exterior steps of length two. In particular every hypotenuse is paired. Square rounding again contradicts $b<L$. This proves the claim, including the endpoint.
+\end{proof}
+
+At this stage the first loss of universal optimality lies between $2-\sqrt3/2$ and $(1+\sqrt3)/2$ in the sense of the infimum of failing radii. The upper bound is from the companion paper on perimeters. Sections 16--19 narrow the interval further.
+
+\section{A bound across all layers}
+At ordinary sizes one can go further. We charge all layers at once. The issue is that the extra triangle used across an edge may itself be needed by the preceding layer.
+
+\begin{theorem}\label{ordinary}
+For $\epsilon=0$ Theorem~\ref{para} holds with upper radius
+\[
+              \rho_3=(8-3\sqrt3)/2=1.401923\ldots .
+\]
+More generally, for any trimmed noncollinear packing of $n$ disks as in Section 3,
+\[
+ A_*-(2n-2-b)\sqrt3+(P_*-2b)\ \ge\ 4\alpha\max(0,L-b).
+\]
+\end{theorem}
+
+\paragraph{A shared triangle.}
+Let $I$ be the angle opposite side $a$ in a triangle, and write $M$ for its capped sum with cap 2 on $a$ and $q$ on the other two sides. For $I\le\pi/3$ we claim
+\begin{equation}\label{shared}
+ M\ \ge\ \sqrt3+2\beta(\pi/3-I)+(\min(a^2/4,2)-1)/\sqrt3 .
+\end{equation}
+Set $c=\cot I\ge1/\sqrt3$, $s=a^2/4$, $k=\min(s,2)$ and write $X\ge Y$ for the remaining angles. If both remaining coefficients are capped then
+\[
+ M\ge k c+2q\tan(I/2).
+\]
+The bound for two caps in Lemma~\ref{twice} gives \eqref{shared}, strictly.
+
+Otherwise, fix $I,a$ and decrease $Y$ until its side is two. The other side stays at least as large. This cannot raise $M$. While both adjacent sides are uncapped the varying part is the ordinary area up to an additive constant. It is increasing in $Y$ since $\sin X\sin Y$ has derivative $\sin(X-Y)$. While only the larger adjacent side is capped the derivative is
+\[
+           q/\sin^2 X+s\cos(2Y)/\sin^2 I\ge0,
+\]
+since $\cos(2Y)\ge-\sin^2 Y$ and $s\sin^2 Y/\sin^2 I\le q$. These continuous formulas agree where a cap changes.
+
+Now $u=\cot Y=\sqrt{s(1+c^2)-1}\ge c$. Conversely, this choice of $Y\le I$ gives a valid triangle for every $s\ge1$. The larger adjacent side has squared length divided by four equal to $(u+c)^2/(1+c^2)$. When this is at least $q$ we have
+\[
+ M=k c+u+q\left(\frac{1+c^2}{u+c}-c\right).
+\]
+The last two terms together are nondecreasing in $u$. Thus the derivative in $s$ is at least $c$ below 2 and nonnegative above 2. In the other case $(u+c)^2<q(1+c^2)$ gives $4c^2<1.5(1+c^2)$, hence $c^2<0.6$ and $u<\sqrt{2.4}-1/\sqrt3<1$. This implies $s<2$. The ordinary area is $2(u+c)/(1+c^2)$ and its derivative in $s$ is $1/u>1$. At $s=1$ use Lemma~\ref{twice}, since the side opposite $I$ is then a shortest side and has coefficient one. Integrating proves \eqref{shared}.
+
+\paragraph{Two successive layers.}
+Mark $J=\pi/3+w$, $w>0$ as in Lemma~\ref{both}. For an internal edge, now give \emph{both} faces cap 2 on the shared edge $a$ and $q$ elsewhere. Write $I$ for the opposite angle on the second face. We claim the combined surplus over $2\sqrt3$ is at least
+\[
+                   2\beta\big(w+\max(0,\pi/3-I)\big).
+\]
+If $J\le\pi/2$, the first face pays $\beta w$ by the same argument as before. For $I\le\pi/3$, \eqref{shared} suffices since
+\[
+ k-1\ge 1-2\cos J\ge \sqrt3 w .
+\]
+For $I>\pi/3$, if either other angle on the second face is obtuse its tangent estimate gives at least $\alpha$ in surplus. Otherwise the second sum is at least
+\[
+          k\cot I+2\tan(I/2).
+\]
+If $k=2$ this is at least 2. If $k<2$, then $I\le H=2\arcsin(a/4)<\pi/2$. The expression decreases up to $H$, as its derivative is $(2-2\cos I-k)/\sin^2 I$. It is $2\sin H$ there. Since $H\ge J$, the chord suffices.
+
+If $J=\pi/2+t$ with $t>0$, the first sum is at least $2+t^2$ and $k=2$. For $I\le\pi/3$ use \eqref{shared} and $1/\sqrt3>\alpha+\beta^2$. For $I>\pi/3$ with both adjacent sides below the cap $q$ use exactly the short-leg proof in Lemma~\ref{both}. If the larger adjacent side reaches $q$, write $X\ge Y$ for the two angles adjacent to $a$ in the second face. Again put $c=\cot I$, $u=\cot Y$. The second sum is at least
+\[
+ \begin{aligned}
+ 2c+q\cot X+\cot Y
+ &= (1-q)c+(u+c)+q(1+c^2)/(u+c)\\
+ &\ge (1-q)c+2\sqrt{q(1+c^2)}
+ \ \ge\sqrt{4q-(q-1)^2}>2+\beta^2.
+ \end{aligned}
+\]
+The penultimate inequality follows by Cauchy--Schwarz, and $1.48<q<1.5$. This proves the combined estimate strictly for obtuse $J$.
+
+In the acute case the chord estimate for the first face is strict. In the right-angle case equality can occur only for paired right isosceles triangles with legs two, by the cotangent equality conditions and the strict surplus for $I\le\pi/3$.
+
+\paragraph{Chords and the effective count.}
+At each node with interior vertices let $h$ be the number of edges joining boundary vertices that are absent from the boundary walk. The proof in Section 4 gives $e\ge3s-2b+h$, by counting these edges separately. Thus
+\[
+ b'+3(t-1)\le b-6+K-h.
+\]
+Put $r_0=\sum\max(0,K-h)$ over these nodes. The same induction as Section 4 gives $b+r_0\ge L$.
+
+Charge just the nodes with $K>h$. Each crossing face has one or two interior vertices. With one interior vertex, mark its angle $J$. With two interior vertices, mark the angle $I$ at the boundary vertex. The amounts needed in radians are the positive parts of $J-\pi/3$ and $\pi/3-I$, respectively. Their sum is at least $K\pi/3$.
+
+\begin{proof}[Proof of Theorem~\ref{ordinary}]
+Start with cap $q$ everywhere. For each positive $J-\pi/3$ at a charged node, raise the cap to 2 on the opposite edge if this edge belongs to the boundary walk of that node.
+
+If the edge is exposed at the root, Lemma~\ref{both} uses its boundary surplus. Otherwise the opposite triangle across this edge was lost when the node's parent was peeled. Indeed both endpoints survived the parent peel, and the opposite vertex did not. Such a triangle has exactly two interior vertices at the parent, so is of the second type, with marked angle $I$ if its node is charged. No other raised edge can meet either triangle as a side. Their two other sides each connect consecutive layers, while a raised edge has both endpoints in the same layer. The shared estimate therefore pays both demands at rate $2\beta$, even when the parent is charged. An unpaired second-type face pays that rate by Lemma~\ref{twice}.
+
+The only uncovered positive demands are at $J$ opposite a chord of the node. Their rate is at least $\beta$ by Lemma~\ref{local}. Each chord sees at most two such demands. Their sum is at most $2\pi/3$, since if both are positive their angles sum to at most $\pi$ and if just one is positive the claim is immediate. The lost charge is at most $2\beta\pi/3=4\alpha$ per chord. All remaining triangles have nonnegative charge. Summation gives the lower bound $4\alpha r_0$ and hence the displayed estimate.
+
+For $1\le\rho\le\rho_3$, every trim costs strictly positively by $2-\rho(4-2\sqrt2)>0$. Put $a=2\rho-\sqrt3\le4\alpha$. At ordinary sizes $b\ge L$ gives the desired result immediately. If $b<L$, then $4\alpha r_0\ge a(L-b)$. Equality requires no trims, all exterior lengths two and no chord loss, since the demand bound per chord is strict. All retained triangles are then equilateral of side two or right isosceles with legs two by the equality conditions, and square rounding contradicts $b<L$. Straight chains were handled in Section 8.
+\end{proof}
+
+This extension is a paper argument. The bound for ordinary sizes need not be sharp. It does not move the upper obstruction at exceptional sizes.
+
+\section{Two thresholds at exceptional sizes}
+We return to Sch\"urmann's problem for the numbers of disks at which the arithmetic obstruction occurs. The first result below isolates the case of the missing perimeter. The second improves the conclusion for completely unrestricted packings.
+
+Write $\tau=\pi/3$, $R=(1+\sqrt3)/2$, and retain $\alpha=2-\sqrt3$ and $\beta=2\alpha/\tau$. The radius $\rho$ varies, but the centers remain separated by at least two. Define
+\[
+ a_\rho=2\rho-\sqrt3,\qquad
+ E_\rho=A_*- (2n-2-b)\sqrt3+\rho(P_*-2b).
+\]
+This uses the retained complex of Section 3. Each deletion of a face with angle $\pi-v$ opposite a side of length $l$ and other sides $x,y$ contributes
+\[
+ T_\rho=\tfrac12xy\sin v-\rho(x+y-l).
+\]
+The objective, omitting the constant $\pi\rho^2$, is exactly
+\[
+ A(C)+\rho P(C)=2\sqrt3(n-1)+a_\rho b+E_\rho+\sum T_\rho .
+\]
+For $1\le\rho\le R$ the terms after $a_\rho b$ are nonnegative. The capped estimates apply directly to $E_\rho$, and the trim costs are strictly positive.
+
+\begin{theorem}\label{cutcase}
+At an exceptional size, suppose the trimmed walk has $b=L$ steps. Then
+\[
+                    E_R+\sum T_R\ \ge\ 1 .
+\]
+Equality occurs precisely for the centers of a Groemer packing of size $n+1$ with $L$ boundary steps, with one $120^\circ$ corner deleted.
+\end{theorem}
+
+\begin{theorem}\label{newrange}
+For every $n\ge2$ the minimum and equality characterization of Theorem~\ref{para} hold up to and including
+\[
+              \rho_4=\sqrt3/2+4\alpha/3=(16-5\sqrt3)/6=1.22329\ldots .
+\]
+At ordinary sizes the larger radius in Theorem~\ref{ordinary} still applies.
+\end{theorem}
+
+\paragraph{Costs at a vertex.}
+A vertex off the exterior of the retained complex will be called internal. Its degree $d$ gives the sum $(6-d)\tau$ of incident angle deviations. Its star is the union of the incident triangles. Put $P_+=\sum(6-d)_+$ over internal vertices. A triangle's sum of positive deviations equals its largest absolute deviation. Hence
+\[
+                         E_1\ge2\alpha P_+ .
+\]
+We use the following facts when $E_1<6\alpha$.
+
+\begin{lemma}\label{stars}
+Every internal vertex has degree at least five. There is at most one of degree five. If there is one then $E_1\ge4\alpha$. A degree of seven or more also implies $E_1\ge4\alpha$.
+\end{lemma}
+\begin{proof}
+Since $P_+\le2$, there is no internal vertex of degree three. At a single internal vertex charge every positive angle deviation at rate $2\beta$ by Lemma~\ref{both} and its mixed-cap version in Section 15. Raise only the opposite edges in these charges to cap 2. No extra triangle can serve two demands, since it would close a fan of three faces around their common neighbor, making that vertex internal of degree three. A triangle across an opposite edge cannot be in the same star. A positive angle at a boundary edge uses its length surplus instead. Thus an internal degree of four would cost $8\alpha$, and five costs at least $4\alpha$. For a degree at least seven use Lemma~\ref{twice} directly on the negative deviations.
+
+Every three-cycle is a face, and a four-cycle encloses no additional vertex. Indeed let a cycle of length $k=3,4$ enclose $m>0$ vertices. They are internal, as the complex fills the cycle. The edge count gives at most $3m+k-3+e'$ for their degree sum, where $e'$ counts edges among them. For $m=1$ this contradicts minimum degree five. For $m=2$, $e'\le1$, and for $m\ge3$, $e'\le3m-6$. Both force $P_+>2$.
+
+Suppose two internal vertices $p_1,p_2$ have degree five. For every face containing just one of them, consider the positive part of that angle deviation. A face containing both has a single demand, the positive part of the sum of the two deviations. The total demand is at least $2\tau$. A face of the second kind pays twice the rate $\beta$ by Lemma~\ref{twice}.
+
+First suppose there is no pair of faces sharing an edge with $p_1,p_2$ as the two opposite vertices. Across the opposite edge of any single-vertex demand an additional face, if present, is free of both vertices. It can serve at most two demands, one from each star. Give each single-vertex demand half the estimate of Section 15 and half of Lemma~\ref{local} on its own face. This pays at rate $3\beta/2$. Each additional face is used at most twice at half weight. Fill any unused fraction of any face with the original cap $q$. These estimates sum legitimately. On each raised edge the coefficients on both sides are the same average of the coefficients for $q$ and 2. All other edges still use $q$. Thus the usual cotangent comparison applies. The required cost is at least $3\beta\tau=6\alpha$.
+
+If there is a pair with the two vertices opposite an edge $xy$, the vertices $p_1,p_2$ cannot be adjacent. Otherwise $p_1p_2x$ and $p_1p_2y$ would also have to be faces, which is impossible in a plane triangulation. Their only common neighbors are $x$ and $y$. Three distinct length-two paths with disjoint interiors between the same two vertices would put the middle vertex of one path inside a four-cycle formed by the other two. Thus $xy$ is unique.
+
+In this case no extra face can serve one demand from each star. Their shared corner would be $x$ or $y$. Around that corner the two faces on $xy$ give a path of two triangles between the rays to $p_1,p_2$. A shared additional face and its two claiming faces would complete the other side in three triangles. This gives a third internal vertex of degree five, contradicting $P_+\le2$. Use the full paired rate $2\beta$ elsewhere. On $xy$ use the original cap and rate $\beta$ for both if both demands are positive. Their sum is at most $\tau$ by the opposite-angle inequality. If only one is positive, use the full paired estimate there too. The cost is again at least $2\beta(2\tau)-\beta\tau=6\alpha$.
+\end{proof}
+
+\section{An estimate at the end of a shared edge}
+This section uses cap 2 on every edge. Write $M$ for the resulting capped area of one triangle. Let $J$ be its angle opposite a specified edge of length $l$, and let $V$ be the angle at a specified end of this edge. Put $\lambda=2\beta/3<0.342$.
+
+\begin{lemma}\label{endprice}
+For a triangle with all sides at least two, $M-\sqrt3\ge\lambda d$, with equality only for the side-two equilateral triangle. In addition, if
+\[
+        H=2\arcsin(\min(l,2\sqrt2)/4),\qquad \gamma=(\pi-H)/2 ,
+\]
+then
+\[
+      M\ge\sqrt3+\beta(H-\tau)+\lambda(V-\gamma).
+\]
+Equality in the last bound requires an equilateral triangle of side two or a right isosceles triangle with legs two and hypotenuse $l$.
+\end{lemma}
+\begin{proof}
+For a nonobtuse triangle, raising all caps from $q$ to 2 cannot decrease the sum, proving the first bound. With largest angle $\pi/2+t$ obtuse we have $M\ge2\sec t\ge2+t^2$. This exceeds $\sqrt3+\lambda(\pi/6+t)$ since $\alpha>\lambda\pi/6+\lambda^2/4$. If the smallest angle has greater absolute deviation, the middle angle exceeds $\tau$ and the smallest is below $\pi/6$. The sine law then forces two long sides. Section 14 gives $M\ge\sqrt7$, more than sufficient.
+
+To prove the second bound, first take $2\le l\le2\sqrt2$. Put $k=l^2/4$. If both adjacent sides are short, the ordinary area is at least $2\sin H$ by Lemma~\ref{price} and continuity. When $V\le\gamma$ the result follows from the sine chord. When $V>\gamma$ the area is at least $l\sin V$. Since $l\sin\gamma=2\sin H$ and the chord slope of $l\sin x$ on $[\gamma,\pi/2]$ is at least $\beta$ by concavity and $\gamma\le\tau$, this suffices strictly.
+
+At the two possible equality endpoints $H=\tau,\pi/2$ both remaining sides have to be two by the strict positivity of their prices when stretched.
+
+Suppose an adjacent side is long. Use the larger endpoint angle as $V$, which makes the assertion stronger. The third angle $W$ is acute. By the cotangent addition identity and the arithmetic-geometric mean inequality,
+\[
+ M\ge k\cot J+2\cot V+\cot W
+     \ge 2\sqrt k\csc V-(k-1)\cot V .
+\]
+Indeed $(\cot J+\cot V)(\cot W+\cot V)=\csc^2 V$ with both factors positive. Cauchy--Schwarz bounds the right side below by $\sqrt{4k-(k-1)^2}\ge 2+0.64(k-1)$ by concavity. For $V>\pi/2$ the direct expression gives at least $2+0.64(k-1)+(V-\pi/2)^2$. Since $H-\tau\le(k-1)/\sqrt3$, the desired bound follows from
+\[
+ (\beta+\lambda/2)/\sqrt3<0.4,\qquad
+                 \lambda\pi/6+\lambda^2/4<\alpha .
+\]
+It is strict. For $l>2\sqrt2$ with a long adjacent side the same proof works with $k=2$.
+
+Finally if $l>2\sqrt2$ with both adjacent sides $x,y$ short, keep these sides fixed and decrease $l$ to $2\sqrt2$. We have
+\[
+ M=\frac{xy}{2\sin J}-\frac{x^2+y^2-8}4\cot J,\qquad
+ \frac{\partial M}{\partial J}=\frac{l^2-8}{4\sin^2 J}.
+\]
+The value decreases strictly. The angle $V$ increases, since its cosine $(l^2+y^2-x^2)/(2ly)$ increases with $l$ here, taking $y$ as the side incident to $V$. Thus this case reduces strictly to the earlier endpoint.
+\end{proof}
+
+\paragraph{The purpose of the endpoint term.}
+We will charge $4\lambda$ for a positive angular deviation at one distinguished internal vertex and also assign weight $\lambda$ to some of its neighbors. Their full signed angle deviations sum to zero. Keeping the signs lets a decrease at a neighbor finance part of the increase at the distinguished vertex.
+
+\begin{lemma}\label{starprice}
+Let a common edge have opposite angles $J>\tau$ and $I$ and endpoint angles $V,V'$ at the same end. For the two cap-2 sums we have
+\[
+        M+M'-2\sqrt3\ge 4\lambda(J-\tau)+\lambda(V+V'-2\tau).
+\]
+We may also add the signed term $\lambda(W+W'-2\tau)$ from the other end. Equality in either version requires two right isosceles triangles with legs two joined along their hypotenuses.
+\end{lemma}
+\begin{proof}
+For $J\le\pi/2$ use Lemma~\ref{endprice} twice. The sum covers the assertion since $J\le H$ and $2\beta+\lambda=4\lambda$.
+
+Let $J=\pi/2+t$ with $t>0$, so $l^2\ge8+8\sin t$. The first face pays
+\[
+                   M\ge2+t^2+\lambda\big(V-\pi/4+t/2\big).
+\]
+To see this, let $\eta=V-(\pi-J)/2$. If $\eta\le0$ use $2\sec t$. Otherwise $V>W$. If the side opposite $V$ is short, the extra amount beyond $2\cot J+\cot V+\cot W$ is at least
+\[
+ \left(\frac{\sin^2 V}{\sin^2 W}-1\right)\cot V
+ \ \ge\ \frac{\cos t\sin(2\eta)}{\sin W\cos W}
+ \ \ge\ 2\sin(2\eta)\ge\lambda\eta .
+\]
+Here $\cot V\ge\tan W$ and $2W\le\pi/2-t$. For a long side the extra amount is at least $\cot V$, enough if $\eta\le0.12$. For larger $\eta$ the imbalance alone gives
+\[
+ \cot V+\cot W-2\tan(J/2)\ge4\sin^2\eta\ge(32/\pi^2)\eta^2>\lambda\eta ,
+\]
+by the product formula of Section 8 and the chord up to $\pi/4$.
+
+For the second face we claim
+\[
+ M'> 2+\lambda(V'-\pi/4)+(7/2)\lambda t-t^2 .
+\]
+If either adjacent side is long, the proof of Lemma~\ref{endprice} gives $\sqrt7$ as a lower bound. This suffices for $V'\le\pi/2$ since
+\[
+                 2+\lambda\pi/4+(7\lambda/4)^2<\sqrt7 .
+\]
+For $V'>\pi/2$ that proof gives at least $2\sqrt2+(V'-\pi/2)^2$, again sufficient.
+
+Otherwise write $x,y$ for the two short sides adjacent to $l$, with $x$ opposite $V'$, and $F=(x^2+y^2-8)/4$. By $I\le\pi/2-t$, we have $F\ge4\sin t$. As before decrease $l$ to $2\sqrt2$ to obtain a lower bound on $M'$ and an upper bound on $V'$. At this length the area squared is
+\[
+                  4+4F-\left((x^2-y^2)/4\right)^2 .
+\]
+For $F\ge1$ this is at least 7 and the new endpoint angle is acute. For $F\le1$, it gives area at least $\sqrt{4+4F-F^2}\ge2+0.64 F$. The cosine of the new endpoint angle is at least $(2-F)/(2\sqrt2)$ by maximizing $x$ and minimizing $y$ at this fixed $F$. Thus $V'\le\pi/4+F/2$ by concavity of $\arccos$ on $[0,1]$. Now $t<\pi/6$ and
+\[
+ (0.64-\lambda/2) F\ge (0.64-\lambda/2)12t/\pi>(7/2)\lambda t .
+\]
+This proves the claim, and addition gives the one-end version.
+
+\paragraph{Charging both ends.}
+The additional assertion follows by averaging the two one-end bounds if $I+J\ge2\tau$, since the sum of endpoint deviations is then nonpositive. Indeed the desired right side with both ends is $2\beta(J-\tau)+\lambda(\tau-I)$.
+
+Suppose instead $I+J<2\tau$. If $J>\pi/2$ we have $I<\pi/6$, so the second triangle has two long sides by the sine law. To justify this, the shared side is long and the larger remaining angle lies between $I$ and $\pi-I$ with sine at least $\sin I$. Hence $M'\ge\sqrt7$. Together with $M\ge2+t^2$ this suffices strictly since
+\[
+                    2+\beta^2+\lambda\tau<\sqrt7 .
+\]
+For $J\le\pi/2$ the first face pays at least $\beta(J-\tau)$ in surplus by the argument of Lemma~\ref{both}. If the second face is nonobtuse, (1) of Section 15 applies since caps can only increase. Its last term suffices for the same $\beta(J-\tau)$ and its middle term more than covers $\lambda(\tau-I)$.
+
+When the second face is obtuse, it has a long side opposite its largest angle. If $I\ge\pi/12$, the arithmetic-geometric mean bound from Lemma~\ref{endprice} gives $M'\ge2+0.64(k-1)$, $k=\min(2,l^2/4)$. This suffices strictly since $\lambda(\tau-I)\le\alpha$ and $k-1\ge\sqrt3(J-\tau)$. It remains to consider $I<\pi/12$. If the middle angle is at least $\pi/6$, then its side is at least $l\sin(\pi/6)/\sin(\pi/12)>2\sqrt2$, giving $M'\ge\sqrt7$. Otherwise the largest angle exceeds $3\pi/4$, giving $M'>2\sqrt2$. Either bound suffices strictly.
+\end{proof}
+
+\section{The single fivefold vertex}
+We now prove the estimate that improves the radius for every size. For $b\le L-2$, Section 15 alone will suffice. The main point is to control $b=L-1$.
+
+\begin{lemma}\label{lminus}
+For a retained complex with $b=L-1$, and $n\ge121$,
+\[
+                              E_1>16\alpha/3 .
+\]
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Write $r_0$ for the adjusted curvature count of Section 15, with $h$ chords at each node. Then $r_0=1$ since $b+r_0\ge L$ and $E_1\ge4\alpha r_0$. By Lemma~\ref{stars} there must be exactly one internal vertex $p$ of degree five. Indeed each internal vertex of a later node still has its entire original star, so without such a vertex every $K$ would be nonpositive.
+
+At the root $K\ge h$. Otherwise the first peel in Section 15 saves one step and gives
+\[
+ n\le b+F(L-7)=F(L-1)
+\]
+using the notation of Section 4, a contradiction. Thus among the internal vertices other than $p$, at most one has degree different from six. If there is one, its degree is seven. Also if $p$ has an exterior neighbor, it cannot be internal after the first peel. Then the root must supply the whole unit of $r_0$, so $K=1$, $h=0$ and every other internal vertex has degree six.
+
+Mark all internal degree-six neighbors of $p$. Every internal edge opposite $p$ in a star triangle has at least one marked endpoint. Indeed, if $p$ has no exterior neighbor there is at most one unmarked neighbor. Otherwise an internal edge joining two exterior vertices would be a chord.
+
+Assign weight $4\lambda$ to $p$, weight $\lambda$ to the marks and zero elsewhere. Summing weighted angle deviations gives exactly $4\lambda\tau=16\alpha/3$. We cover this sum with cap 2 on all edges.
+
+\begin{itemize}
+\item For a star triangle with positive deviation at $p$ and internal opposite edge, pair across that edge. These pairs are disjoint by the degree-three exclusion in Lemma~\ref{stars}. The vertex opposite $p$ on the other side is unmarked. If adjacent to $p$, the two three-cycles on the sides of the pair would also be faces, which is impossible. Lemma~\ref{starprice} covers exactly the required weights.
+\item For an exposed opposite edge with positive deviation $w$, both endpoints are unmarked. Its length surplus is at least $(3/\pi)w$, and the triangle pays at least $\beta w$, as in Lemma~\ref{both}. This is strictly more than $4\lambda w$.
+\item For every other face drop the nonpositive contribution at $p$ if present. The remaining signed sum is at most $\lambda d$ since the three deviations sum to zero. Use Lemma~\ref{endprice}.
+\end{itemize}
+Equality forces zero perimeter surplus and all faces equilateral of side two or right isosceles with legs two. Thus $E_1$ could tie this estimate only with square pairs.
+
+We must take care here that $E_1$ does not include deleted faces. A retained mosaic need not have convex boundary. Nevertheless its total excess is an integer multiple of $2\alpha$ since each square contributes exactly $2\alpha$ and every hypotenuse is paired. This excludes $16\alpha/3$ and proves the strict inequality.
+\end{proof}
+
+The estimate does not require the arithmetic exception. In using it for the weighted problem it is important that the weight $\rho$ on perimeter is at least one, as $E_\rho\ge E_1$ in that range.
+
+\section{The missing perimeter}
+Suppose $n$ is exceptional, $b=L$, and $E_R+\sum T_R\le1$. We show the cost is exactly one and identify the configuration. The smallest exception is 121, so $L\ge36$.
+
+\paragraph{The combinatorics.}
+All internal degrees are six by Lemma~\ref{stars}, since $4\alpha>1$. Thus any piece obtained by splitting the complex at a cut vertex or a chord has at most $F(c)$ vertices for $c$ boundary steps. Indeed any vertex internal in the piece was internal before splitting and keeps its degree, so Section 4 applies with zero curvature.
+
+There is no cut vertex. Otherwise two pieces with boundary lengths $c,d\ge2$ and $c+d=b$ would give
+\[
+ n\le F(c)+F(d)-1\le F(2)+F(b-2)-1<F(b-1).
+\]
+This also excludes bridges here. The boundary is simple. Every chord cuts off one triangular face. Otherwise $c+d=b+2$, $c,d\ge4$ and
+\[
+ n\le F(c)+F(d)-2\le F(4)+F(b-2)-2<F(b-1).
+\]
+Here a three-cycle must bound a face by Lemma~\ref{stars}. There is at most one such ear triangle, since removing two ears would leave $n-2\le F(b-2)$, again impossible. In particular for any internal edge, at least one of the four vertices in its two incident triangles is internal. If all were exterior, both triangles would use only boundary edges and the unique chord, forcing $b=4$.
+
+\paragraph{A boundary angle must turn back in the equilateral model.}
+Let $m$ be the number of retained triangles at a boundary vertex. Some $m\ge4$. If all were at most three, develop the triangulated disk by replacing every face by a positively oriented equilateral triangle of side two. This is consistent since every internal degree is six. In detail, propagate along the dual graph, reflecting across shared sides. Its bounded faces correspond to internal vertices, as seen by joining triangle centers through side midpoints. The continuation around each such face is the identity. Every closed dual walk contracts by these face relations and backtracking, so the development is single valued.
+
+The successive boundary turns in this development are $(3-m)\tau$, nonnegative with sum $2\pi$ by Euler's formula. Cancellation gives a closed six-run word of determinant $2n-2-b$ as in Section 5. This contradicts the arithmetic obstruction at $b=L$.
+
+\paragraph{A short-edge criterion.}
+Under the combinatorial conditions just proved, if $E_1\le0.601$, every retained side is strictly shorter than $2.70$. To see this, an exterior side that long would cost at least $0.70$. Suppose an internal side has length $l\ge2.70$. Use cap 2 on this side and $q$ elsewhere. We record two estimates for each incident capped sum.
+\begin{itemize}
+\item Each sum exceeds $1.991$. With $k=\min(l^2/4,2)$ and angle $J$ opposite $l$, if both remaining angles are acute or right, the bound $k\cot J+2\tan(J/2)$ applies. As in Section 15 this gives at least $2$ when $k=2$, and otherwise at least $l\sqrt{16-l^2}/4\ge2.70\sqrt{16-2.70^2}/4>1.991$. If another angle is obtuse, the original tangent bound already gives at least 2.
+\item Neither adjacent side can reach the cap $q$. If it did, use the larger endpoint angle $V$ in the arithmetic-geometric mean argument of Lemma~\ref{endprice}, now with coefficient $q$ instead of 2 at $V$. The resulting sum is at least
+\[
+             \sqrt{4k-(k+1-q)^2}>2.30
+\]
+since $1.8225\le k\le2$ and $q>1.48$. The two sums would exceed $2\sqrt3+0.601$.
+\end{itemize}
+For each triangle separately, shorten $l$ to $2\sqrt2$ if longer, keeping its other sides fixed. The original capped sum is at least the new ordinary area by the derivative in Lemma~\ref{endprice}. Hence each comparison area lies between $1.991$ and $2\sqrt3+0.601-1.991<2.075$. This comparison avoids assuming that uncapping one side of an obtuse triangle preserves its lower bound.
+
+In either comparison triangle every endpoint angle $V$ is acute with $2.70\sin V\le A_T<2.075$, so $V<51^\circ$. The opposite angle thus exceeds $78^\circ$. For the original triangles these conclusions persist, since increasing the longest side decreases both endpoint angles.
+
+The total allowance for the other triangles is at most $0.601+2\sqrt3-2(1.991)<0.084$. By Lemma~\ref{local} the sum of their maximal deviations is less than $10^\circ$. But one of the four vertices is internal with degree six. At an endpoint, the two incident angles in the pair total less than $102^\circ$ in place of $120^\circ$. At either opposite vertex the angle exceeds $78^\circ$ in place of $60^\circ$. Both alternatives are impossible. This proves the short-edge criterion.
+
+\paragraph{The incident angle sum.}
+Write $\theta$ for the exterior gap at a boundary vertex with $m\ge4$, so its angle sum is $2\pi-\theta$. By Lemma~\ref{twice},
+\[
+                  E_1\ge 2\beta\big(m\tau-(2\pi-\theta)\big).
+\]
+When $E_1\le0.601$ we have the stronger two-sided inequality
+\begin{equation}\label{sector}
+            E_1\ge 1.16\,\big|m\tau-(2\pi-\theta)\big|.
+\end{equation}
+Indeed $\phi(l)\ge0.58\psi(l)$ up to $l=2.70$ by concavity of sine. For example $\psi(2.70)<25^\circ$ and $2.70\sqrt{16-2.70^2}/4-\sqrt3>0.259>0.58(25\pi/180)$. Each edge pays twice its price by Section 13. The positive deviations at the vertex use distinct opposite edges, and negative deviations use at most half of each incident price per triangle by Lemma~\ref{price}. This proves \eqref{sector}.
+
+\paragraph{Cost of a trim.}
+All angles in analytic expressions are in radians. Since $l\ge4\cos(v/2)$ for the deleted edge,
+\[
+ T_R\ge (xy/4) f(v),\qquad
+ f(v)=2\sin v-4R(1-\cos(v/2)).
+\]
+Indeed $l\ge(x+y)\cos(v/2)$ by the cosine law, with squared difference $(x-y)^2(1-\cos v)/2$. Also $xy\ge x+y$. The function $f$ is strictly concave on $[0,\pi/2]$ and has values $0,1,0.39960\ldots$ at $0,\tau,\pi/2$.
+
+\begin{proof}[Proof of Theorem~\ref{cutcase}]
+At the chosen vertex, $\theta\ge\pi$ is impossible by the first angle bound since $2\beta\tau=4\alpha>1$. Its exterior gap was therefore created at the tip of a deletion and subsequently may have grown. Gaps at a vertex never merge, since a cut retains both legs. Each increase adds one of the two base angles, at most the shortfall of that cut. Write
+\[
+                \theta=\pi-v+e,\qquad e\ge0 .
+\]
+If $v\le\tau$ the combined cost is at least
+\[
+              f(v)+2\beta(\tau-v)\ \ge\ 1
+\]
+by the chord and $2\beta\tau>1$. Equality forces $v=\tau$, $m=4$, $e=0$, two legs of length two, and no other trims or retained surplus.
+
+Suppose $v>\tau$. Then $f(v)>0.399$ and $E_1<0.601$. For $m\ge5$ the deficit is at least $\pi/6$ since $\theta\ge\pi/2$, contradicting \eqref{sector}. Thus $m=4$. If $e=0$, strict inequality follows from
+\[
+                 f(v)+1.16(v-\tau)>1
+\]
+by the chord up to $\pi/2$. It remains to check growth of the gap.
+
+Use normalized variables $u=v/\tau$ and $g=e/\tau$. The two chords of $f$ give
+\[
+ f(u\tau)\ \ge\
+ \begin{cases} u & (0\le u\le1),\\
+       1-1.202(u-1)&(1\le u\le1.5).
+ \end{cases}
+\]
+In these units \eqref{sector} gives $E_1\ge1.21|1-u+g|$. At the first increase a leg of the original deletion is itself removed. Let $z\tau$ be the shortfall of this second triangle. The first deletion then costs at least $2\cos(z\tau/2) f(v)$.
+
+If $z\le1$, the first deletion costs at least $\sqrt3 f(v)>0.69$. Thus $f(v)\le1/\sqrt3$ and the chord gives $u>1.35$. The sum $S$ of all other deletion costs is less than $0.31$. Each of them therefore has normalized shortfall below one. By the first chord $g\le S$. The total cost exceeds
+\[
+                 0.69+S+1.21(0.35-S)>1,
+\]
+a contradiction.
+
+If $z>1$, the first deletion costs more than $0.399\sqrt2>0.564$. The second costs less than $0.436$, so the chord gives $z>1.46$. The product of the second triangle's two legs divided by four is less than $0.436/0.399<1.1$. Thus neither leg exceeds $2.2$. The smaller base angle is at least $0.56\tau$. Otherwise the larger exceeds $0.90\tau>\pi/4$, and both are acute. The sine ratio would exceed $(\sqrt2/2)/(0.56\tau)>1.1$, which the leg ratio forbids. Now $g\ge0.56$ and the combined cost exceeds $0.564+0.399+1.21(0.56-0.50)>1$. This exhausts the cases.
+
+We are left with one $120^\circ$ deletion on legs two and a retained tiling of side-two equilateral triangles. All triangles propagate in a single lattice since the retained mesh is a triangulated disk. At the two endpoints of the deleted edge the retained angles are multiples of $60^\circ$ at most $150^\circ$, hence at most $120^\circ$. Complete the two legs to a rhombus on the exterior side. Its fourth vertex is outside $C$, across the deleted edge. The resulting polygon is convex, since the endpoint angles increase by $60^\circ$ from their retained values. The reflex tip becomes internal and the new vertex has angle $120^\circ$. This gives the required Groemer packing of $n+1$ points and $L$ steps.
+
+Conversely such a packing exists. For completeness, the exceptional discriminant is at least 18 and divisible by nine, so $n+1$ has the same $L$ and its discriminant is no longer divisible by nine. Apply \cite{BR}. A convex lattice polygon with no $120^\circ$ corner would be a triangle or a segment, impossible since $n>F(L-1)$ and $L\ge36$ by direct counting. Deleting a $120^\circ$ corner leaves the adjacent two unit grid steps replaced by their chord. The new triangle on that chord and the retained common neighbor has angle $120^\circ$ there. Its circumcenter is the deleted site. The only surviving sites at distance two from that site are these three neighbors in its $120^\circ$ sector. All remaining elementary triangles are Delaunay and acute. Thus the indicated trimming is forced and costs exactly one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{newrange}]
+It suffices by interpolation with Theorem~\ref{main} to treat $\rho=\rho_4$ at exceptional sizes. Here $a_\rho=8\alpha/3<1$, and the straight chain is strictly worse since $2n-2>L+1$. Consider a noncollinear configuration with cost no larger than the candidate, so
+\[
+                   E_\rho+\sum T_\rho\le (8\alpha/3)(L+1-b).
+\]
+For $b\ge L+1$ equality is necessary, giving an untrimmed side-two equilateral triangulation with $L+1$ steps. For $b=L-1$ use Lemma~\ref{lminus}. For $b=L-j$, $j\ge2$, Section 15 gives $E_1\ge4\alpha j\ge(8\alpha/3)(j+1)$. Equality would force $j=2$, no trimming, no perimeter surplus since $\rho>1$, and equality in the all-layer estimate. The square rounding argument there excludes this.
+
+For $b=L$ use Theorem~\ref{cutcase} at $R$. At radius 1, Theorem~\ref{main} is strict for this competitor since a minimizing Groemer packing would have $L+1$ boundary steps after trimming. The difference between the competitor and the candidate is affine in the radius. Hence it is strictly positive at $\rho_4\in(1,R)$, finishing the proof.
+\end{proof}
+
+\paragraph{The unresolved interval.}
+The first loss of universal optimality now lies in $[\rho_4,R]$, where $R=1.366025\ldots$. At $R$ the deleted corner ties the Groemer candidate. Its perimeter $2L-4+2\sqrt3$ is smaller than $2(L+1)$, so it wins strictly above $R$. Any competing packing at an exceptional size that beats the candidate at $R$ must have $b=L-j$ with $1\le j\le13$, since $4\alpha j\le j+1$. In fact $r_0=j$, since $4\alpha(j+1)>j+1$. The number of centers and the depth of the peeling are still unbounded in this reduction. We do not know whether such a competitor exists. Supplements~III to V, in the directories \texttt{defects}, \texttt{critical} and \texttt{branch} of the same project, extend this interval to $1.2710$, to $R$ and to $1.37$; the statements in this section describe the state before those supplements.
+\paragraph{Two explicit hulls for 121 points.}
+Use integer coordinates $(i,j)$ for $(2i+j,\sqrt3j)$. Start with the rectangle $0\le i\le12$, $0\le j\le13$ in these coordinates. The left example in Figure~\ref{fig:hulls121} keeps $10\le i+j\le22$. On the right keep $9\le i+j\le20$ and remove $(0,9)$, shown by an open circle. This last condition is $2i+j\ge10$ on the remaining lattice sites.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.226cm,y=.226cm]
+\begin{scope}
+\draw[fill=jade!6,draw=jade,thick] (10,17.32051)--(20,0)--(24,0)--(34,17.32051)--(31,22.51666)--(13,22.51666)--cycle;
+\foreach \i in {0,...,12}{\foreach \j in {0,...,13}{
+\ifnum\numexpr\i+\j\relax>9\ifnum\numexpr\i+\j\relax<23
+\fill[navy] ({2*\i+\j},{sqrt(3)*\j}) circle (1.15pt);
+\fi\fi}}
+\node[font=\small\bfseries,text=jade] at (22,25.4) {Groemer packing};
+\node[font=\small] at (22,-2.6) {$A=203\sqrt3,\quad P=74$};
+\end{scope}
+\begin{scope}[xshift=7.7cm]
+\draw[fill=clay!5,draw=clay,thick] (10,17.32051)--(10,13.85641)--(18,0)--(24,0)--(32,13.85641)--(27,22.51666)--(13,22.51666)--cycle;
+\draw[fill=clay!25,draw=clay] (10,17.32051)--(10,13.85641)--(11,15.58846)--cycle;
+\draw[densely dashed,clay] (10,17.32051)--(9,15.58846)--(10,13.85641);
+\foreach \i in {0,...,12}{\foreach \j in {0,...,13}{
+\ifnum\numexpr\i+\j\relax>8\ifnum\numexpr\i+\j\relax<21\ifnum\numexpr2*\i+\j\relax>9
+\fill[navy] ({2*\i+\j},{sqrt(3)*\j}) circle (1.15pt);
+\fi\fi\fi}}
+\draw[clay,thick,fill=white] (9,15.58846) circle (2pt);
+\node[font=\small\bfseries,text=clay] at (21,25.4) {One corner removed};
+\node[font=\small] at (21,-2.6) {$A=205\sqrt3,\quad P=68+2\sqrt3$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two explicit hulls for 121 points.}\label{fig:hulls121}
+\end{figure}
+The new edge on the right runs from $(0,10)$ to $(1,8)$. Its length is $2\sqrt3$. The shaded triangle has tip $(1,9)$. The right example has two more units of $\sqrt3$ in area and saves $6-2\sqrt3$ in perimeter. Subtracting the left objective from the right gives exactly
+\[
+                (\rho-R)(2\sqrt3-6).
+\]
+Thus at $R$ the two objectives agree. Neither the calculation nor the missing-step theorem rules out a third configuration with a lower value at $R$.
+
+\paragraph{Independent check of this pair.}
+The theorem \texttt{Plane.Corner.transition} in \texttt{Corner.lean} compares the actual two polygonal walks. Lean checks the number of centers, pairwise separation, the equality between each convex hull and its specified region, and the sign change for the shoelace and length expressions. The companion test \texttt{checks/notches.py} recomputes the two coefficients of the perimeter, the lattice determinant sum and the three nearest neighbors at each of the six possible deleted corners.
+\section{The remaining sizes for dodecagons and disk recovery}
+We can now remove the size restriction on the second-area question. Recall that $p=L+\epsilon$ and $\alpha=2-\sqrt3$.
+
+\begin{theorem}\label{smallcases}
+For $3\le n\le13$ define $g_n$ by the following table.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ n&3&4&5&6&7&8&9&10&11&12&13\\\hline
+ p&3&4&5&6&6&7&8&8&9&9&10\\
+ g_n&1&2&2&2&1&1&1&1&2&1&3
+\end{array}
+\]
+The second smallest distinct hull area of an edge-connected animal of $n$ regular dodecagons of apothem one is
+\[
+               12\tan(\pi/12)+2\sqrt3(n-1)+\alpha(p+g_n).
+\]
+It is attained precisely by the following center sets, with contacts along side normals.
+\begin{itemize}
+\item All Groemer packings with $p+g_n$ steps, including straight contact chains. There are none at this count when $n=5,6$.
+\item For $n=4,5,6$, the four corners of a square of side two with $n-4$ equilateral triangles of side two attached externally along its sides. If there are two triangles, they are on opposite sides.
+\end{itemize}
+For unit disks at these sizes the sharp open window for the graph test of Theorem~\ref{second} is $\Delta<g_n\alpha$. The failures at its endpoint are precisely the same center sets without the orientation constraint.
+\end{theorem}
+
+For two dodecagons there is only one hull area. For two disks the graph first fails at separation $2\sqrt2$, an excess of $4(\sqrt2-1)$. Together with Theorem~\ref{second}, this gives every second area that exists and all the open graph windows. The quantitative distance estimates in the new three-unit case are left open.
+
+\paragraph{Finite verification.}
+The Lean file \texttt{Small} proves the first and next frame counts, their realization and the numerical contradictions for the long pair and the shared spokes. It assumes the geometric estimates for these contradictions. The script \texttt{checks/small.py} independently enumerates $15,179,1993,21562$ animals at sizes three through six by translations, requiring at least one horizontal contact. Every animal can be rotated into this sample. All support and intersection tests use integer pairs representing elements of $\mathbb Z[\sqrt3]$.
+
+\begin{proof}[Proof of Theorem~\ref{smallcases}. Examples and the two-unit cases]
+For a direct finite check enumerate $0\le l\le h\le P\le Q\le12$ in the two formulas of Section 12. At sizes $3,\ldots,13$ the smallest attainable step count strictly above $p$ is respectively
+\[
+                   4,\ 6,\ 8,\ 10,\ 7,\ 8,\ 9,\ 9,\ 11,\ 10,\ 13.
+\]
+This enumeration suffices since $2Q\le B$ and the straight chain has $B\le24$. The lattice examples at the claimed gaps give failures of the graph test because the number of contact edges is $3n-3-B$ and there are no other pairs below $2\sqrt2$.
+
+For the square examples (Figure~\ref{fig:squares}) the hull has $n$ steps of length two. Its area is $4+(n-4)\sqrt3$. The excess is $2\alpha$ and the square diagonal fails the strict cutoff. The graph has $2n-4$ edges instead of $2n-3$. All nonedges are at distance at least $2\sqrt2$. These configurations admit dodecagons with side normals along every contact, and the hull supports give the same excess. The square and triangle directions are all multiples of $30^\circ$ after rotation. No noncontact pair overlaps since $2\sec(\pi/12)<2\sqrt2$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.84]
+\foreach \i in {0,1,2}{
+\begin{scope}[xshift=\i*5cm]
+\draw[navy,thick,fill=jade!9] (0,0) rectangle (2,2);
+\draw[clay,dashed] (0,0)--(2,2);
+\ifnum\i>0
+\draw[navy,thick,fill=jade!9] (0,2)--(1,3.73205)--(2,2)--cycle;
+\fill[navy] (1,3.73205) circle (2pt);
+\fi
+\ifnum\i>1
+\draw[navy,thick,fill=jade!9] (0,0)--(1,-1.73205)--(2,0)--cycle;
+\fill[navy] (1,-1.73205) circle (2pt);
+\fi
+\foreach \p in {(0,0),(0,2),(2,0),(2,2)}{\fill[navy] \p circle (2pt);}
+\end{scope}}
+\end{tikzpicture}
+\caption{The square examples for $n=4,5,6$.}\label{fig:squares}
+\end{figure}
+
+For $g_n=1$ apply Sections 9--11. For $g_n=2$ repeat Section 13. The case $b<L$ is excluded immediately by the all-layer bound, since $4\alpha(L-b)>\alpha(L+2-b)$. For $b=L+1$, $W\le1/2$ gives a frame by the development of Section 9, impossible by enumeration. The collinear case is separate and gives only the four-point chain at equality. For $b=L$ with a long edge use the one-square equality of Lemma~\ref{long}. With only short edges the proof of Section 13 is unchanged. The case $b=L+2$ forces a Groemer packing. This proves all the two-unit cases.
+
+\paragraph{Thirteen centers.}
+Suppose now that $n=13$, $\Delta\le3\alpha$. The collinear case is too expensive. If $b<L=10$, the all-layer bound forces $b=9$ and equality with no trimming and no rim surplus, impossible by the square rounding argument. If $b=11,12$, then $U\le2\alpha$ in the notation of Section 13, with the excess measured from the baseline at $b$. Thus all sides are short and $W<1$. Indeed equality in $W\le1$ would require a right triangle by Lemma~\ref{local} and the strict trim bound. By Section 9 a frame must exist at that step, which is false. For $b\ge13$ equality with a 13-step Groemer packing is necessary.
+
+We are left with $b=10$, $U=E_1+\sum T_1\le3\alpha$. All internal vertices have degree six by Lemma~\ref{stars}. The retained complex is a triangulated disk with at most one chord, cutting off a triangle. To repeat the argument of Section 19 at this smaller size, the three upper bounds to exclude a cut vertex, a chord separating two pieces with at least four steps each, and two ears are
+\[
+       F(2)+F(8)-1,\qquad F(4)+F(8)-2,\qquad F(8)+2 .
+\]
+All are less than 13. In particular at least one vertex of each pair across an internal edge is internal.
+
+\paragraph{Boundary sectors.}
+The gap at each boundary vertex exceeds $150^\circ$. A new gap has size $\pi-v$, and for $v\ge\pi/6$ the single cut would cost at least
+\[
+           f_1(v)=2\sin v-4(1-\cos(v/2))>3\alpha
+\]
+by concavity on $[\pi/6,\pi/2]$ and the endpoint values. The estimate is the same as in Section 19 with radius one. Thus the retained angle is less than $210^\circ$. Also no boundary vertex sees four or more retained triangles. Indeed for an initial gap take $v=0$, and otherwise use the shortfall at creation. Lemma~\ref{twice} and the chord on $[0,\pi/6]$ would give
+\[
+                  U\ge 2\beta(\tau-v)+f_1(v)\ge4\alpha.
+\]
+The disk consequently develops as an equilateral triangulation of a convex polygon, as in Section 19 followed by the winding and Pick argument in Section 9. The development gives a 10-step Groemer minimizer with the same triangulation.
+
+\paragraph{Excluding a long edge with three units available.}
+Use cap 2 on all sides. A long outer edge alone costs $2\sqrt2-2>3\alpha$. Two long edges in one face force its capped sum to be at least $\sqrt7$ by the arithmetic-geometric mean estimate in Lemma~\ref{endprice}. Two long edges with disjoint incident faces cost at least $4\alpha$.
+
+Suppose a single internal edge is long. Consider its two incident triangles. In each, let $x,y$ be the other two side lengths and $F_i=(x^2+y^2-8)/4$, for $i=1,2$. Keep $x,y$ fixed and shorten the long edge to $2\sqrt2$ if necessary. By Section 17 the cap-2 sum was at least the comparison area, whose square is
+\[
+                 4+4F_i-((x^2-y^2)/4)^2.
+\]
+The case $F_i\ge1$ gives at least 7 since $2\le x,y<2\sqrt2$. This is too large. For $F_i<1$ the area is at least $2+0.64 F_i$. Since the pair can spend only $\alpha$ beyond its two charges of $\alpha$,
+\[
+                 F_1+F_2\le\alpha/0.64<0.42 .
+\]
+Every opposite angle in the original pair exceeds $75^\circ$, since its cosine is at most $F_i/2<0.21$. At either endpoint the two angles sum to at most $\pi/2+(F_1+F_2)/2<105^\circ$, by the endpoint calculation in Section 17.
+
+There is at most $\alpha$ left for all remaining triangles and the perimeter surplus. At an internal opposite vertex the other angles must supply a net deficit greater than $15^\circ$. By Lemma~\ref{price} every such deficit is bounded by half the sum of the adjacent $\psi$ values. Each occurrence in a remaining triangle has a payment of at least $\beta\psi$. Hence the total deficit is at most $\alpha/(2\beta)=15^\circ$.
+
+At an internal endpoint, the other angles must instead supply a net increase greater than $15^\circ$. The opposite sides paying for these increases are distinct and none belongs to either triangle of the pair. Indeed the only sides of those triangles avoiding the given endpoint already face it there. Each paying side has two prices from the remaining triangles or from one triangle and the perimeter. Again the increase is at most $15^\circ$. At least one of the four vertices is internal, a contradiction.
+
+This excludes all long edges. By the diameter disk test the graph is recovered. This proves the last assertion of Theorem~\ref{smallcases} for thirteen disks.
+
+\paragraph{The two possible contact orientations.}
+For dodecagons assume $\delta\le3\alpha$. Then $\Delta\le3\alpha$. In the 13-step case equality holds. The full-side contacts generate the lattice, with its directions aligned to the normals. Indeed the connected graph of full-side contacts includes an edge of length two and the Groemer lattice then has all its nearest-neighbor directions among the normals. Conversely such an alignment realizes the claimed area.
+
+In the 10-step case set
+\[
+                  S=\sum_e\psi(|e|)<3\alpha/(2\beta)=45^\circ ,
+\]
+by Lemma~\ref{price} and strictness of the sine chord for stretched short edges. Call a vertex mixed if it has two full-side contacts of different directions modulo $60^\circ$. These are all retained edges. At an internal mixed vertex taking a sector between these edges gives a sum of deviations of absolute value at least $30^\circ$. The full sum of deviations there is zero. Therefore the positive and negative parts each total at least $30^\circ$. The positive part uses distinct opposite edges while the negative part uses incident edges at most twice with weight one half. The two edge sets are disjoint, contradicting $S<45^\circ$.
+
+At a mixed boundary vertex $p_0$ choose two such contacts. They are separated in its fan by $90^\circ$ or $150^\circ$. In fact $30^\circ$ is forbidden by separation and the whole fan has angle less than $210^\circ$. A $90^\circ$ sector is impossible. A single triangle is acute, and any intermediate ray would be within $45^\circ$ of a contact. Its endpoint would be less than two from that contact's other endpoint by the cosine law, since the ray length is below $2\sqrt2$.
+
+Consider a $150^\circ$ sector of two triangles. Their positive deviations at $p_0$ require at least $30^\circ$ in the two opposite $\psi$ values. The total cost already reaches $2\alpha$. The whole fan consists of these triangles. Otherwise another triangle next to one of the contacts has angle greater than $45^\circ$ there by the same cosine-law test. The resulting retained angle exceeds $195^\circ$, requiring a trim of shortfall above $15^\circ$ and cost greater than $\alpha$ by the chord of $f_1$.
+
+The intermediate ray now ends at an internal vertex $r$. If it ended on the boundary, the ray would be a chord and one triangle would have to use a second chord, since the disk has more than four sides. In either triangle the angle at $r$ is opposite a shortest side of length two. It is at most half the complement to $\pi$ of the angle at $p_0$. Thus the two angles at $r$ total at most $105^\circ$. At least another $15^\circ$ is needed on edges opposite $r$, disjoint from the first two paying edges. This contradicts the strict bound on $S$.
+
+\paragraph{Two mixed vertices would have to share a chord.}
+Every mixed vertex must therefore have a fan of three triangles, with full-side contacts at its two extremes and total angle $150^\circ$. The two inner spokes must together have $\psi$ sum at least $30^\circ$ by the lower angle bound in Lemma~\ref{price}. The extreme edges cost zero in $\psi$.
+
+If there were only one mixed vertex, every full-contact path starting there without repeated vertices would keep the same direction modulo $60^\circ$ along its length. Connectivity puts each center in one of two triangular lattices based at this vertex. In either lattice a nonzero vector shorter than $2\sqrt2$ has length two. The two spokes would have zero price, impossible.
+
+Choose two mixed vertices $p_0,q_0$. Their two sets of inner spokes must intersect, since $S<45^\circ$. The shared edge must be the chord $p_0q_0$. Its two incident triangles have as opposite vertices the tip of the ear and an internal vertex $r$, since there is only one chord. The other two spokes are therefore $p_0r$ and $q_0r$ (Figure~\ref{fig:mixed}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.94,every node/.style={font=\small}]
+\coordinate (p) at (-1.65,0); \coordinate (q) at (1.65,0);
+\coordinate (r) at (0,-1.85); \coordinate (u) at (0,1.65);
+\coordinate (a) at (-2.7,-2); \coordinate (b) at (2.7,-2);
+\draw[fill=jade!6,draw=navy] (p)--(u)--(q)--(b)--(r)--(a)--cycle;
+\draw[clay,very thick] (p)--(q)--(r)--cycle;
+\foreach \v in {p,q,r,u,a,b}{\fill[navy] (\v) circle (2pt);}
+\node[left] at (p) {$p_0$}; \node[right] at (q) {$q_0$};
+\node[below] at (r) {$r$}; \node[above] at (u) {ear};
+\node[anchor=west,text=clay,align=left] at (3.4,0) {Each highlighted edge\\can pay at most once\\on the rest of the boundary.};
+\end{tikzpicture}
+\caption{Two mixed vertices $p_0,q_0$ sharing a chord.}\label{fig:mixed}
+\end{figure}
+
+Sum signed deviations over all boundary vertices. The result is zero since each face contributes zero in total and all internal degrees are six. The two chosen vertices contribute $-60^\circ$, so the other boundary vertices need positive deviations totaling at least $60^\circ$. Each edge can pay at most twice, once per face. Each of the three highlighted edges can pay at most once, since one of its opposite vertices belongs to $\{p_0,q_0,r\}$. This bounds the available increase by
+\[
+            2S-\psi(|p_0q_0|)-\psi(|p_0r|)-\psi(|q_0r|)
+                     \le 2S-30^\circ<60^\circ .
+\]
+Thus no vertex is mixed. Connectivity places the centers in a single lattice. All retained edges are short, hence of length two. Since the actual and developed triangles now agree up to isometry, this is the developed Groemer minimizer, so this branch cannot give the second area. This finishes the proof.
+\end{proof}
+
+\section{Verification and scope}
+\paragraph{The lower bound.}
+The companion Lean project proves \texttt{GroemerDisks.Plane.coordinates}. Its input is a polygonal walk in the complex plane with a \texttt{Drawing} certificate of size $n\ge2$. The conclusion uses the actual shoelace sum, Euclidean edge lengths and $\pi$. It gives the value in Theorem~\ref{main} as a lower bound, with equality exactly for the stated step count and perimeter, no cuts and all retained triangles of side two.
+
+The certificate uses oriented triangle edge vectors with positive determinant and sum zero. It records the initial cyclic order starting at the branch of the principal argument, the cut sequence and how remaining faces and bridges assemble the exterior. For a pair of incident triangles an empty circumdisk test compares the opposite point to the circumradius. For an exposed side a dot product checks the stopping condition. Angle sectors in the census are grouped into full turns by differences of successive headings around vertices. The exterior gaps use the boundary turns plus $\pi$. Each layer supplies the counts of edges in the three incidence classes and the boundary connectivity comparison.
+
+Lean derives the sine law, turn lifts, area and perimeter identities, the opposite-angle bound, Euler counts and the peeling estimate. It then applies \texttt{certificate\_theorem} to the resulting mesh. That theorem proves both equality directions by the angular estimates, common shift, parity at the limit, determinant identity and descent. No arithmetic existence theorem is required for the lower bound.
+
+\paragraph{Attainment.}
+The frame files prove the count, separation, convex hull as a region in the plane, six-corner hull equality and area and perimeter formulas. They also check the inverse construction when given a representation and $B^2\ge7D_B$. The declaration \texttt{Plane.first\_optimum} combines the explicit 121-center frame $(12,13,10,3)$ with the lower bound for any certified competing walk. The frame $(7,9,7,6)$ and impossibility of 18 steps for a 31-center frame are checked separately.
+
+\paragraph{The larger radii.}
+The file \texttt{Notch} checks the trigonometric and length estimates for a deletion, the cost of later growth, and rigidity of the budget one. The file \texttt{Sector} tracks events at a single boundary vertex. The theorem \texttt{Mesh.missing\_step} takes the existence of a fan with the two angle estimates and this event log as input. It proves the comparison at $R$ and the one-cut conclusion. The theorem \texttt{Mesh.interval} adds the all-layer bound with its equality test and Lemma~\ref{lminus} as hypotheses and proves both radius ranges with their equality cases on meshes. The geometric derivation of these inputs and completion to a packing of size $n+1$ remain on paper.
+
+\paragraph{Remaining geometric obligations.}
+The certificate construction for arbitrary point sets, including Delaunay existence and the plane graph incidence statements, remains on paper. So does passage from shoelace and parallel expansion to planar measure. The universal upper bound uses the published existence theorem. Dickson's representation theorem is cited for the second value. For stability Lean checks conditional route sums and step alternatives. It assumes the geometric star estimate when needed. The second-window file proves the stronger cap, flag counts and strict two-unit step reduction. The file \texttt{Prices} proves Lemma~\ref{twice} with both equality directions. It checks the mesh bound and equality for $1\le\rho\le\rho_2$ assuming the first positive layer estimate only when $n$ is exceptional and $b<L=b+r$. Lemma~\ref{both}, that layer estimate, development, the direction estimate, the polygon results and the full sharpness classification require paper arguments.
+
+\paragraph{Reproducing the 31-center example.}
+In axial coordinates the first skipped perimeter has the two witnesses in Figure~\ref{fig:31}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.43]
+\foreach \px/\py/\lo/\hi/\dx/\dy/\shade in {6/6/5/2/-10.5/-5.196/jade,7/9/7/6/5/-7.794/clay}{
+\begin{scope}[shift={(\dx,\dy)},x={(2cm,0cm)},y={(1cm,1.73205080757cm)}]
+\draw[\shade,thick,fill=\shade!6] (0,\lo)--(\lo,0)--(\px,0)--(\px,{\py-\hi})--({\px-\hi},\py)--(0,\py)--cycle;
+\foreach \i in {0,...,\px}{
+\foreach \j in {0,...,\py}{
+\ifnum\numexpr\i+\j\relax<\lo\relax\else
+\ifnum\numexpr\i+\j+\hi\relax>\numexpr\px+\py\relax\else
+\draw[navy!65,thin] (\i,\j) circle[radius=1cm];
+\fill[\shade] (\i,\j) circle[radius=.11cm];
+\fi\fi}}
+\end{scope}}
+\node[navy] at (0,-10.1) {\small $(6,6,5,2)$};
+\node[jade] at (0,-11.4) {\small 17 steps};
+\node[navy] at (17,-10.1) {\small $(7,9,7,6)$};
+\node[clay] at (17,-11.4) {\small 19 steps};
+\end{tikzpicture}
+\caption{The two witnesses for $n=31$.}\label{fig:31}
+\end{figure}
+The outlines connect centers. The gap in the disk hull area is $4-2\sqrt3$. For the polygon version replace the circles by circumscribed regular dodecagons with one side normal in the horizontal direction. The gap is unchanged. The script \texttt{second.py 31 --centers} prints both sets of coordinates and their supporting polygons.
+
+\paragraph{Review status.}
+This is an unrefereed proposal. The arithmetic characterization and the existence of minimizing Groemer candidates are prior work. Kenn's counterexample \cite{Ke} concerns a different arithmetic description of the exceptions. The formal results should be read with the input conditions stated earlier in this section.
+
+\begin{thebibliography}{9}\small
+\bibitem{BR} K.~J.~B\"or\"oczky and I.~Z.~Ruzsa.
+\href{https://doi.org/10.1007/s00454-006-1277-4}{Note on an inequality of Wegner}.
+\emph{Discrete Comput. Geom.} 37 (2007). Conjecture 1.4 in the journal, 1.5 in the \href{https://www.renyi.hu/~carlos/wegner.pdf}{author version}.
+\bibitem{W} G.~Wegner. \"Uber endliche Kreispackungen in der Ebene.
+\href{https://real-j.mtak.hu/5463/1/StudScientMath_21.pdf}{\emph{Studia Sci. Math. Hungar.} 21 (1986), 1--28}. See in particular Corollary 4.4.
+\bibitem{Ke} D.~Kenn. \href{https://arxiv.org/abs/0801.1584}{Note on a conjecture of Wegner}. The counterexample there concerns an arithmetic characterization of exceptional numbers.
+\bibitem{K} S.~Kurz. \href{https://arxiv.org/abs/2612.18485v1}{Polyominoes with maximum convex hull. A diploma thesis and beyond}. Part II, \S\S II.10--11, December 2026. See also M.~Koch and S.~Kurz, \href{https://arxiv.org/abs/math/0605144}{Enumeration of generalized polyominoes} (2006).
+\bibitem{Sch} A.~Sch\"urmann. \href{https://doi.org/10.1007/s00454-002-0747-6}{On extremal finite packings}. \emph{Discrete Comput. Geom.} 28 (2002), 389--403. Problem 1 and discussion of unit disks.
+\bibitem{Dickson} L.~E.~Dickson. Integers represented by positive ternary quadratic forms. \emph{Bull. Amer. Math. Soc.} 33 (1927), 63--70. See also \cite[Part II, Lemma 10.2]{K} for the representation statement.
+\end{thebibliography}
+\end{document}
+
+
+
+

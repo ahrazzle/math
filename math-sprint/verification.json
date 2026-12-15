@@ -1,0 +1,696 @@
+{
+  "ok": true,
+  "mode": "all",
+  "results": {
+    "polycube-volumes": {
+      "checks": [
+        "checks/slabs.py",
+        "checks/cube.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "_private.Audit.0.checked_projection": "propext, Classical.choice, Quot.sound",
+          "PolycubeVolumes.projection_bound": "propext, Classical.choice, Quot.sound",
+          "PolycubeVolumes.at_most_two": "propext, Classical.choice, Quot.sound",
+          "PolycubeVolumes.exists_full_layer": "propext, Classical.choice, Quot.sound"
+        },
+        "scope": "projection inequality and its at-most-two and full-layer corollaries"
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "0688e93e3708ef3b586fa2610349ec8d83fc28ca471f3911f65431b749a6243c"
+      }
+    },
+    "upper-spectrum": {
+      "checks": [
+        "checks/cover.py",
+        "checks/trees.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "UpperSpectrum.top_interval": "propext, Classical.choice, Quot.sound",
+          "UpperSpectrum.stair_block": "propext, Classical.choice, Quot.sound",
+          "UpperSpectrum.fixed_interval": "propext, Classical.choice, Quot.sound",
+          "_private.Audit.0.checked_band": "propext, Classical.choice, Quot.sound"
+        },
+        "scope": "balanced parameters for the top range and fixed-modulus arithmetic for B ≥ 6"
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "df161dd131a6d7b512288589ec5c8a2e81d6dfe6cc234cae50f424d3ff68e531"
+      }
+    },
+    "missing-119": {
+      "checks": [
+        "checks/examples.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "MissingVolume.missing_sides": "propext, Classical.choice, Quot.sound",
+          "_private.Audit.0.checked_missing_sides": "propext, Classical.choice, Quot.sound",
+          "MissingVolume.side_variation": "propext, Classical.choice, Quot.sound",
+          "MissingVolume.five_missing": "propext, Classical.choice, Quot.sound",
+          "MissingVolume.exceptional_bounds": "propext, Quot.sound",
+          "MissingVolume.first_exception": "propext, Classical.choice, Quot.sound",
+          "MissingVolume.parameter_iff": "propext, Classical.choice, Quot.sound",
+          "_private.Audit.0.checked_parameters": "propext, Classical.choice, Quot.sound",
+          "MissingVolume.no_three_factors": "propext, Classical.choice, Quot.sound",
+          "MissingVolume.constant_width": "propext, Classical.choice, Quot.sound",
+          "MissingVolume.same_end": "propext, Classical.choice, Quot.sound",
+          "MissingVolume.opposite_ends": "propext, Classical.choice, Quot.sound",
+          "MissingVolume.two_layers": "propext, Classical.choice, Quot.sound"
+        },
+        "scope": "discrete missing-side and variation bounds, arithmetic equivalence for the five constructions, first prime triple, product and case restrictions, impossibility of end loss 14"
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "edb2ac28d5d14b6df347b3f2b12596a4d645f26e41a72fd619c27b7f67dd998f"
+      }
+    },
+    "from-twenty": {
+      "checks": [
+        "checks/finite.py",
+        "checks/crosscheck.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "FromTwenty.three_widths": "propext, Classical.choice, Quot.sound",
+          "_private.Audit.0.checked_three": "propext, Classical.choice, Quot.sound",
+          "FromTwenty.shift_block": "propext, Quot.sound",
+          "FromTwenty.capacities": "propext, Classical.choice, Quot.sound",
+          "FromTwenty.cap_height": "propext, Classical.choice, Quot.sound"
+        },
+        "scope": "three consecutive widths cover the new maximum band, staircase index reduction, two capacity estimates and cap height arithmetic"
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "1795a9c283ae4073c063b3318bc1693acdb9acad326a8b8860e5fc200a976a84"
+      }
+    },
+    "small-spectrum": {
+      "checks": [
+        "checks/caps.py",
+        "checks/peel.py",
+        "checks/tiny.py",
+        "checks/witnesses.py",
+        "checks/initial.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "_private.Audit.0.checked_69": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.missing_sides": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.side_variation": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.full_layer": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.tip_budget": "propext, Quot.sound",
+          "SmallSpectrum.two_planes": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.corner_excluded": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.truncate": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.cap14": "propext, Quot.sound",
+          "SmallSpectrum.cap16": "propext, Quot.sound",
+          "SmallSpectrum.cap17": "propext, Quot.sound",
+          "SmallSpectrum.cap19": "propext, Quot.sound",
+          "SmallSpectrum.templates14": "propext, Quot.sound",
+          "SmallSpectrum.templates16": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.templates17": "propext, Quot.sound",
+          "SmallSpectrum.templates19": "propext, Quot.sound",
+          "SmallSpectrum.obstruction14": "propext, Quot.sound",
+          "SmallSpectrum.obstruction16": "propext, Quot.sound",
+          "SmallSpectrum.obstruction17": "propext, Quot.sound",
+          "SmallSpectrum.obstruction19": "propext, Quot.sound",
+          "SmallSpectrum.before17": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.before19": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.no_cap_69": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.no_cap_82": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.uneven_stack": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.mixed_gain": "propext, Classical.choice, Quot.sound",
+          "SmallSpectrum.uneven_cost": "propext, Classical.choice, Quot.sound",
+          "Scalar69.checked": "none"
+        },
+        "scope": "Discrete support bounds, layer arithmetic and selected exclusions. Kernel-checked finite computation for the 69-cell scalar profiles. Four table implications, seed parameter choices for 14, 16, 17, 19 and arithmetic failures"
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "6054a22a06bd12edb6d9b77eba8f186ce658ffe9a0cc88d2a71eef6dded1c5ad"
+      }
+    },
+    "gori-two": {
+      "checks": [
+        "checks/frames.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "GoriTwo.positive_minors": "propext, Classical.choice, Quot.sound",
+          "GoriTwo.optimal_diagonal": "propext, Classical.choice, Quot.sound"
+        },
+        "scope": "Conditional complementary sign and stationary trace identities"
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "75409b5c2609125e706abd94d036ad366c9d851fcaaf2c63cf2b768e1472da8d"
+      }
+    },
+    "gori-six": {
+      "checks": [
+        "checks/certificate.py",
+        "checks/paths.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "GoriSix.root_bound": "propext, Classical.choice, Quot.sound",
+          "GoriSix.evaluate": "propext, Classical.choice, Quot.sound",
+          "GoriSix.residual": "propext, Classical.choice, Quot.sound",
+          "GoriSix.comass": "propext, Classical.choice, Quot.sound",
+          "GoriSix.pfaffian": "propext, Classical.choice, Quot.sound",
+          "GoriSix.midpoint": "propext, Classical.choice, Quot.sound",
+          "GoriSix.bound": "propext, Classical.choice, Quot.sound",
+          "GoriSix.frequency": "propext, Classical.choice, Quot.sound",
+          "_private.Audit.0.reviewed": "propext, Classical.choice, Quot.sound"
+        },
+        "scope": "Comass bound in five scalar normal coordinates, Pfaffian expansion, root bounds, polynomial implications and midpoint arithmetic"
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "eb25155a9b70d0287ccebeabb8412fdcb13e41d0a62aaca43ab1535a23613e10"
+      }
+    },
+    "gori-seven": {
+      "checks": [
+        "checks/seven.py",
+        "checks/seven4.py",
+        "checks/paths.py",
+        "checks/unit4.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "GoriSeven.single": "propext, Classical.choice, Quot.sound",
+          "GoriSeven.projection": "propext, Classical.choice, Quot.sound",
+          "GoriSeven.pair": "propext, Classical.choice, Quot.sound",
+          "GoriSeven.principal": "propext, Classical.choice, Quot.sound",
+          "GoriSeven.plane": "propext, Classical.choice, Quot.sound",
+          "GoriSeven.cubic": "propext, Classical.choice, Quot.sound",
+          "GoriSeven.nearby": "propext, Classical.choice, Quot.sound",
+          "GoriSeven.nearby_four": "propext, Classical.choice, Quot.sound",
+          "_private.Audit.0.reviewed": "propext, Classical.choice, Quot.sound"
+        },
+        "scope": "Squared norm after one or two corrections, principal sine estimate, scalar plane comparison, cubic test and length comparison"
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "039fbc410a99ee67f55777189ede783743d6ca40422cfadedf91322a66d4bb71"
+      }
+    },
+    "perfect-polycubes": {
+      "checks": [
+        "checks/geometric.py",
+        "checks/formulas.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "PerfectPolycubes.satisfies": "propext, Classical.choice, Quot.sound",
+          "PerfectPolycubes.compact": "propext, Classical.choice, Quot.sound",
+          "PerfectPolycubes.join": "propext, Classical.choice, Quot.sound",
+          "PerfectPolycubes.meet": "propext, Classical.choice, Quot.sound",
+          "PerfectPolycubes.extrema": "propext, Classical.choice, Quot.sound",
+          "PerfectPolycubes.width_linear": "propext, Classical.choice, Quot.sound",
+          "PerfectPolycubes.integral_width": "propext, Classical.choice, Quot.sound",
+          "PerfectPolycubes.on_ray": "propext, Classical.choice, Quot.sound",
+          "PerfectPolycubes.contraction": "propext, Classical.choice, Quot.sound",
+          "PerfectPolycubes.size_bound": "propext, Quot.sound",
+          "_private.Audit.0.audited_integral": "propext, Classical.choice, Quot.sound"
+        },
+        "scope": "Fiber width for the system of supporting inequalities, its integral, monotonicity of separately concave nonnegative deficits, core size arithmetic"
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "d2f5d4a0b9859068101f41b24a13f2fb3c4e72223608c028cf5e2e5890865533"
+      }
+    },
+    "polyiamond-claim": {
+      "checks": [
+        "checks/base.py",
+        "checks/small.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "PolyiamondClaim.transfer": "propext, Quot.sound",
+          "PolyiamondClaim.almost_balanced": "propext, Classical.choice, Quot.sound",
+          "PolyiamondClaim.strip_affine": "propext, Quot.sound",
+          "PolyiamondClaim.inherit": "propext, Classical.choice, Quot.sound",
+          "PolyiamondClaim.six_step": "propext, Quot.sound",
+          "PolyiamondClaim.double_branch": "propext, Classical.choice, Quot.sound",
+          "PolyiamondClaim.long_run": "propext, Quot.sound",
+          "PolyiamondClaim.zig_bound": "propext, Classical.choice, Quot.sound",
+          "PolyiamondClaim.fork_bound": "propext, Classical.choice, Quot.sound"
+        },
+        "scope": "Kernel computations for the two excluded path words, block and length arithmetic, strip inheritance and six-cell potential identity"
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "26dfecb5017f99969b2477b7906f174b7cf3acb92156f7e4c23fe79f09ca9360"
+      }
+    },
+    "polyiamond-leaves": {
+      "checks": [
+        "checks/enumerate.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "PolyiamondLeaves.fee_bounds": "propext, Classical.choice, Quot.sound",
+          "PolyiamondLeaves.row_bounds": "propext, Classical.choice, Quot.sound",
+          "PolyiamondLeaves.concentrated": "propext, Classical.choice, Quot.sound",
+          "PolyiamondLeaves.distributions": "propext, Classical.choice, Quot.sound",
+          "PolyiamondLeaves.leaf_excess": "propext, Classical.choice, Quot.sound",
+          "PolyiamondLeaves.apex_bound": "propext, Classical.choice, Quot.sound",
+          "PolyiamondLeaves.apex_sharp": "propext, Classical.choice, Quot.sound"
+        },
+        "scope": "Induction for the leaf bound from the geometric inputs including Proposition L5, all six multiplicity cases, and scalar implications for apex sharpness"
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "1f3777c88813c612fd5a1092c934e26817e1f5cbb75cef9b079c456a2a424f8d"
+      }
+    },
+    "hexagon-forms": {
+      "checks": [
+        "checks/roundtrip.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "HexagonForms.division": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.gcd_exists": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.make_frame": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.frame_unique": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.wedge_exists": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.pair_exists": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.coordinates": "propext, Quot.sound",
+          "HexagonForms.form_exists": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.same_orbit_iff": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.frame_card": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.fiber_card": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.mass": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.class_bijection": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.side_weight": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.weighted_identity": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.good_trial": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.lift_prime": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.content": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.primitive_seed": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.seed": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.bijection": "propext, Classical.choice, Quot.sound",
+          "HexagonForms.identity": "propext, Classical.choice, Quot.sound",
+          "_private.Audit.0.expanded_identity": "propext, Classical.choice, Quot.sound"
+        },
+        "scope": "The bijection and exact weighted identity for a positive D congruent to 0 or 3 mod 4 with 9 not dividing D, given any Dickson representation and any complete system of proper representatives. Includes imprimitive forms, content, the lift to a primitive seed and exact fiber counts."
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "32fa2f64c3cdd488044927b105ca1317a8b0a10e4ef6ae888cfab0c20835003c"
+      }
+    },
+    "groemer-disks": {
+      "checks": [
+        "checks/packing.py",
+        "checks/rounding.py",
+        "checks/decoder.py",
+        "checks/second.py",
+        "checks/prices.py",
+        "checks/notches.py",
+        "checks/small.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "GroemerDisks.join_count": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.peel_count": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.isoperimetric": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.curvature_cost": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.last_step": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.sharp_tangent": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.small_angle_margin": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.angle_count": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.chord_strict": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.small_control": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.cot_lower": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.coslaw": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.uncapped_area": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.dev_eq": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.local_bound": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.equality_iff": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.triangle_lemma": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.paired_cot": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.total_loss": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.grouped_area": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.marked": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.layer_error": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.peel_bounds": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.mesh_bound": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.join_saving": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.tight_peel": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.short_angle": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.opposite_edge": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.parameter_budget": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.form_descent": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.no_form": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.merge_assoc": "propext",
+          "GroemerDisks.dir_corners": "propext, Quot.sound",
+          "GroemerDisks.trace_append": "propext",
+          "GroemerDisks.trace_run": "propext",
+          "GroemerDisks.loop_rotate": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.hex_identity": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.trace_form": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.hits_zero": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.grid_bound": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.grid_below": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.choose_shift": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.no_width": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.width_append": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Free.append": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Free.shift": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Band.free.eq": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.scale_pos": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.scale_pi": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.rate": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Tile.spread": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Tile.equi_zero": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Tile.right_tab": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Tile.unit_loop": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.all_spread": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Paved.lengths": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.border_min": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.index_back": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.index_lift": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Paved.area": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.mark_shift": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Tile.marked": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Paved.parity": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.declines_width": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.declines_sorted": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.rounded_form": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.round_small": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.round_limit": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.detour": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.trim_cost": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.debt_nonneg": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Cuts.account": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Cuts.detour": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.face_slack": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.alpha_pos": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.repr_bound": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.floor_bound": "propext, Quot.sound",
+          "GroemerDisks.Mesh.error_lower": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.basic": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.close_round": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.value_iff": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.threshold_bounds": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.candidate_mono": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.certificate_theorem": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.exceptional_121": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.rt2_sq": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.rt2_bounds": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.kappa_alpha": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.kappa_gt": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.circle_mix": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.shape_bounds": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.shape_cost": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.chord_cost": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.contact_cutoff": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.route_cost": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.all_acute": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.near_steps": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.distance_stability": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Examples.eqData": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Examples.triangular_sharp": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Examples.bent_values": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.diag_loop": "propext, Quot.sound",
+          "GroemerDisks.diag_reverse": "propext, Quot.sound",
+          "GroemerDisks.mapped_back": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.mapped_lift": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.map_join": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.map_short": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Tile.map_loop": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Paved.map_area": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.mosaic_form": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.tie_repr": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.closed_steps": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.long_area": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Tile.flag_total": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Tile.flag_cost": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Paved.flag_parity": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.flags_cost": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.flags_zero": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.short_border": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.nonobtuse": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.retained_short": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.closed_alternatives": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.diameter_clear": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.det_im": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.turn_bounds": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.corner_pos": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.turn_class": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.det_sine": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.det_cycle": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.corner_sum": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.posvw": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.poswu": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.dpos": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.sine_law": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.sum": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.lengths": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.bc": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.area": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.sharp": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.offsets": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.word": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.tri_rotate": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.from_points": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.edge_matches": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.ray_of_angle": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.matchesRay.len": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.matchesRay.full": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.matchesRay.back": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.aligned": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.change_head": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.change_rays": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.rehead": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.edge_all": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Assembly.toPaved": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.lengths_agree": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.det_add": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.twice_join": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.twice_cycle": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.twice_boundary": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Assembly.area": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.shoelace_open": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.shoelace_closed": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.reverse_base": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.stretch": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.remove": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Snip.account": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.turns_concat": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.rotate_exterior": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.face_cut": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.snip_exterior": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Snip.lifted": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.positive_differences": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Sorted.lifted": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.dot_cosine": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.dot_norm": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.test_dist": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Facet.positive": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Facet.bounds": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Facet.prodpos": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Facet.edge_acute": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Facet.circle_sign": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Facet.supplementary": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Tri.sides_perm": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Dual.group": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.side_perm": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.LocalTest.paired": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.telescopes": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Fan.total": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Fan.gap_sum": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.full.total": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.total_angles": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Census.euler": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.selected_sum": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.selected_count": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.inside_count": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.inside_turns": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Split.peel_cost": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Rings.data": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Drawing.closed": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Drawing.same_length": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Drawing.toMesh": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Drawing.bound": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.coordinates": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.coordinates_121": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.mem_wedge": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.wedge_card": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.top_test": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.membership": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.count": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.edge_count": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.metric": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.integral_norm": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.spaced": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.site_inj": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.centers_card": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.separation": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.pt_mix": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.between_mix": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.mix_vertical": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.mix_horizontal": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.mix_diagonal": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.region_convex": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.centers_region": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.corners_centers": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.region_inside": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.hull": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.perimeter_formula": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.area_formula": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.value": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.discriminant": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.realizes_own": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Frame.compare": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.normalize_rep": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.inverse_bounds": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.build_frame": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.of_rep": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.first_count": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.first_realized": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.first_value": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.first_optimum": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.gap_realized": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.missing_step_31": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.loss2_nonneg": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.big2": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.big1": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.small2": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Tile.flag2": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.flags2_bound": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.cost_flags": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.no_long": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.second_window": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.twice_price": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Cuts.weight": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.mosaic_bound": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.split_cost": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.face_budget": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.weighted_steps": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.weighted": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.ordinary_weighted": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.crit_range": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Notch.at_third": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Notch.at_half": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Notch.chord": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Notch.rescale": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Notch.first_chord": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Notch.second_chord": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.span_pos": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.span_max": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.factor_ge": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.base": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.base2": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.base3": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.sharp_charge": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.price_small": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.price_large": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.charge_pos": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.growth_floor": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Face.leg_cost": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Notch.cost_eq": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Notch.budget": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Notch.unit_budget": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Notch.Events.bounds": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Notch.Fan.rigid": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Cuts.wide": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Cuts.positive": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.radii": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.retained_nonneg": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.missing_step": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Mesh.interval": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Corner.size": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Corner.spacing": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Corner.convex": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Corner.contains": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Corner.vertices": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Corner.fills": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Corner.hull": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Corner.area": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Corner.boundary": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Corner.gap": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Corner.transition": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Small.unit_table": "propext, Quot.sound",
+          "GroemerDisks.Plane.Small.classify": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Small.realize": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Small.best_eq": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Small.spread_limit": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Small.no_long_pair": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Small.separate": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.Plane.Small.shared": "propext, Classical.choice, Quot.sound",
+          "GroemerDisks.dir_congr": "none"
+        },
+        "scope": "Coordinate shoelace lower bound and equality from vector incidence, fan census and local circle tests. Frame center counts, separation, convex hull, boundary value, inversion given a representation, 121 optimum versus certified drawings and 31 step obstruction. Conditional stability and second window. Double price for the smallest angle, weighted comparison to 2-sqrt(3)/2 with FirstLayer. Explicit 121-point corner transition. First and second frame table through n=13, with the long-pair and shared-spoke arithmetic. Unit-budget cut rigidity and critical comparison with a fan certificate. Both larger radius ranges with layer, marked-vertex and fan hypotheses."
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "44271ba164c673ad87b8c84de80dcf19653ef1b0a1bfe1833828fbf8b42c3a54"
+      }
+    },
+    "disk-perimeters": {
+      "checks": [
+        "checks/visual.py"
+      ],
+      "lean": {
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "audits": {
+          "DiskPerimeters.pair_spacing": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.pair_angles": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.three_sine": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.three_angles": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.cot_ends": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.two_ends": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.triple_bound": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.long_edge": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.split_cover": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.long_comparison": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.three_winding": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.quadrilateral_cutoffs": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.majorization": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.sector_spacing": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.cap_chord": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.split_nine": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.final_knot": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.bonus_sum": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.nine_turns": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.affine_side": "propext, Classical.choice, Quot.sound",
+          "DiskPerimeters.ten_turns": "propext, Classical.choice, Quot.sound"
+        },
+        "scope": "Angular inequalities after the two- and three-observer reductions, long-edge estimates, quadrilateral cutoffs, annular spacing, cap and local estimates, and the finite sums for nine and ten given the edge bounds and winding."
+      },
+      "paper": {
+        "matching_extracted_text": true,
+        "bundled_sha256": "effcb0d931eff6f558030bbc3fdf92320683d27961a144a333e25abf590ad68c"
+      }
+    }
+  },
+  "spectrum_interface": {
+    "queries": 2080,
+    "absent": 205,
+    "examples": 1875,
+    "paths": 729,
+    "remeasured_from_cells": 412
+  }
+}

@@ -1,0 +1,109 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Connected systems of d plus two segments},pdfauthor={Shishir Pai}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sq}{[0,1]^2}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{Connected systems of $d+2$ segments}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For arbitrary positive lengths and $d+2$ segments in $\mathbb R^d$ we give a proof of the corresponding case of Gori's Conjecture 1.9. The ordering problem in Gori's sufficient condition reduces to sorting directions in a plane. We also derive a variational formula with a matching optimizer for every choice of lengths.
+\end{abstract}
+
+\section{A two-dimensional kernel}\label{sec:kernel}
+Fix $d\ge2$, $n=d+2$ and lengths $l_i>0$. Let $M$ be the largest $d$-volume of the convex hull of a connected union of $n$ segments with these lengths. Segments may meet away from their endpoints. Gori \cite[Theorems 1.4--1.6]{gori} gives a determinant bound, an ordering criterion, and a solution when $d=2$ or $n\le d+1$. Kurz \cite[Part II, \S II.4]{kurz} lists the next case as open.
+
+\begin{theorem}\label{thm:one}
+Some maximizer is the support of an injective nonnegative convex polygonal curve in Gori's sense. Moreover,
+\[
+ d!M=\max_{\|a_i\|=l_i}\sum_{|I|=d}|\det A_I|,\qquad A=[a_1\ \cdots\ a_n].
+\]
+\end{theorem}
+\begin{proof}
+It suffices by Gori's Theorem 1.5 to show that for \emph{every} real $d\times n$ matrix we can permute and negate columns and apply an ambient isometry to make all increasing maximal minors nonnegative. Rank below $d$ is immediate.
+
+Take a basis of $\ker A$ as the columns of an $n\times2$ matrix $G$. Write $g_i$ for its rows. Negating a column of $A$ negates the corresponding row of $G$, and permutation acts simultaneously on the two lists. Choose planar coordinates with no nonzero row vertical. Negate to make the first coordinate of each nonzero row positive, sort by increasing slope and place zero rows last. Then $\det(g_i,g_j)\ge0$ for every $i<j$.
+
+The complementary minor identity gives a fixed $c\ne0$ with
+\[
+ \det A_{\widehat{i,j}}=c\,(-1)^{i+j}\det(g_i,g_j)\quad(i<j).
+\]
+Indeed the exterior product of the rows of $A$ is proportional to the Hodge dual of the exterior product of the columns of $G$. Negate the odd columns of $A$. The sign factor on a complementary minor is $(-1)^{1+\cdots+n-i-j}$, leaving a constant sign. Reflect ambient space if necessary. This proves the criterion, including dependent subsets. The displayed equality follows from the determinant bound and its attainment by the ordered path, as in Gori's proof using Theorem 1.3.
+\end{proof}
+
+\section{A sharp bound for unequal lengths}
+For positive weights $w_i$ write $\sigma(w)>0$ for the unique solution of
+\[
+               \sum_{i=1}^n \arctan(w_i/\sigma)=\pi/2 .
+\]
+The left side decreases strictly from $n\pi/2$ to zero.
+\begin{theorem}\label{thm:two}
+For the same $n,d$ and lengths,
+\[
+ d!M=\min_{\substack{w_i>0\\ \sum_i w_i l_i^2=d}}
+                  \frac{\sigma(w)}{\sqrt{\prod_i w_i}} .
+\]
+A minimizing weight vector determines a maximizing system by the construction below. In particular for common length $l$,
+\[
+       d!M=l^d(n/d)^{d/2}\cot\big(\pi/(2n)\big).
+\]
+\end{theorem}
+
+\paragraph{The auxiliary matrix.}
+Let $K$ be skew-symmetric with $K_{ij}=\sqrt{w_iw_j}$ for $i<j$. Its largest singular value is $\sigma(w)$ and its top real singular space is a plane. To see this, write $Kz=i\tau z$ with $\tau>0$ and $z_j=\sqrt{w_j}x_j$, where $i=\sqrt{-1}$. Set
+\[
+ F_j=\sum_{k>j}w_kx_k-\sum_{k\le j}w_kx_k.
+\]
+The equations become
+\[
+ (i\tau+w_j)x_j=F_{j-1},\qquad
+ F_j=\frac{i\tau-w_j}{i\tau+w_j}F_{j-1},\qquad F_n=-F_0.
+\]
+The initial value cannot vanish. Conversely start with $F_0=1$ and use the recursion. The last condition gives $\sum w_jx_j=1$, so the resulting vector is an eigenvector. The product of the ratios is $-1$ exactly when $\sum\arctan(w_j/\tau)$ is an odd multiple of $\pi/2$. The largest root is $\sigma$, and its complex eigenspace has dimension one. Skew symmetry gives the claimed real plane. In particular the norm is independent of the order of the weights.
+
+\paragraph{The bound.}
+For any admissible $A$ of full rank set $B=A\operatorname{diag}(\sqrt{w_j})$ and $D=\sqrt{\det(BB^\top)}\le1$ by the trace constraint and AM--GM. For orthonormal columns $u,v$ spanning $\ker B$ the complementary minor identity has absolute constant $D$, by Cauchy--Binet. Consequently
+\[
+ \sqrt{\prod w_j}\sum_I|\det A_I|
+   =D\sum_{j<k}\sqrt{w_jw_k}\,|u_jv_k-u_kv_j|\le D\sigma(w).
+\]
+Indeed orient and sort the rows of $(u,v)$ as in Section~\ref{sec:kernel}. The sum then equals $u^\top K v$ with permuted weights and transformed orthonormal vectors.
+
+\section{Attaining the bound}
+A minimizing weight vector exists in the interior. The closed constraint simplex is compact. If $w_p,w_q$ are the two largest weights, $\sigma\ge\sqrt{w_pw_q}$ by a matrix entry. The objective is at least $1/\sqrt{\prod_{j\ne p,q}w_j}$, diverging at every boundary point since $n\ge4$.
+
+Let $P$ be the orthogonal projector onto the top real plane of $K$. Then
+\[
+                  \frac{\partial\log\sigma}{\partial\log w_j}=\frac{P_{jj}}2 .
+\]
+Indeed the Hermitian matrix $-iK$ has simple top eigenvalue $\sigma$. Differentiate its normalized eigenvector equation and multiply on the left by the conjugate transpose of the unit eigenvector $z$. One may choose $z$ smoothly using the recursion and the implicit function theorem. For logarithmic differentiation in $w_j$ the derivative matrix is $(E_j(-iK)+(-iK)E_j)/2$, where $E_j$ projects onto coordinate $j$. Thus the derivative of $\sigma$ is $\sigma|z_j|^2$. The real and imaginary parts of $z$ are orthogonal with equal norm by $z^\top z=0$, giving $P_{jj}=2|z_j|^2$.
+
+At an interior minimum, Lagrange multipliers give
+\[
+             1-P_{jj}=\mu w_jl_j^2,\qquad \mu=1,
+\]
+where the second equality follows by summing, since $n-2=d$. Choose the rows of $B$ as any orthonormal basis of the orthogonal complement of this plane. Then $B^\top B=I-P$ and $A=B\operatorname{diag}(w_j^{-1/2})$ has exactly the required lengths. Now $D=1$ and the plane admits an orthonormal basis $u,v$ with $u^\top K v=\sigma$. The absolute determinant sum in the preceding bound is at least this signed sum after scaling. Equality follows, and Theorem~\ref{thm:one} gives the desired path.
+
+For equal lengths take $w_j=d/(nl^2)$. The recursion gives constant $|F_j|$, hence constant $|z_j|$, so $P_{jj}=2/n$. This suffices for the same equality construction and gives the stated formula.
+
+\paragraph{Scope.}
+This proves the case $n=d+2$ of the proposed statement. The sorting step does not address kernels of dimension three or higher. The draft awaits independent review. Lean verifies two algebraic implications, with the geometric and spectral arguments on paper.
+
+\begin{thebibliography}{9}
+\bibitem{gori} M. Gori, \emph{On a Maximization Problem for the Convex Hull of Connected Systems of Segments}, J. Convex Analysis 14 (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\bibitem{kurz} S. Kurz, \emph{Polyominoes with maximum convex hull. A diploma thesis and beyond}, \href{https://arxiv.org/abs/2612.18485v1}{arXiv:2612.18485v1}, 2026.
+\end{thebibliography}
+\end{document}

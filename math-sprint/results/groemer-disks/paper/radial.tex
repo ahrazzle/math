@@ -1,0 +1,142 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A sharper estimate for the outer layer},pdfauthor={Shishir Pai}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\textbf{A sharper estimate for the outer layer}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For centers separated by at least two, consider $A(C)+R P(C)$ for their convex hull $C$ at $R=(1+\sqrt3)/2$. This is a subcase of Sch\"urmann's Problem 1 \cite{S}. We obtain a restriction on a possible improvement over the Groemer value at exceptional sizes in the sense of B\"or\"oczky and Ruzsa \cite{B}. This supplement uses the local estimates in the accompanying paper \cite{P}.
+\end{abstract}
+
+\section{Setting}
+Use a Delaunay triangulation, deleting faces opposite exposed edges whenever the opposite angle is at least $\pi/2$, retaining the other two sides. Take $b$ boundary steps in the remaining complex, counting bridges twice. Write $A_*,P_*$ for its area and walk length. For $n$ centers put
+\[
+ U=A_*-(2n-2-b)\sqrt3+R(P_*-2b).
+\]
+By the trim identity, $A(C)+RP(C)\ge 2\sqrt3(n-1)+b+U$. Set $\tau=\pi/3$, $\alpha=2-\sqrt3$, $\beta=2\alpha/\tau$ and $q=2-\beta$.
+
+Peel the boundary vertices recursively in every component. At each node with internal vertices let $K$ be the sum of $6-\deg v$ over its internal vertices, and $h$ the number of edges between boundary vertices absent from the boundary walk. Put $r_0=\sum (K-h)_+$, and $k=(K-h)_+$ at the root. A boundary fan consists of consecutive incident triangles between two exterior rays at a boundary vertex, counted separately at each occurrence.
+
+\begin{theorem}
+If every root boundary fan has at most three triangles then
+\[
+           U\ \ge\ 1.95\,\tau k +4\alpha(r_0-k).
+\]
+Consequently, at an exceptional size, any strict improvement at $R$ on the Groemer value must have $k=0$ or a boundary fan with at least four triangles.
+\end{theorem}
+Indeed the comparison value is $2\sqrt3(n-1)+L+1$, with $L=\lceil\sqrt{12n-3}\rceil-3$. We have $b+r_0\ge L$ by the peel count of \cite[\S15]{P}. Both $4\alpha>1$ and $1.95\tau>2$, so $k\ge1$ under the stated fan condition gives a strictly larger value. The case $k=0$ is the earlier estimate. We assume $k>0$ below.
+
+\section{Radial sides}
+Write $M=\sum\min(l^2/4,c_l)\cot X_l$ for the sum on a triangle with side lengths $l$ and opposite angles $X_l$. The cap $c_l$ is normally $q$. At an internal edge the opposite cotangents sum to a nonnegative number, and the exposed opposite angles are acute. Thus the sum of these quantities over the triangles is at most $A_*$ if both occurrences of each edge receive the same cap. Write $Q$ for $M$ with all caps $q$.
+
+A triangle crossing the root boundary layer has exactly one or two internal vertices. In the first case call the angle at that internal vertex $J$. In the second case call the angle at the boundary vertex $I$. In both cases write $a$ for the opposite side and $x,y$ for the two incident sides. The latter are radial, joining an internal to a boundary vertex. Set
+\[
+       c=1.95,\qquad p(x)=0.57\min(x-2,0.63),\qquad H=p(x)+p(y).
+\]
+In particular $p(x)\le0.3591$. The point of this choice is that each triangle of the second type can take $H$ from triangles of the first type.
+
+\begin{lemma}
+For a root triangle of the first type with exposed edge $a$,
+\[
+               Q-\sqrt3+R(a-2)\ge c(J-\tau)+H .
+\]
+If the edge is a chord the same conclusion holds upon replacing $R(a-2)$ by $2$.
+\end{lemma}
+\begin{proof}
+For a chord, the assertion for $J\le\pi/2$ follows from $Q\ge\sqrt3$ and $c\pi/6+0.7182<2$. At $J=\pi/2+t$, $t>0$, the cap on the longest side is active. The two remaining cotangents sum to at least $2\tan(J/2)$, giving $Q\ge2\sec t+\beta\tan t\ge 2+t^2+\beta t$. Now use
+\[
+          \alpha+2-c\pi/6-(c-\beta)^2/4>0.7182 .
+\]
+The comparison follows already from $\alpha>0.267$, $\beta>0.51$ and $\pi<22/7$.
+
+For an exposed edge put $s=H/0.57$. By the cosine law,
+\[
+ a\ge2\sqrt{xy}\sin(J/2),\qquad \sqrt{xy}\ge2+0.46s .
+\]
+The second bound follows by applying the chord $\sqrt{1+t/2}\ge1+0.23t$ on $0\le t\le0.63$ to the two truncated increments and multiplying.
+
+If $J\ge\tau$, the sine chord up to $\pi/2$ gives $4\sin(J/2)-2\ge1.58(J-\tau)$. Thus $a-2\ge1.58(J-\tau)+0.46s$. Since $1.58R>c$ and $0.46R>0.57$, the conclusion follows.
+
+If $J=\tau-d<\tau$, then $Q-\sqrt3\ge2\beta d$ by \cite[\S14]{P}. For $d\ge0.25$ we have $(c+2\beta)d>0.7182$. Otherwise
+\[
+  2\sin(J/2)=\cos(d/2)-\sqrt3\sin(d/2)
+   \ge1-d^2/8-\sqrt3d/2\ge1-0.90d .
+\]
+Therefore $a-2\ge0.46s-2.63(0.90)d$. Use $R(a-2)\ge1.25(a-2)$ and $1.25(2.63)(0.90)<c+2\beta$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}
+For the second type with $I\le\tau$, the cap on $a$ may be $q$ or 2, and the other caps are $q$. Write $u=\min(a^2/4,2)$ for cap 2 and $u=1$ for cap $q$. Then
+\[
+              M-\sqrt3+H\ge c(\tau-I)+(u-1)/\sqrt3 .
+\]
+\end{lemma}
+\begin{proof}
+Put $d=\tau-I$, $X\ge Y$ for the other two angles. The shared estimate of \cite[\S15, (1)]{P} gives the assertion with $2\beta$ in place of $c$ and without $H$ for cap 2. For cap $q$ the corresponding bound without a last term is the smallest-angle estimate of \cite[\S14]{P}.
+If both radial sides are at most $2.63$, the side $a$ opposite $I$ is also at most $2.63$ by the cosine law. The short-side estimate of \cite[\S13]{P} gives
+\[
+              d\le(\psi(x)+\psi(y))/2,\qquad
+              \psi(l)=2\arcsin(l/4)-\tau .
+\]
+Since $\psi(2)=0$ and $\psi'(l)=2/\sqrt{16-l^2}<0.67$ here, we have $H\ge(c-2\beta)d$. This proves the estimate in this case.
+
+Otherwise $H\ge0.3591$. If $I\ge0.67$ then $(c-2\beta)d<0.93(22/21-0.67)<0.3591$, so we are done. Assume $I<0.67$. Replace the coefficient opposite $I$ by one. This sets aside at least $(u-1)/\sqrt3$, since $\cot I\ge1/\sqrt3$. Denote the remaining sum by $N$. We claim
+\[
+        N\ge \min\{2q\tan(I/2)+\cot I,\ 
+                            q\cot(\pi-2I)+2\cot I\}.
+\]
+If $I$ is smallest, reduce the scale until $a=2$. This cannot raise $N$, since only the longest side can have negative cotangent and in that case it remains capped. If both other sides reach the cap, take the first bound. If just one does, the comparison with base angles $I$ in \cite[\S14]{P} gives the second. Neither reaching the cap is impossible, since then $\sin^2 I\ge 3/(4q)>1/2$.
+
+If instead $Y<I$, then $X=\pi-I-Y>\pi/2$, so
+\[
+             N\ge \cot I+q\cot(\pi-I-Y)+\cot Y .
+\]
+The last two terms decrease as $Y$ increases to $I$. Indeed $\sin(I+Y)/\sin Y\ge2\cos I>\sqrt q$ in this interval. Take $Y=I$ to prove the claim.
+
+For the first bound, $N+c I\ge 1/I+(q-1/2+c)I\ge 2\sqrt{q-1/2+c}>\sqrt3+c\tau-0.3591$. The inequalities use $\tan(I/2)\ge I/2$, $\cot I\ge1/I-I/2$, $q>1.48$, $\sqrt3<1.733$ and $\pi<22/7$. For the second write $t=\pi/2-2I>0$. The bound is $2\sec t+\beta\tan t\ge2+t^2+\beta t$, so
+\[
+      N-\sqrt3-cd\ge\alpha-c\pi/12-(c/2-\beta)^2/4>-0.3591 .
+\]
+This finishes the proof.
+\end{proof}
+
+\section{Combining levels}
+On every node strictly below the root use the charges of \cite[\S15]{P}. In particular if a positive marked angle $J'=\tau+w$ of a child faces the boundary of the child on a nonchord side $a$, its opposite triangle is of type $I$ at the root. Give this shared side cap 2, all radial sides cap $q$, and do not raise the cap for any root $J$.
+
+If $I>\tau$, the two-layer estimate of \cite[\S15]{P} already supplies $2\beta w$, and $c(\tau-I)-H<0$. If $I\le\tau$, Lemma 2 sets aside $(u-1)/\sqrt3$ toward this child. For $J'\le\pi/2$ the child contributes at least $\beta w$ and $u-1\ge\sqrt3 w$. For $J'=\pi/2+t>\pi/2$ it contributes at least $\alpha+t^2$ and $u=2$, so
+\[
+           \alpha+t^2+1/\sqrt3>2\beta w
+\]
+by $1/\sqrt3>\alpha+\beta^2$. For an unpaired $I$ just apply Lemma 2 or nonnegativity. In every case the original child payments remain available.
+
+\section{Why the charges fit}
+Two consecutive triangles of type $I$ sharing a radial side would occur at a common boundary tip. The first and last triangles of that fan each have an edge on the exterior walk, whereas an $I$ triangle has none. This would require at least four triangles. Thus each radial side used by an $I$ triangle has a $J$ triangle on the other side. The $p$ contributions of Lemma 1 suffice to pay all the subtractions of Lemma 2.
+
+A chord cannot have $J$ triangles on both sides. At either endpoint those two triangles would have to be strictly inside the same fan, since all four of their other sides are radial and hence off the exterior walk. This again requires four triangles. Thus the replacement charge of 2 is used at most once per chord. All other unused charges are nonnegative.
+
+The signed deviations $J-\tau$ and $\tau-I$ sum to $K\tau$ at the root by adding deviations at the internal vertices. Triangles with three internal vertices contribute zero. Adding both lemmas and the deeper payments gives
+\[
+ U\ge c\tau K-2h+4\alpha(r_0-k)\ge c\tau k+4\alpha(r_0-k)
+\]
+since $c\tau>2$. This proves the theorem.
+
+\section{Limit}
+With four triangles at a boundary vertex one radial side can be required by two $I$ triangles. Also the radial argument uses the exposed perimeter of the root. It cannot simply be applied to the first charged layer deeper in the complex.
+
+\begin{thebibliography}{3}\small
+\bibitem{S} A. Sch\"urmann. \href{https://doi.org/10.1007/s00454-002-0747-6}{On extremal finite packings}, 2002. Problem 1.
+\bibitem{B} K. B\"or\"oczky Jr. and I. Z. Ruzsa. \href{https://doi.org/10.1007/s00454-006-1277-4}{Note on an inequality of Wegner}, 2007.
+\bibitem{P} \emph{Minimum hulls of equal disks via angular defect}, companion draft, 15 December 2026. Sections 13--19.
+\end{thebibliography}
+\end{document}

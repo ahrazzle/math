@@ -1,0 +1,31 @@
+{
+  "six_runs": 33825,
+  "square_hits": [
+    48,
+    0,
+    48
+  ],
+  "seven_b_faces_contacts": [
+    [
+      6,
+      6,
+      12
+    ],
+    [
+      7,
+      5,
+      11
+    ]
+  ],
+  "near": {
+    "packings": 195,
+    "exceptional_packings": 30,
+    "pairs": 351225
+  },
+  "affine_chords": 74115,
+  "polygon_gap": {
+    "inputs": 8676,
+    "optimal": 80,
+    "at_gap": 2
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "knots": 28,
+  "derivatives": 27,
+  "smallest_slope_bound": "7414053/200000000",
+  "false_variants": 3,
+  "marked_margin_above": "0.0016"
+}

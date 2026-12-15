@@ -1,0 +1,178 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Two bounds for leaves of polyiamonds},pdfauthor={Shishir Pai}}
+% Colours used only inside figures.
+\definecolor{navy}{HTML}{173955}
+\definecolor{jade}{HTML}{00796D}
+\definecolor{clay}{HTML}{B54827}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sq}{[0,1]^2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{Two bounds for leaves of polyiamonds}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the leaf inequality and apex sharpness asked for by Kurz on page 109 of \cite{kurz}. The first proof uses a smallest counterexample and a separate estimate on multiplicities. The second uses a unit edge that remains on a supporting line after all but one leaf of a given type have been deleted. Both arguments allow an arbitrary spanning tree of the cell graph.
+\end{abstract}
+
+\section{Statements}
+Work in the triangular lattice with unit basis vectors making an angle of $60^\circ$. The up cell with base point $v\in\Z^2$ is $v+\Delta$, where $\Delta=\conv\{(0,0),(1,0),(0,1)\}$. The down cell is $v+(1,1)-\Delta$. Measure area in cells.
+
+Take a whole-edge-connected set $S$ of $n\ge2$ cells and a spanning tree $T$ of its adjacency graph. Write $n_U,n_D$ for the numbers of up and down cells, $\nu$ for the number of leaves of $T$, and $a_1,a_2,a_3$ for its edge counts according as the shared side is horizontal, vertical or parallel to $(-1,1)$. The type of a leaf is its orientation and the class of its unique tree edge. Write $\A$ for the area of the convex hull of the cells, and
+\[
+ \Psi=n+a_1a_2+a_2a_3+a_3a_1-\frac{(n-1)^2-1+(n_U-n_D)^2}{4},
+ \qquad D=\Psi-\A .
+\]
+Both $\Psi$ and $\A$ are integers by parity and the lattice area formula.
+
+\begin{theorem}\label{leaf}
+For every pair $(S,T)$ one has $D\ge\max(0,\nu-6)$.
+\end{theorem}
+
+\begin{theorem}\label{sharp}
+If the type of a leaf $p$ occurs at most twice, then its slack in the apex lemma of Kurz is at most $D$. In particular, in every equality pair $(D=0)$ the apex lemma is sharp at every leaf, including one whose neighbor has degree three with two other nonleaf neighbors.
+\end{theorem}
+
+The restriction in Theorem \ref{sharp} matters away from equality. In the eight-cell example of \cite[p.~109, item (e)]{kurz}, the specified leaf has multiplicity three and slack two while $D=1$. We reproduce it in Section 5.
+
+\paragraph{Status.} AI-generated research draft awaiting independent review. The induction on numerical data is checked in Lean. The geometric inputs are stated explicitly and require separate review.
+
+\section{The leaf inequality}
+Let $M_f$ denote the maximum of a linear functional $f$ on the figure. Put $\sigma=x+y$,
+\[
+ (\phi_{U,1},\phi_{U,2},\phi_{U,3})=(y,x,-\sigma),\quad
+ \phi_{D,i}=-\phi_{U,i},\quad
+ w_i=M_{\phi_{U,i}}+M_{\phi_{D,i}} .
+\]
+For $c\in\{U,D\}$ let $\bar c$ denote the other orientation and define
+\[
+ A_c=\sum_i M_{\phi_{\bar c,i}},\quad \mu_{c,i}=A_c-w_i,\quad
+ d_c=n_{\bar c}+1-A_c,\quad b_i=a_i+1-w_i.
+\]
+Deleting a leaf $p$ of type $(c,i)$ yields a smaller pair denoted by a prime. Put $\delta_p=M_{\phi_{c,i}}-M'_{\phi_{c,i}}$ and $s_p=\mu'_{c,i}-(\A-\A')$. We use the following results of \cite[Part II, \S II.8, pp.~77--85]{kurz}.
+\begin{itemize}
+\item Lemmas P2, P3, I, II and Corollary III give $s_p\ge0$, $\delta_p\in\{0,1\}$, $b_i\ge0$, $\sum b_i=d_U+d_D$ and
+\[
+ D-D'=s_p+1+n_{\bar c}-a_i-\mu'_{c,i}
+      =s_p+d_c-b_i+1-\delta_p .
+\]
+\item If $m_{c,i}$ counts leaves of type $(c,i)$, Proposition L5 gives, separately for each $c$,
+\begin{equation}\label{L5}
+ D\ \ge\ \sum_{i=1}^3 f(m_{c,i}),\qquad
+ f(m)=\tfrac12(m-1)_+(m-2)_+ .
+\end{equation}
+\end{itemize}
+
+\begin{proof}[Proof of Theorem \ref{leaf}]
+A smallest counterexample has $\nu\ge7$ by \eqref{L5}. For every leaf, $\nu'\ge\nu-1$, hence $D'\ge\nu-7\ge D$ by minimality and integrality. Thus
+\[
+                    b_i\ge d_c+1-\delta_p .
+\]
+If a type occurs twice or more, choose its leaf with lowest apex in $\phi_{c,i}$. Another such apex remains, so $\delta_p=0$. Consequently $b_i\ge d_c+1$. No leaf of the other color can then have a different class $j$, since $b_j\ge d_{\bar c}$ would give $b_i+b_j>\sum b_k$.
+
+For a single color, \eqref{L5} and $f(m)\ge m-2$ give the result. Otherwise choose a repeated type, of multiplicity $m$. All $h$ leaves of the other color are in its class. If $h=1$, neither other class of the first color can repeat, so $\nu\le m+3\le D+5$. If $h\ge2$, applying the exclusion in reverse gives $\nu=m+h$. Since $f(t)\ge 2t-5$ for every nonnegative integer $t$, we get $2D\ge 2m+2h-10$. Again $\nu\le D+5$, a contradiction.
+\end{proof}
+
+\section{An extra unit in the corner estimate}
+By point reflection take the selected leaf to be down. Let $K$ be the hull of the base points of all up cells, and $B_0=K+\Delta$ the hull of the up cells. By Lemma 8.3 and the proof of Proposition L5 in \cite{kurz}, the hull of $S$ is the hull of $B_0$ and the apexes of the down leaves of $T$. Indeed a down cell having two neighbors in the tree has every vertex on their cells.
+
+Put $R_i=\mu_{D,i}(B_0)$ and write $m_i=m_{D,i}$. The intermediate estimate of Lemma 8.5, before using any bound on $K$, is
+\begin{equation}\label{middle}
+ \A\le W:=\A(B_0)+\sum_{i=1}^3 g(m_i,R_i)\le\Psi,
+ \quad g(m,R)=
+ \begin{cases}0&m=0,\\ R&m=1,\\ 2R-1&m\ge2.\end{cases}
+\end{equation}
+Indeed $R_i=\mu_{D,i}(K)+1$. The proof of Lemma 8.5 first adds the apexes of all types of multiplicity at least two, bounding the aggregate increase by the sum of their $2R_i-1$ terms via the containing rhombi. It then adds singleton apexes in any order. To see the second inequality in \eqref{middle}, expand $\A(B_0)$ by Lemma 8.3 and apply Lemmas 8.6 and 8.8 to the \emph{combined} expression as in Proposition L5. Bounding each $R_i$ separately by the sum on individual pieces would need an additional argument and is unnecessary here.
+
+\begin{lemma}\label{saving}
+Suppose $m_i=1$ and its apex does not raise $M_{\phi_{D,i}}$ above the value on $B_0$. Then $\A\le W-1$.
+\end{lemma}
+\begin{proof}
+By a rotation take $i=3$, so $\phi_{D,i}=\sigma$. Add that apex $q$ last. Immediately before this step the polygon $B$ contains $B_0$. Each down apex raises at most the one support value belonging to its type among the six functionals. Thus $M_x,M_y,M_\sigma$ on $B$ have their values on $B_0$. In particular $\mu_{D,3}(B)=R_3$. The supporting face of $B$ at maximum $\sigma$ contains a translate of the full unit edge of $\Delta$ with that normal, by taking a maximizing point of $K$. This face stays on the supporting line when $q$ is added.
+
+In the proof of Lemma 8.4 of \cite{kurz}, an edge on the upper right boundary with counterclockwise vector $(-a,b)$, $a,b>0$, contributes at most $\min(a,b)$ to the increase. These upper estimates sum to $M_x+M_y-M_\sigma$. On the face just identified the vector is $(-a,a)$ with $a\ge1$, but its contribution is zero since $q$ lies on the inner side or on the line itself. Hence at least one unit is saved.
+\end{proof}
+
+\section{Sharpness for every leaf of an equality pair}
+\begin{proof}[Proof of Theorem \ref{sharp}]
+Use the previous section with $p$ down of class $i$, and $m=m_i\in\{1,2\}$. Deleting $p$ keeps $B_0$ fixed and decreases just one down multiplicity by one. Indeed a newly created leaf has the opposite color. If a single up cell remains, use $W'=\A'=1$. Therefore
+\[
+                    W-W'=R_i-(m-1).
+\]
+Let $z=M'_{\phi_{D,i}}-M_{\phi_{D,i}}(B_0)$. It is zero or one. The other two classes of down apexes do not change this maximum, and none of the down apexes changes any support in $A_D$. Thus $\mu'_{D,i}=R_i-z$.
+
+If $m=1$ or $z=1$, \eqref{middle} gives $\A'+\mu'_{D,i}\le W$. In the remaining case, $m=2$ and $z=0$, there is exactly one down leaf of this class after deletion and its apex does not raise the relevant support. Lemma \ref{saving} on the smaller pair yields $\A'\le W'-1$, so again $\A'+\mu'_{D,i}\le W$. We have proved
+\[
+               0\le s_p=\A'+\mu'_{D,i}-\A\le W-\A\le D.
+\]
+Finally if $D=0$, \eqref{L5} implies that no multiplicity exceeds two. This proves the assertion for every leaf.
+\end{proof}
+
+\paragraph{A sharp example for Theorem \ref{leaf}.}
+Take all four up cells with base points $(0,0),(1,0),(2,0),(0,1)$, together with all their down neighbors. There are nine distinct down cells. The cell graph is connected with twelve edges and hence is a tree. Its seven leaves are down. Each class occurs four times. Thus $\Psi=19$. The outer vertices of the hull in cyclic order are
+\[
+  (-1,1),\ (1,-1),\ (3,-1),\ (3,1),\ (1,2),\ (-1,2).
+\]
+The determinant sum gives $\A=18$. Hence $D=1=\nu-6$. Figure~\ref{fig:sharp} shows the cells.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x={(1.03cm,0cm)},y={(.515cm,.892cm)}]
+\foreach \x/\y in {0/0,1/0,2/0,0/1}{
+\draw[fill=navy!80,draw=white,line width=.9pt] (\x,\y)--++(1,0)--++(-1,1)--cycle;}
+\foreach \x/\y in {-1/0,-1/1,0/-1,0/0,0/1,1/-1,1/0,2/-1,2/0}{
+\draw[fill=jade!45,draw=white,line width=.9pt] (\x+1,\y)--++(0,1)--++(-1,0)--cycle;}
+\draw[clay,dashed,thick] (-1,1)--(1,-1)--(3,-1)--(3,1)--(1,2)--(-1,2)--cycle;
+\end{tikzpicture}
+\caption{Four up cells in blue, nine down cells in green. The dashed line bounds the hull.}\label{fig:sharp}
+\end{figure}
+
+\section{Checks and scope}
+\paragraph{A necessary qualification.}
+In the coordinate convention of Section 1, take the cells of \cite[p.~109]{kurz}
+\[
+ \begin{array}{c|l}
+ U &(0,1),\ (0,2),\ (1,0),\ (1,1),\ (1,2)\\
+ D &(0,0),\ (0,1),\ (0,2).
+ \end{array}
+\]
+Use the whole adjacency tree. The up cell at $(1,1)$ is one of three leaves of type $(U,2)$. Its apex lies on the segment joining the other two apexes, so deleting it leaves the hull unchanged. The value of $\mu'_{U,2}$ is two, so $s_p=2$ while $D=1$. Thus the restriction on the type in Theorem \ref{sharp} cannot simply be dropped.
+
+\paragraph{Exact tests.}
+Run \texttt{python3 -B checks/enumerate.py}. We generated every pair of a connected figure and a spanning tree through size ten, starting at size two, up to translation only. At each step attach a fresh cell and choose a single tree edge to an older cell. Any further adjacencies are allowed. The key records positions, orientations and all incident tree classes. Deleting a tree leaf proves completeness.
+
+A second test handles all pairs with $\nu\ge7$ through size fourteen. Removing every leaf simultaneously leaves a connected tree on $j=n-\nu\le7$ internal cells, with at most $j+2$ free sides. Thus $j\ge5$. Generate each such tree as above and try all sets of available sides for reattachment. Require distinct new cells and reject any former internal cell that ends as a leaf.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrr@{}}\toprule
+Range & Pairs & With extra adjacencies & Leaves examined\\\midrule
+$2\le n\le10$ &10,786 &3,363 &36,336\\
+$\nu\ge7,\ n\le14$ &6,453 &5,283 &45,234\\\bottomrule
+\end{tabular}
+\caption{Counts from the exact tests.}\label{tab:tests}
+\end{table}
+The checks include the multiplicity restriction, the singleton saving on the smaller pair and the counterexample above. Twelve pairs in the second row have $D=\nu-6$. The proofs are independent of the computations.
+
+\paragraph{Lean.}
+The file \texttt{PolyiamondLeaves.lean} proves the induction for any family with the stated deletion inequality, two-direction budget and multiplicity estimate. It also checks the final numerical implications for apex slack. Identifying the hypotheses with the geometry, including the one-unit saving, remains a paper argument.
+
+\begin{thebibliography}{9}
+\bibitem{kurz} S. Kurz, \emph{Polyominoes with maximum convex hull. A diploma thesis and beyond}, \href{https://arxiv.org/abs/2612.18485v1}{arXiv:2612.18485v1}, 2026. See \href{https://arxiv.org/pdf/2612.18485v1}{Part II, \S II.8, pp.~73--85 and 109}, and the numerical evidence in \S II.13, p.~128.
+\end{thebibliography}
+\end{document}

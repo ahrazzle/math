@@ -1,0 +1,9 @@
+{
+  "knots": 28,
+  "derivatives": 51,
+  "smallest_slope_bound": "7414053/200000000",
+  "failed_variants": 4,
+  "trim_budget_below": "0.9356",
+  "marked_margin_above": "0.00039",
+  "short_walk_gap": "0.0015"
+}

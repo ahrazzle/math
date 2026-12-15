@@ -1,0 +1,243 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Filling the upper volume spectrum of polycubes},pdfauthor={Shishir Pai}}
+% Colours used only inside the figure.
+\definecolor{navy}{HTML}{173955}
+\definecolor{jade}{HTML}{00796D}
+\definecolor{clay}{HTML}{B54827}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{Filling the upper volume spectrum\\of polycubes}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $P$ be a union of $n$ unit lattice cubes connected by full faces. Two trees will let us subtract controlled amounts from the maximum product. One removes a single unit or two. The other removes almost an entire interval of residues modulo $B$ at once. Together with Kurz's lower range, this confines all possible gaps for $n\ge144$ to his explicit list of integers at most $67$. We leave the remaining assertions of Conjecture~3 open. The finite covering calculation is supplied with the source.
+\end{abstract}
+
+\section*{Introduction}
+Let $P$ be a union of $n$ unit lattice cubes connected by full faces. Write
+\[
+ m=6\bigl(\vol(\conv P)-n\bigr),\quad M(n)=\max_P m,\quad
+ U(n)=6(\ell+1)^2(n-8\ell-10)-6n,\quad \ell=\lfloor n/12\rfloor .
+\]
+Kurz's long-range theorem~\cite[\S II.6, pp.~64--66]{kurz}, stated for $n\ge230$ and extended to $n\ge144$ by his remark on p.~65 (part (iii) of its proof is computer-assisted), covers values up to $U(n)$ apart from a fixed finite list. His conjecture asks for every value up to $M(n)$ with a shorter list of exceptions, and singles out the range close to the maximum.
+
+\begin{theorem}\label{main}
+Every integer in each of the following intervals occurs.
+\begin{enumerate}
+\item For $n\ge9$, the interval $[M(n)-\lceil(n-1)/3\rceil-3,\ M(n)]$.
+\item For $n\ge144$, the interval $[U(n),M(n)]$.
+\end{enumerate}
+The second assertion uses a finite integer calculation for $144\le n\le511$.
+\end{theorem}
+
+The first interval contains the entire top range $M(n)-\rho(n)<m\le M(n)$ discussed on p.~65 of \cite{kurz}, since the middle entry of the comparison vector there is at most $\lceil(n-1)/3\rceil$. Together with Kurz's lower range, the second assertion confines all possible gaps for $n\ge144$ to his explicit list of integers at most $67$. We leave the remaining assertions of Conjecture~3 open.
+
+\paragraph{The useful shift.}
+Put $N=n+8$ and $T=m+9(n+2)$. For positive integers $a,b,c$ with $a+b+c=n-1$ write
+\[
+ A=a+3,\qquad B=b+3,\qquad C=c+3.
+\]
+By the maximum-volume theorem in \cite{kurz}, $M(n)+9(n+2)$ is the product $ABC$ for a balanced triple, meaning its entries differ by at most one. Two trees will let us subtract controlled amounts from this product. One removes a single unit or two. The other removes almost an entire interval of residues modulo $B$ at once.
+
+\paragraph{Verification.} The geometric proof has not been checked in Lean. The finite covering calculation is supplied with the source.
+
+\section{A cyclic tree for the first two gaps}
+If $Q$ is the convex hull of the lower corners, then $\conv P=Q+[0,1]^3$. Adding coordinate segments successively gives
+\begin{equation}\label{eq:box}
+ 6\vol(\conv P)=6\vol Q+3\sum_{i<j}2|\pi_{ij} Q|+6\sum_i w_i(Q)+6 .
+\end{equation}
+Here $\pi_{ij}$ is coordinate projection, $|\cdot|$ denotes area and $w_i$ denotes width. Indeed, addition of a unit segment increases volume by the perpendicular projection area, with the analogous width formula in the plane. For widths $a,b,c$ the values $6\vol Q=abc$ and $2|\pi_{ij}Q|=ab,bc,ca$ give $T=ABC$ by expansion.
+
+\begin{lemma}\label{cyc}
+Let $a=x+u$, $b=y+v$, $c=z+w$ with all six summands positive integers and $xyz\le uvw$. Then $T=ABC-xyz$ occurs.
+\end{lemma}
+\begin{proof}
+Take all lattice points on the three paths $OIF$, $OJG$, $OKH$, with $O$ the origin and
+\[
+\begin{array}{lll}
+ I=(x,0,0), &J=(0,y,0), &K=(0,0,z),\\
+ F=(x,-v,0), &G=(0,y,-w), &H=(-u,0,z).
+\end{array}
+\]
+The paths meet only at $O$ and have total length $a+b+c$. Their widths are $a,b,c$. In the $xy$ projection the quadrilateral $HJIF$ has doubled area $ab$, and the other projections follow cyclically.
+
+Here are details of the volume computation. First assume $xyz<uvw$. The eight triangular facets are $IJK$, the three cyclic images each of $IJG$ and $IFG$, and $FGH$. To verify support, Table~\ref{tab:dets} gives the signs and absolute values of the determinants $\det(V-U,W-U,L-U)$ for face $UVW$ and the four remaining points $L$, in the stated order.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}clcl@{}}
+\toprule
+Face & Other points & Sign & Absolute values\\
+\midrule
+$IJK$ & $O,F,G,H$ & $-$ & $xyz,\ vxz,\ wxy,\ uyz$\\
+$IJG$ & $O,K,F,H$ & $+$ & $wxy,\ wxy,\ vwx,\ wy(u+x)$\\
+$IFG$ & $O,J,K,H$ & $-$ & $vwx,\ vwx,\ vx(w+z),\ v(uw+wx+xz)$\\
+$FGH$ & $O,I,J,K$ & $+$ & $uvw-xyz,\ v(uw+wx+xz),$\\
+& & & $w(uv+uy+xy),\ u(vw+vz+yz)$\\
+\bottomrule
+\end{tabular}
+\caption{Signs and absolute values of the determinants for the four facet types.}
+\label{tab:dets}
+\end{table}
+
+Also $O$ lies in the hull of the six nonzero points. Indeed a linear functional positive on $I,J,K$ and $F,G,H$ would require $xyz>uvw$ by multiplying its last three inequalities. Six vertices give at most eight facets by Euler's formula. Coning the listed facets to the origin gives
+\[
+ 6\vol Q=xyz+(xyw+yz u+zxv)+(xvw+ywu+zuv)+(uvw-xyz)=abc-xyz.
+\]
+Continuity covers equality. Equation~\eqref{eq:box} proves the claim.
+\end{proof}
+
+\section{A staircase with an adjustable branch}
+\begin{lemma}\label{stairs}
+Let $a,c\ge2$, $b\ge1$. For integers
+\[
+ 0\le t\le b,\qquad 0\le k\le\left\lfloor\frac{(a-1)(c-1)}a\right\rfloor
+\]
+there is a polycube with $T=ABC-kB-t-3$.
+\end{lemma}
+\begin{proof}
+Use the $xz$-plane as base. Put $p=a-1$, $d=c-1$, and take $h=k$ for $k>0$ but $h=d$ for $k=0$. Take the lattice points of the following planar path in $(x,z)$ coordinates,
+\[
+ O=(0,0)\ \to\ I=(p,0)\ \to\ J=(p,h)\ \to\ F=(a,h)\ \to\ G=(a,d).
+\]
+Add the $y$-axis segment from $Y_-=(0,-t,0)$ to $Y_+=(0,s,0)$ with $s=b-t$, and the unit step from $Y_+$ to $E=(0,s,-1)$. These paths give $1+a+d+b+1=n$ distinct lower corners and a connected polycube.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.58cm,y=.53cm,line join=round,line cap=round,font=\small]
+\foreach \i/\h/\k in {0/2/2,9/4/0}{
+\begin{scope}[shift={(\i,0)}]
+\ifnum\k=0
+\fill[jade!12] (0,0)--(4,0)--(5,4)--(4,4)--cycle;
+\draw[jade,dashed] (0,0)--(4,4) (4,0)--(5,4);
+\else
+\fill[jade!12] (0,0)--(4,0)--(5,2)--(5,4)--cycle;
+\draw[jade,dashed] (0,0)--(5,4) (4,0)--(5,2);
+\fi
+\fill[clay!16] (0,-1)--(4,0)--(0,0)--cycle;
+\draw[clay,dashed] (0,-1)--(4,0);
+\draw[navy,very thick] (0,0)--(4,0)--(4,\h)--(5,\h)--(5,4);
+\draw[clay,very thick] (0,0)--(0,-1);
+\node[left] at (0,0) {$O$};
+\node[left] at (0,-1) {$E'$};
+\node[below] at (4,0) {$I$};
+\node[left] at (4,\h) {$J$};
+\node[right] at (5,\h) {$F$};
+\node[navy] at (2.5,-1.6) {$k=\k$};
+\end{scope}}
+\end{tikzpicture}
+\caption{Two base paths with $a=c=5$. The extra step projects to $OE'$.}
+\label{fig:stairs}
+\end{figure}
+
+Let $R$ be the base path's hull. Then $2|R|=ad-k$. For $k>0$, $J$ is on or below $OG$ by $ak\le pd$ and the hull is $OIFG$. For $k=0$ the hull is $OIFJ$. In either case the lower edges are $OI$ and $IF$. Adjoining $E'=(0,-1)$ increases doubled area by $p$, since $E'$ lies on or above the line of $IF$ by $ph\ge1$. Thus the $xz$ projection has doubled area $ac-k-1$. In $xy$ the triangle with base $Y_-Y_+$ and apex $(a,0)$ has doubled area $ab$. In $yz$ the polygon with successive vertices $(-t,0),(s,-1),(s,0),(0,d)$ has doubled area $bc$.
+
+Without $E$ the lower-corner hull consists of the two pyramids on $R$ with apices $Y_+,Y_-$, of combined sixfold volume $b(ad-k)$. We compute the increment from $E$ below.
+
+Suppose first that $s,t>0$. Write a counterclockwise edge of $R$ as a displacement $(\Delta x,\Delta z)$ and set $\nu=(\Delta z,-\Delta x)$. Its supporting line has equation $\nu\cdot(x,z)=L$ with $L\ge0$. The two adjacent pyramid faces lie in the planes
+\[
+ \nu\cdot(x,z)+(L/s)y=L,\qquad \nu\cdot(x,z)-(L/t)y=L .
+\]
+The tetrahedra from $E$ over the visible parts of these faces have sixfold volumes
+\[
+  \max(0,s\Delta x),\qquad \max(0,t\Delta x-bL)
+\]
+by taking the absolute determinant on each outward-facing triangle. This also works for a face through the $y$-axis split along the base edge. These tetrahedra cover the added volume with disjoint interiors.
+
+Only $OI$ and $IF$ have $\Delta x>0$. The first has $L=0$ and $\Delta x=p$, the second has $L=ph\ge1$ and $\Delta x=1$. The total increment is $sa+tp=ba-t$. The same expression holds at $s=0$ or $t=0$ by continuity. Hence $6\vol Q=abc-bk-t$. The projection loss in \eqref{eq:box} is $3(k+1)$, giving the claimed formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(1)]
+Choose balanced $a,b,c$ with $b$ largest. For $n\ge9$ all are at least two and two are at least three. Lemma~\ref{cyc} gives gaps one and two, taking the inner lengths all one, or taking just one of the lengths on a long axis equal to two. The product of the remaining lengths is at least two in the latter case. Lemma~\ref{stairs} with $k=0$ gives every gap from three to $b+3$. Gap zero is the maximum itself.
+\end{proof}
+
+\section{Intervals at fixed modulus}
+Fix $B\ge4$ and put
+\[
+ S=N-B-6=a+c,\qquad K=\lceil\sqrt{S-1}\rceil .
+\]
+We use only $3\le K\le\lfloor S/2\rfloor$. Define
+\[
+ L_B=B(K+2)(S-K+4),\quad
+ H_B=B(\lfloor S/2\rfloor+3)(\lceil S/2\rceil+3).
+\]
+\begin{lemma}\label{band}
+Every $T\in[L_B,H_B]$ occurs except possibly when $T\equiv-1,-2\pmod B$. If $B\ge6$, the values $H_B-1,H_B-2$ also occur.
+\end{lemma}
+\begin{proof}
+Vary $a$ down from $\lfloor S/2\rfloor$ to $K$, with $c=S-a$. A step to $a-1$ reduces the product $AC$ by $c-a+1$. Since $a^2\ge S-1$, we have $(a-1)(c-1)/a\ge c-a$. Thus Lemma~\ref{stairs} supplies all $k=0,\ldots,c-a$ and all subtractions $t+3=3,\ldots,B$ in each block. This reaches the next product, including at the last step $a=K$, where that product is $L_B$. Each starting product itself is attained by the three positive coordinate arms from the origin. Lemma~\ref{cyc} at the balanced split of $S$ gives the last assertion.
+\end{proof}
+
+\section{No gaps above the previous lower range}
+We prove Theorem~\ref{main}(2). First suppose $n\ge512$. Write $N=3q+r$ with $r\in\{-1,0,1\}$ and set $P_*=q^2(q+r)=M(n)+9(n+2)$. We use $B$ between $q-7$ and $q+1$. Here $q\ge173$ and $S$ is large enough that $3\le K\le\lfloor S/2\rfloor$.
+
+\paragraph{Lower endpoints.}
+For these moduli $B\le0.35n$, $S\le 2n/3+8\le0.69n$, $K+2\le\sqrt S+3\le0.97\sqrt n$, and $S-K+4\le0.70n$. Consequently
+\[
+ L_B\le0.24n^{5/2}<0.013n^3
+ \le 6(\ell+1)^2(n-8\ell-10)\le U(n)+9(n+2).
+\]
+The penultimate inequality follows from $\ell+1\ge n/12$ and $n-8\ell-10\ge n/3-10$.
+
+\paragraph{Four even moduli.}
+For $B=q-j$, $0\le j\le7$,
+\[
+ H_B=(q-j)\left(q^2+(r+j)q+\lfloor(r+j)^2/4\rfloor\right)\ge P_*-56q.
+\]
+Take the four even numbers in $[q-7,q]$. Their least common multiple is at least $(q-7)^4/48>P_*+2$. Indeed, for four consecutive positive integers their product divides six times their least common multiple. To see this, remove the largest valuation for each prime from the product. Only one residual factor of two and one of three are possible. Doubling the four integers gives the factor $48$. The displayed strict bound follows already from $q-7\ge0.95q$ and $q\ge173$.
+
+For $U(n)+9(n+2)\le T\le P_*-56q$ all four intervals contain $T$. If all four moduli missed $T$, each would divide $T+1$ or $T+2$. All are even, so they would divide the same one. This contradicts the bound on their least common multiple.
+
+\paragraph{The last $56q$ values.}
+Use $B=q$, for which $H_q=P_*$. By Lemma~\ref{band} we need only consider
+\[
+ P_*-T=iq+e,\qquad 1\le i\le56,\quad e\in\{1,2\}.
+\]
+We switch to $q-1$ or $q+1$. Table~\ref{tab:alt} gives the remaining arithmetic. All lower endpoints have already been checked.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$r$ & First alternative $B$ & $P_*-H_B$ & $H_B-T\bmod B$\\
+\midrule
+$-1$ & $q-1$ & $0$ & $i+e$\\
+$0$  & $q-1$ & $q$ & $i-1+e$\\
+$1$  & $q+1$ & $0$ & $e-i$\\
+\bottomrule
+\end{tabular}
+\caption{Alternative moduli for the last $56q$ values.}
+\label{tab:alt}
+\end{table}
+
+Since $q\ge173$, the only possible exceptional residues in this table are literal values one and two. For $r=-1$ the only case is $(i,e)=(1,1)$. Switch to $q+1$, whose upper endpoint is $P_*-(q-1)$, and subtract two using Lemma~\ref{band}. For $r=0$ the cases $i=1$ follow by subtracting $e$ from $H_{q-1}$. For $(i,e)=(2,1)$ switch to $q+1$, whose endpoint is $P_*-q$. The required subtraction is $q+1$, divisible by the modulus. For $r=1$ the only case is $(i,e)=(1,2)$. Here $H_{q-1}=P_*-(q+1)$ and the subtraction is one. This completes the infinite part of the proof.
+
+\paragraph{Finite calculation.}
+For $144\le n\le511$, the accompanying Python program \texttt{checks/cover.py} implements the following exhaustive test using only integer arithmetic.
+\begin{enumerate}
+\item Compute all valid bands for $6\le B<n-4$ with $3\le K\le\lfloor S/2\rfloor$. Partition the integer target interval at $L_B$ and $H_B+1$ for each band.
+\item On each half-open interval $[l,u)$ take the bands containing the entire interval. If the least common multiple of the even active moduli exceeds $u+1$, the parity argument above covers the interval.
+\item Otherwise take the first active modulus $B$. Loop over $T\in[l,u)$ in the two residue classes $-1,-2$ modulo $B$. For each such $T$ check that some active modulus $D$ satisfies
+\[
+ (-T)\bmod D\notin\{1,2\}\quad\text{or}\quad H_D-T\in\{1,2\}.
+\]
+\end{enumerate}
+There were $89\,214$ intervals and $8\,211$ individual residual tests, with no failures. The intervals represent $436\,986\,638$ integer pairs $(n,m)$. This completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{kurz} S. Kurz, \emph{Polyominoes with maximum convex hull. A diploma thesis and beyond}, Part II, December 2026. \href{https://arxiv.org/abs/2612.18485v1}{arXiv:2612.18485v1} [math.CO].
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,267 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz}
+\usetikzlibrary{calc}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A finite formula for optimal lattice packings of disks},pdfauthor={Shishir Pai}}
+% Colours used only inside the figure.
+\definecolor{navy}{HTML}{173955}
+\definecolor{jade}{HTML}{00796D}
+\definecolor{clay}{HTML}{AE4927}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{\textbf{A finite formula for optimal lattice packings of disks}\\[4pt]
+{\large Six corner cuts and a sharp change of edge directions}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed. Supplement VI to the project on minimum hulls of equal disks.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take $n$ distinct centers in a translate of a planar lattice whose shortest nonzero vector has length at least two. For their hull $C$, minimize $H_\rho=A(C)+\rho P(C)$. This is the lattice restriction of Sch\"urmann's Problem 1. The numbers $B_0=3.23205\ldots$ and $G=10.03511\ldots$ occur already in earlier work. The main result here is an exact optimization rule in the intervening range. In the open interval every minimizer lies on a triangular lattice of spacing two and has only primitive hull steps of lengths $2$ and $2\sqrt3$. At $G$ steps of length $2\sqrt7$ can tie. For every $\rho>G$, already at $n=120$ a packing with such a step beats \emph{every} triangular lattice packing using only the first two lengths.
+\end{abstract}
+
+Let $n\ge3$. Take $n$ distinct centers in a translate of a planar lattice whose shortest nonzero vector has length at least two. For their hull $C$, minimize
+\[
+             H_\rho=A(C)+\rho P(C),\qquad P(\text{segment})=2\,\text{length}.
+\]
+Adding $\pi\rho^2$ gives the area of $C+\rho B$ for the closed unit disk $B$. This is the lattice restriction of Sch\"urmann's Problem 1 \cite{S}. The condition on the entire lattice matters. Set
+\[
+ B_0=\tfrac32+\sqrt3,\quad G=\frac{\sqrt3}{2(1+\sqrt3-\sqrt7)},\quad
+ a=2\rho-\sqrt3,\quad \delta=(4-2\sqrt3)\rho-\sqrt3 .
+\]
+The numbers $B_0=3.23205\ldots$ and $G=10.03511\ldots$ occur already in \cite{A,S}. The main result here is an exact optimization rule in the intervening range.
+
+\paragraph{The integers.}
+Write $L=\lceil\sqrt{12n-3}\rceil-3$, $D_k=(k+3)^2+3-12n$. For $r=6t+u$, $0\le u<6$, set
+\[
+ T(r)=(t+1)(3t+u),\qquad r_k=\max\{r\in\mathbb Z_{\ge0}:12T(r)\le D_k\}
+ \quad(k\ge L).
+\]
+\begin{theorem}\label{formula}
+For $B_0\le\rho\le G$ the lattice minimum of $H_\rho$ equals
+\[
+ 2\sqrt3(n-1)+
+        \min_{L\le k\le2L,\ 5(k-L)\le r_k-r_L}\{ak-\delta r_k\}.
+\]
+Every value inside this minimum is attained after adding the common term. In the open interval every minimizer lies on a triangular lattice of spacing two and has only primitive hull steps of lengths $2$ and $2\sqrt3$.
+\end{theorem}
+\noindent
+At $G$ steps of length $2\sqrt7$ can tie. For every $\rho>G$, already at $n=120$ a packing with such a step beats \emph{every} triangular lattice packing using only the first two lengths. This proves sharpness for this restricted class. The unrestricted problem is separate.
+
+\section{Reduction to the triangular lattice}
+This reduction is known \cite{A,S}. We include it to make the domain explicit. Choose a shortest vector $e$ of the lattice. It is primitive and can be completed to a basis $e,f$. Shear the choice of basis by adding a multiple of $e$ to $f$ so that $|\langle e,f\rangle|\le |e|^2/2$. Scale to $|e|=2$ and then decrease the perpendicular component of $f$ until $|f|=2$. Neither operation increases any length or area. The new basis gives a packing lattice since, with $s=\langle e,f\rangle/4\in[-1/2,1/2]$,
+\[
+           |ie+jf|^2/4=i^2+2sij+j^2\ge i^2-|ij|+j^2\ge1
+\]
+for nonzero integer pairs. For a noncollinear set either genuine contraction strictly decreases area.
+
+Keeping the integer coordinates fixed, the area is a positive constant times $\sqrt{1-s^2}$ and the perimeter a sum of square roots of nonnegative affine functions of $s$. Thus $H_\rho$ is strictly concave for a noncollinear set. A minimum requires $s=\pm1/2$. These are the triangular lattices of spacing two. A chain costs at least $4\rho(n-1)$. It is strictly worse for $\rho>\sqrt3/2$, since a Groemer candidate from \cite{BR} has step count less than $2(n-1)$ for $n\ge3$. For this last comparison $L+1<2n-2$ for $n\ge4$, and three points use a triangle.
+
+\paragraph{Primitive steps.}
+Use basis directions separated by $60^\circ$. Split the hull sides at all intermediate lattice sites. The resulting primitive steps have coordinates $(u,v)$ in a sector of two consecutive lattice unit directions, interchanged if necessary to have $u\ge v\ge0$. Here a unit direction has Euclidean length two. Thus
+\[
+       \gcd(u,v)=1,\quad d=u+v,\quad \ell=\sqrt{u^2+uv+v^2}.
+\]
+A step has Euclidean length $2\ell$. The two basic types are axial $(1,0)$ and diagonal $(1,1)$. Let $b$ count primitive steps, $m$ count all lattice sites of $C$, including its boundary. Pick's theorem, in fundamental area $2\sqrt3$, gives $A(C)=\sqrt3(2m-2-b)$.
+
+\section{How much a primitive edge costs}
+Put $k=\sum d$ and $r=\sum v$ over the primitive steps. Replacing $(u,v)$ by $u-v$ axial steps and $v$ diagonals would give half-length $u-v+\sqrt3 v$. Keep track of the difference
+\[
+   e(u,v)=u-v+\sqrt3 v-\ell,\qquad
+   J_\rho(u,v)=\sqrt3(u-1)-2\rho e(u,v).
+\]
+By direct substitution in Pick's formula,
+\begin{equation}\label{cost}
+ H_\rho=2\sqrt3(n-1)+ak-\delta r+
+                2\sqrt3(m-n)+\sum J_\rho(u,v).
+\end{equation}
+
+\begin{lemma}\label{edge}
+For $0<\rho\le G$, $J_\rho\ge0$. The zeros are axial and diagonal steps, and also $(2,1)$ when $\rho=G$.
+\end{lemma}
+\begin{proof}
+Put $g=1+\sqrt3-\sqrt7>0.086$. For $u=1$ the result is immediate. For $u=2$ primitivity forces $v=1$ and $e=g$. For $u\ge3$, the tangent inequality
+\[
+           2\sqrt7\,\ell\ge 5u+4v
+\]
+follows by squaring, with difference $3(u-2v)^2$. Hence
+\[
+ e\le\left(1-\frac5{2\sqrt7}\right)u+
+       \left(\sqrt3-1-\frac2{\sqrt7}\right)v
+     <0.056u\le0.084(u-1)<g(u-1).
+\]
+Since $2Gg=\sqrt3$, this proves the claim.
+\end{proof}
+
+\paragraph{Why the lattice count must also change.}
+The perimeter contribution alone favors some oblique steps. The term $\sqrt3(u-1)$ in $J_\rho$ comes from the change in the primitive boundary count. In particular the sign change for $(2,1)$ is exactly at $G$. The other sign change is $\delta=0$ at $B_0$. To exploit \eqref{cost} for $\delta>0$ we need an upper bound on $r$ at each fixed $k$ and a way to attain it with no vacant sites.
+
+\section{A capacity inequality for the corners}
+Orient the polygon counterclockwise. Split each primitive step into its axial and diagonal parts in its sector as in Section 2, ordered by direction. Within each of the six sectors sort all resulting pieces by direction. This gives a convex polygon of the same displacement zero, with axial lengths in lattice units and $b_i$ diagonal steps in sector $i$, $\sum b_i=r$. Its area cannot be smaller. Indeed twice area in lattice coordinates is the sum of determinants of earlier with later steps. Splitting a step as above adds a nonnegative determinant and sorting an inverted pair adds twice the absolute determinant. Cyclically start at a sector boundary. No swap spans more than $60^\circ$. Its primitive boundary count is $\sum u\ge b$, so the new polygon contains at least $m$ lattice sites by Pick.
+
+Now replace each diagonal block $b_i$ by $b_i$ units in the earlier direction followed by $b_i$ units in the later direction. The resulting axial hexagon, with zero sides allowed, has $k$ steps. For a block of size $b_i$ the doubled coordinate area increases by $b_i^2$ and the boundary count by $b_i$. Thus the hexagon contains at least
+\[
+                   m+\sum_{i=0}^5 b_i(b_i+1)/2\ge n+T(r)
+\]
+sites. The minimum of the sum for fixed $r$ is attained when entries differ by at most one, by transferring a unit from a larger to a smaller entry. This gives precisely the stated $T$.
+
+\paragraph{The hexagon identity.}
+For a closed axial hexagon with nonnegative side counts $a_0,\ldots,a_5$ in cyclic order and $N$ lattice sites, let
+\[
+  x=a_0+a_2-2a_4,\qquad y=a_0-a_2,\qquad z=a_0-a_3 .
+\]
+Closure gives $a_1=a_4-z$, $a_5=a_2-z$. The doubled coordinate area is $2(a_0a_1+a_0a_2+a_1a_2)-2a_1z-z^2$ by summing determinants. Substitute into Pick to obtain
+\begin{equation}\label{hex}
+         (k+3)^2+3-12N=x^2+3y^2+3z^2 .
+\end{equation}
+Thus $k\ge L$ and $12T(r)\le D_k$, or $r\le r_k$. Also $12T(r)\ge r^2+6r$ by Cauchy--Schwarz.
+
+\section{Restricting the search}
+Suppose $B_0\le\rho\le G$. Then $0\le5\delta<a$, the strict inequality following from $G<10.04$ and $\sqrt3>1.73205$. At fixed $k$, \eqref{cost} is bounded below after the common term by $ak-\delta r_k$. If $k>L$ and $r_k-r_L\le5(k-L)$, this bound is strictly larger than $aL-\delta r_L$. Thus the only necessary candidates are those satisfying
+\begin{equation}\label{keep}
+                  k\ge L,\qquad 5(k-L)\le r_k-r_L .
+\end{equation}
+Since $r_k^2\le D_k< (k+3)^2$ and $L\ge3$, this implies $k\le2L$. For these candidates it will suffice to construct a polygon with $m=n$, $r=r_k$ using only axes and diagonals.
+
+\paragraph{Fitting a balanced cut.}
+Fix such a candidate and write $r=r_k$. Start with six cut sizes $b_i$ as equal as possible, totaling $r$. With $Q=\sum b_i(b_i+1)/2=T(r)$ write
+\[
+            D'=D_k-12Q,\qquad 0\le D'<12(\lfloor r/6\rfloor+1)\le2r+12.
+\]
+If $D'$ has the exceptional form $9^i(3s+2)$, $i\ge1,s\ge0$, then $D'\ge18$, so $\lfloor r/6\rfloor\ge1$. Choose two equal positive cuts. Increase the first by one and decrease the second by one. This increases $Q$ by one and decreases $D'$ by twelve, leaving it nonnegative and no longer divisible by nine. From now on use these adjusted values if a change was made. In every case
+\[
+                 b_{i-1}+b_i\le 2\lfloor r/6\rfloor+3\le r/3+3 .
+\]
+We need an axial hexagon of $N=n+Q$ sites with $k$ steps and $a_i\ge b_{i-1}+b_i$. Cut off $b_i$ units along both sides of corner $i$ between directions $i$ and $i+1$. Equivalently write $a_i-b_{i-1}-b_i$ axial steps followed by $b_i$ diagonals. This gives a convex closed polygon. Section 3 in reverse shows it has exactly $n$ lattice sites. Take all of them. There is no vacancy penalty and each $J_\rho$ is zero.
+
+\section{Existence of the required hexagons}
+\paragraph{Large indices.}
+For $k\ge480$ the cuts fit without searching. By $D_L<2L+5$ and \eqref{keep},
+\[
+ r^2\le D_k< 2k+5+(2k+6)r/5 .
+\]
+This implies $r<0.42k$. Indeed substituting $0.42k$ into the difference of the left and right quadratics gives $0.0084k^2-2.504k-5>0$, and beyond that point the difference is increasing. Therefore
+\[
+ D'<2r+12<2k+5,\qquad
+           k-2r-18>0,\qquad (k-2r-18)^2>7(2r+12).
+\]
+For the last inequality use $(0.16k-18)^2>7(0.84k+12)$ for $k\ge480$.
+
+As $D'$ is nonnegative and below $2k+5$, the threshold for $N=n+Q$ is $k$. By construction $D'$ is nonexceptional. The equality existence criterion in \cite{BR} supplies a convex Groemer packing of $N$ sites and $k$ steps. This is a filled axial hexagon, allowing degenerate sides. Solving for its side counts in \eqref{hex} gives the list $6(a_0,\ldots,a_5)$,
+\[
+\begin{aligned}
+ (&k+3z+x+3y,\ \ k-3z-2x,\ \ k+3z+x-3y,\\
+  &k-3z+x+3y,\ \ k+3z-2x,\ \ k-3z+x-3y).
+\end{aligned}
+\]
+Each entry is at least $k-\sqrt{7D'}$ by Cauchy--Schwarz, hence every side has length in units greater than $(2r+18)/6=r/3+3$. The construction is valid.
+
+\paragraph{Small indices.}
+The remaining existence assertion is finite. The accompanying \texttt{checks/frames.py} constructs and validates a witness for every pair
+\[
+ 3\le k<480,\qquad 3\le n\le\lfloor((k+3)^2+3)/12\rfloor
+ \quad\text{satisfying \eqref{keep}}.
+\]
+There are 361,965 pairs. This is a finite part of the proof. For example, if $n=120$ and $k=36$, $D_k=84$ and $r_k=6$. The six cuts may be $2,0,1,1,1,1$ in a regular hexagon of side six. They remove seven sites and leave $127-7=120$.
+
+\subsection{Checking the finite proof}
+For a nonnegative integer $s=\lfloor D_k/12\rfloor$ the inverse is
+\[
+ t=\left\lfloor\frac{\sqrt{9+12s}-3}{6}\right\rfloor,\qquad
+ r_k=6t+\left\lfloor\frac{s-3t(t+1)}{t+1}\right\rfloor .
+\]
+Indeed $3t(t+1)\le s<3(t+1)(t+2)$. The script also tests $T(r_k)\le s<T(r_k+1)$ each time. In the outer loop it can skip $25(k-L)^2>D_k$ by \eqref{keep} and $r_k^2\le D_k$. No floating-point tests are used.
+
+\paragraph{Witness search.}
+Try permutations of the balanced cuts and the possible one-unit transfers between equal positive entries. For each nonnegative $D'$ try the displayed side list with nonnegative $z,y$ satisfying $3z^2+3y^2\le D'$ and both signs of the integer square root for the remaining $x^2$. Only witnesses are needed. No exhaustiveness of this representation search is assumed.
+
+\paragraph{Independent check of the output polygon.}
+The program checks the nonnegative residual axial lengths, the sum of the six cuts and the sum of the original side counts. In lattice coordinates put
+\[
+        e_i=(1,0),(0,1),(-1,1),(-1,0),(0,-1),(1,-1)
+\]
+in order. For each index append the displacements
+\[
+         (a_i-b_{i-1}-b_i)e_i,\qquad b_i(e_i+e_{i+1})
+\]
+omitting zeros. They occur in polar order. Check the endpoint is the origin, the signed doubled area $F$ is positive, and the boundary count $b$ from coordinate gcds satisfies $b+r=k$ and $F+b+2=2n$. Thus the polygon is convex, and Pick gives the required number of sites independently of the search coordinates.
+
+This completes the construction. Together with the lower bound in Sections 1--4 it proves Theorem~\ref{formula}.
+
+\paragraph{Complexity of the formula.}
+Computing the minimum needs only $L+1$ trials with integer square roots and the comparison of affine functions of $\rho$. Generating coordinates is optional. The sample program compares prices exactly for rational $\rho$ by comparing the sign of a rational linear combination of $1$ and $\sqrt3$.
+
+\section{All equality cases}
+For $B_0<\rho\le G$, the minimizers are precisely the filled triangular lattice polygons with $k$ minimizing the displayed expression, $r=r_k$, and primitive steps as allowed by Lemma~\ref{edge}. In fact the three losses in the cost bound are $2\sqrt3(m-n)$, $\sum J_\rho$ and $\delta(r_k-r)$. They are nonnegative and $\delta>0$. A discarded $k$ gives a strict loss. Conversely all the stated conditions give equality in \eqref{cost}.
+
+At $\rho=B_0$ require $m=n$, $k=L$ and only axial and diagonal primitive steps. There is no restriction $r=r_L$ here since $\delta=0$.
+
+\paragraph{Below $B_0$.}
+For completeness, define $\epsilon=1$ when $D_L$ has the exceptional form in Section 4, zero otherwise. For $\sqrt3/2<\rho<B_0$ the lattice minimum is
+\[
+            2\sqrt3(n-1)+aL+\epsilon\min(a,-\delta).
+\]
+For ordinary sizes this follows immediately from \eqref{cost}. Equality requires a filled axial polygon with $L$ steps. At exceptional sizes $k\ge L+1$ costs at least $a$ extra, with equality only for a filled axial polygon at $L+1$. If $k=L$ a vacancy costs at least $2\sqrt3$, more than the smaller candidate. A filled all-axial polygon is impossible by \cite{BR}. Thus $r\ge1$ and the excess is at least $-\delta$. Equality requires one diagonal, no vacancy, and all other steps axial. Expanding that diagonal gives an $L$-step axial hexagon with $n+1$ sites, from which a $120^\circ$ corner was removed.
+
+Both candidates exist. Use \cite{BR} at $n$ and at $n+1$. In the latter case the new discriminant $D_L-12$ is nonnegative and no longer divisible by nine. An axial hull with no $120^\circ$ corner would be an equilateral triangle of side $t=L/3$ with $n+1=(t+1)(t+2)/2$, giving $D_L=3t^2+12$, impossible modulo nine. The crossover $a=-\delta$ occurs at $(1+\sqrt3)/2$. Only at the crossover do both exceptional families minimize. This argument is independent of the unrestricted geometric proof in Supplement V.
+
+\section{A sharp obstruction at 120 sites}
+Here $L=35$ and $(r_{35},r_{36},r_{37})=(0,6,9)$. Let $\rho\ge G$. We first minimize over triangular lattice polygons using only axial and diagonal primitive steps. Then $a>0$ and
+\[
+                    a<6\delta,\qquad 3\delta<a .
+\]
+These follow directly from $\rho\ge G>10$ and the definitions. The index $k=36$ with $r=6$ therefore beats $k=35$. For $k=36+h$, $h\ge1$, we claim $r_k\le6+3h$. For $h=1$ this was computed above. For $h\ge2$ the contrary would require
+\[
+ (7+3h)^2+6(7+3h)\le D_k=84+78h+h^2,
+\]
+but $8h^2-18h+7>0$. Thus the cost increase is at least $(a-3\delta)h>0$. The minimum in this class is exactly $2\sqrt3(119)+36a-6\delta$.
+
+\paragraph{A new primitive direction.}
+Start with the regular axial hexagon of side six, containing 127 sites. Cut one site at each of the six corners. This leaves 121 sites with four axial units on each original side and one diagonal at each corner. Delete one endpoint of a diagonal (Figure~\ref{fig:cut}). At this endpoint an axial unit and the diagonal meet at $150^\circ$. The two vectors along the path have determinant one in lattice coordinates, so this last cut removes exactly one site and the new step is primitive of type $(2,1)$. It leaves $k=36$ and $r=6$ unchanged. Its additional cost over the class minimum at 120 is
+\[
+                        \sqrt3-2\rho(1+\sqrt3-\sqrt7).
+\]
+This is zero at $G$ and strictly negative thereafter. The example proves the asserted sharpness without any assumption about the subsequent minimizing family.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.94,thick]
+\coordinate (a) at (0,0);\coordinate (b) at (2,0);\coordinate (c) at (5,1.73205);
+\fill[clay!10] (a)--(b)--(c)--cycle;
+\draw[navy] (-2,0)--(a) (c)--(6,3.4641);
+\draw[clay,dashed] (a)--(b)--(c);
+\draw[jade,very thick] (a)--(c) node[midway,above,sloped] {$2\sqrt7$};
+\foreach \x in {a,c} \fill[navy] (\x) circle(2.4pt);
+\fill[clay] (b) circle(2.4pt);
+\node[below] at (b) {\small deleted site};
+\end{tikzpicture}
+\caption{The last cut at 120 sites. Deleting the marked endpoint of a corner diagonal replaces an axial unit and the diagonal by one primitive step of type $(2,1)$.}
+\label{fig:cut}
+\end{figure}
+
+\section{Provenance and verification}
+\paragraph{Scope.}
+The triangular lattice reduction and the two numerical parameters are prior work. The published bound through $B_0$ in \cite{A} motivates comparing individual primitive steps. Sch\"urmann's conclusion above $G$ in \cite{S} concerns non-lattice optimizers for sufficiently large sizes. The obstruction here concerns directions within a triangular lattice at a specific finite size. The formula between the parameters and the 120-site test are submitted as research proposals. This note does not settle the unrestricted problem in that interval or establish historical priority.
+
+\paragraph{Reproduction.}
+Run \texttt{bash verify.sh} from the lattice directory, using the companion project's Lean and Mathlib pins. This checks the full finite construction, the 120-site example at $\rho=10$, the text of this PDF and the Lean audit. To generate a minimizing polygon for another rational input in Theorem~\ref{formula}, try
+\begin{center}
+\texttt{python3 -B checks/frames.py 121 9.5}
+\end{center}
+Vertices are axial coordinates, with Euclidean map $(i,j)\mapsto(2i+j,\sqrt3 j)$. Use every lattice site in the polygon.
+
+\paragraph{Formal status.}
+The Lean file \texttt{lean/Lattice.lean} proves the tangent estimate, the primitive gap with its equality test, the local cost comparison and its equality condition, the search cutoff inequality, the large-index room estimate and the two slope tests above $G$. The convex geometry, sorting and Pick arguments, six-way balancing, hexagon existence, finite witness validation and assembly of the global theorem are external to these Lean results. Independent review is needed.
+
+\begin{thebibliography}{4}
+\bibitem{A} A. Sch\"urmann. \href{https://ftp.gwdg.de/pub/EMIS/journals/BAG/vol.41/no.2/3.html}{On parametric density of finite circle packings}. Beitr\"age zur Algebra und Geometrie 41 (2000), 329--334.
+\bibitem{S} A. Sch\"urmann. \href{https://doi.org/10.1007/s00454-002-0747-6}{On extremal finite packings}. Discrete \& Computational Geometry (2002). See Problem 1, equation (9) and the discussion of unit disks.
+\bibitem{BR} K. B\"or\"oczky Jr. and I. Z. Ruzsa. \href{https://doi.org/10.1007/s00454-006-1277-4}{Note on an inequality of Wegner} (2007). \href{https://www.renyi.hu/~carlos/wegner.pdf}{Author manuscript}.
+\end{thebibliography}
+\end{document}
+

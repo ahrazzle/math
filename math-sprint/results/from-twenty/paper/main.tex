@@ -1,0 +1,210 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Every polycube excess from twenty to the maximum},pdfauthor={Shishir Pai}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sq}{[0,1]^2}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{\textbf{Every polycube excess from twenty\\to the maximum}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $n\ge12$ we construct face-connected polycubes attaining every sixfold convex hull excess from $20$ to the maximum. The proof covers a new interval at each successive maximum with just three choices of a width parameter. It then increases the cell count without changing the hull. Two caps handle small excesses, and an exact finite computation handles the remaining small volumes.
+\end{abstract}
+
+\section{The interval}
+Let $C$ be a set of $n$ integer triples connected by unit coordinate steps, and let $P=C+[0,1]^3$. Write $Q=\conv C$ and put
+\[
+ T=6\vol(\conv P),\qquad m=T-6n,\qquad
+ F(n)=\prod_{i=0}^2\left\lfloor\frac{n+8+i}{3}\right\rfloor-3n-18 .
+\]
+By the maximum-volume theorem in \cite{kurz}, $F(n)$ is the largest $T$. In this note $T$ always denotes actual sixfold volume.
+
+\begin{theorem}\label{main}
+For all $n\ge12$, every integer $20\le m\le F(n)-6n$ occurs.
+\end{theorem}
+
+Conjecture 3 of Kurz \cite[Part II, \S II.6, p.~66]{kurz} asks for an interval with a short list of exceptions. The separate prime obstruction at $m=16$ shows that its list requires revision. The present theorem confines every possible gap to $m\le19$. It does not decide $17$ or $19$.
+
+\paragraph{Plan.}
+When $T\le24n-282$, we use a $2\times2$ column arrangement or a planar construction. For larger $T$, start with a small connected set of $s\le n$ lower corners giving exactly $T$. If a connected set inside $Q\cap\Z^3$ containing those corners has size at least $n$, we can add cells one by one along its edges until reaching $n$, keeping $Q$ fixed. This is the mechanism of \cite[Lemma R]{kurz}. We will need space for fewer than $(T+282)/24$ cells. For $T>20172$ we choose the least $s$ with $F(s)\ge T$. For $T\le20172$ we give a finite certificate.
+
+\paragraph{Verification.} Lean checks the three-width arithmetic and several estimates. The geometric argument and the finite computation have separate verification paths.
+
+\section{A cap construction for small excess}
+Assume $20\le m\le18n-282$, so $n\ge17$. For $m=21$, use a planar polyomino with doubled area excess seven, guaranteed by \cite[Theorem 3 and p.~57]{kurz}, as a polycube of thickness one.
+
+For the remaining $m$, write $m=r+6j$ where $j\ge0$ and $r\in\{20,22,23,24,25,27\}$. Start with $H$ full $2\times2$ layers and extend the four columns by $u$ cells at one end and $v$ cells at the other, with each vector in row order. Write $|u|$ for its sum. For $u=(a,b,c,d)$ put
+\begin{align*}
+ D(u)={}&\max(a+d,b+c)+6\max(a,b,c,d)-5|u|\\
+       &+3\big(\max(a,b)+\max(c,d)+\max(a,c)+\max(b,d)\big).
+\end{align*}
+The resulting excess is $D(u)+D(v)$. Indeed, adding the three coordinate unit segments gives
+\begin{equation}\label{vol}
+ T=6\vol Q+3\sum_{i<j}2|\pi_{ij}Q|+6\sum_i w_i(Q)+6,
+\end{equation}
+where the projections have area $|\pi_{ij}Q|$ and the widths are $w_i$. For one cap the concave roof over the unit square uses the diagonal with larger endpoint sum. Integrating the two triangles gives sixfold volume $|u|+\max(a+d,b+c)$. The vertical projections add the four pairwise maxima with coefficient three, and the height gain gives the remaining maximum. Subtract $6|u|$.
+
+Choose $u,v\in\{0,\ldots,4\}^4$ with each minimum zero and $k\ge0$ such that
+\[
+ D(u)+D(v)+6k=r,\quad w=|u|+|v|,\quad w-k\equiv n+j\pmod4 .
+\]
+The table gives the minimum $3w+k$ in each residue column. It is obtained by direct substitution of all pairs with $w\le9$, as reproduced in \texttt{checks/finite.py}.
+\[
+\begin{array}{c|rrrr@{\qquad}c|rrrr}
+r&0&1&2&3&r&0&1&2&3\\\hline
+20&12&15&10&5&24&4&15&10&9\\
+22&8&7&18&13&25&24&19&14&21\\
+23&12&27&18&17&27&16&27&22&17
+\end{array}
+\]
+Set $H=(n+j+k-w)/4$. We have $H\ge2$ and $4H+w\ge n$. Retain both end layers of the core, one vertical column between them and the two caps. This connected subset spans the same hull and uses $H+6+w\le n$ cells, since $j\le3n-51$ and $3w+k\le27$. Grow to $n$ cells. The $j+k$ cells omitted increase the excess by $6(j+k)$, as required.
+
+\section{Three paths and their volumes}
+Fix $a+b+c=s-1$, with $a,b,c$ positive. Write $A=a+3$, $B=b+3$, $C'=c+3$ and $T_0=ABC'-3s-18$. All paths contain every integer point along their axis-parallel steps. They use $s$ distinct points. The following volume identities also appear in our companion note on the upper spectrum. We include the calculations for completeness.
+
+\paragraph{Arms.}
+The three positive coordinate segments of lengths $a,b,c$ starting at the origin have $T=T_0$ by \eqref{vol}. Their lower-corner hull has sixfold volume $abc$ and the three doubled projection areas are $ab,bc,ca$.
+
+\paragraph{Cyclic paths.}
+Let $g=1,2$, with $a,b\ge2$, $c>g$, and $(a-1)(b-1)(c-g)\ge g$. Write $(x,y,z)=(1,1,g)$ and $(u,v,w)=(a-x,b-y,c-z)$. Use paths $OIF$, $OJG$, $OKH$ from the origin through
+\[
+ I=(x,0,0),\ J=(0,y,0),\ K=(0,0,z),\quad
+ F=(x,-v,0),\ G=(0,y,-w),\ H=(-u,0,z).
+\]
+Their value is $T_0-g$. Indeed the projected quadrilateral $HJIF$ in $xy$ has doubled area $ab$ and the other projections are cyclic. For $uvw>xyz$ the supporting triangles are $IJK,FGH$ and the cyclic images of $IJG,IFG$. To check support, Table~\ref{tab:dets} lists, for the other points in each row, the four signed determinants. They have the indicated common sign and absolute values.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}clcl@{}}
+\toprule
+Face & Others & Sign & Absolute determinants\\
+\midrule
+$IJK$ & $O,F,G,H$ & $-$ & $xyz,\ vxz,\ wxy,\ uyz$\\
+$IJG$ & $O,K,F,H$ & $+$ & $wxy,\ wxy,\ vwx,\ wy(u+x)$\\
+$IFG$ & $O,J,K,H$ & $-$ & $vwx,\ vwx,\ vx(w+z),\ v(uw+wx+xz)$\\
+$FGH$ & $O,I,J,K$ & $+$ & $uvw-xyz,\ v(uw+wx+xz),$\\
+& & & $w(uv+uy+xy),\ u(vw+vz+yz)$\\
+\bottomrule
+\end{tabular}
+\caption{Signs and absolute values of the determinants for the four facet types.}
+\label{tab:dets}
+\end{table}
+
+The origin belongs to the hull, since a separating linear form positive on all six vertices would give $xyz>uvw$ by multiplying its inequalities on $F,G,H$. Six vertices give at most eight facets. Coning to the origin and adding the first column of determinants with cyclic multiplicities gives $6\vol Q=abc-xyz$. Continuity covers equality.
+
+\paragraph{Capacity of the first two families.}
+Put $L=\min(a-3,b-2,c-3)$. For $L\ge0$ the arms contain in their hull the positive coordinate simplex of radius $L$, and the cyclic paths have the negative one. Indeed $-\lambda F-\mu G-\nu H$ ranges over a cone containing the positive octant. Solving the three coordinate equations gives nonnegative coefficients for a nonnegative right side by substitution, since $uvw>xyz$ when $L>0$. Each generating vector has coordinate sum at least $L$, so the coefficients sum to at most one for points in the simplex when $L>0$. Its $\binom{L+3}3$ lattice points connect to $O$. For $L=0$ use only $O$.
+
+\section{Staircase paths}
+For $a,c\ge2$, $b\ge1$, put $p=a-1$, $d=c-1$. Take
+\[
+ 0\le k\le\lfloor pd/a\rfloor,\qquad 0\le t\le b,\qquad
+ h=\begin{cases}k&k>0,\\ d&k=0.\end{cases}
+\]
+In the $xz$-plane use the path
+\[
+ O=(0,0)\to I=(p,0)\to J=(p,h)\to F=(a,h)\to G=(a,d).
+\]
+Add the segment of the $y$-axis from $-t$ to $s=b-t$, then the step from $(0,s,0)$ to $E=(0,s,-1)$. The claimed sixfold volume is
+\begin{equation}\label{step}
+                         T=T_0-kB-t-3.
+\end{equation}
+
+The planar base hull $R$ has doubled area $ad-k$. For $k>0$ the point $J$ is on or below $OG$ by $ak\le pd$, and $R=OIFG$. For $k=0$ it is $OIFJ$. Projecting $E$ into this base adds doubled area $p$ since $ph\ge1$. The three doubled projections are $ac-k-1,ab,bc$.
+
+Before adding $E$ there are two pyramids on $R$ of combined sixfold volume $b(ad-k)$. For an oriented counterclockwise base edge of displacement $(\Delta x,\Delta z)$ put $\eta=(\Delta z,-\Delta x)$, and write its support equation as $\eta\cdot(x,z)=D$. The pyramid faces lie in the planes with left sides $\eta\cdot(x,z)+(D/s)y$ and $\eta\cdot(x,z)-(D/t)y$ and right side $D$. Coning the visible faces to $E$ adds, by the determinant formula,
+\[
+               \max(0,s\Delta x)+\max(0,t\Delta x-bD)
+\]
+in sixfold volume per edge. Only $OI$ and $IF$ have $\Delta x>0$, with $D=0,ph$ respectively. The increment is $sa+tp=ba-t$, also when $s$ or $t$ vanishes by continuity. This gives \eqref{step} by \eqref{vol}.
+
+\paragraph{Capacity.}
+For each integer $0\le x\le p$, the section of $Q$ contains
+\[
+ 0\le z\le dx/a,\qquad -t(1-x/p)\le y\le s(1-x/p).
+\]
+Indeed interpolate the vertical segment of triangle $OIG$ at $p$ with the $y$-axis segment. All the lattice points connect to the $x$-axis path. Their number is at least
+\begin{equation}\label{reach}
+ R(a,b,c)=\sum_{x=0}^p(1+\lfloor dx/a\rfloor)\max(1,\lfloor b(p-x)/p\rfloor)
+ \ \ge\ \frac{d}{6}\big[b(a-2)-3(a-1)\big].
+\end{equation}
+For the inequality sum $(dx/a)(b(p-x)/p-1)$. Alternatively $OIG$ alone contains $(pd+p+1+\gcd(a,d))/2+1$ lattice points by Pick. Each such point connects vertically to the path inside $R$, so at least this count minus $a+d+1$ points can be added.
+
+\section{Three widths suffice at each new maximum}
+Assume $T>20172=F(74)$ and $T>24n-282$. Take the smallest $s$ with $F(s)\ge T$. Then $75\le s\le n$. Write
+\[
+ s+8=3q+\delta,\quad \delta\in\{-1,0,1\},\quad q\ge28,\quad
+ g=F(s)-T.
+\]
+The balanced product is $q^2(q+\delta)$. Subtracting the preceding maximum gives $0\le g<q^2$, with $g<q(q-1)$ for $\delta=-1$.
+
+\paragraph{Choosing a width.}
+Take $B=q,q-1$ or $q+1$ and split $s+8-B$ as evenly as possible into $A\le C'$. The loss $D_B=q^2(q+\delta)-ABC'$ is given by
+\[
+\begin{array}{c|ccc}
+\delta&D_q&D_{q-1}&D_{q+1}\\\hline
+-1&0&0&q-1\\
+0&0&q&q\\
+1&0&q+1&0
+\end{array}
+\]
+Call a relative gap $y=g-D_B$ usable if $0\le y\le2$ or
+\[
+                y=kB+t+3,\qquad 0\le k\le q+1,\quad 0\le t\le B-3 .
+\]
+For $0\le y<q^2$, only residues $1,2$ modulo $B$ can fail, and $1,2$ themselves succeed. Indeed $\lfloor(y-3)/B\rfloor\le q+1$ for $y\ge3$.
+
+If $B=q$ fails write $g=iq+u$ with $i\ge1$, $u=1,2$ and $i\le q-1$, reduced to $q-2$ if $\delta=-1$. For $B=q-1$ we have $g-D_B\ge0$ and its residue is $i+u-1-\delta$ modulo $q-1$. The table lists all pairs still failing after this choice and gives the corresponding relative gaps or residues for $B=q+1$.
+\[
+\begin{array}{c|l|l}
+ \delta &(i,u)& g-D_{q+1}\pmod{q+1}\\\hline
+ -1 &(1,1),(q-2,2)& 2\ \text{(actual gap)},\,7\\
+ 0 &(2,1),(q-1,2)&0,\,5\\
+ 1 &(2,1),(2,2),(3,1)&-1,\,0,\,-2
+\end{array}
+\]
+The last column uses $u-i+1-\delta$ modulo $q+1$. All its entries are usable. This proves the three-width claim.
+
+\paragraph{Fitting the staircase.}
+For a gap through two use the arms or cyclic paths. For a staircase with $k>q-8$, replace $(A,C')$ by $(A-3,C'+3)$. This decreases the product by $DB$ with $D=9+3(C'-A)\in\{9,12\}$ using the old parameters. Replace $k$ by $k-D$. In either case $0\le k\le q-8$, $a\ge q-7$, $b,c\ge q-4$, so $(1-1/a)(c-1)\ge q-8$. Thus \eqref{step} realizes $T$.
+
+\paragraph{Room for all $n$ cells.}
+In the arms and cyclic cases $L\ge q-7$, giving at least $(q-6)(q-5)(q-4)/6$ connected points. In the staircase case \eqref{reach} is at least
+\[
+ \frac{q-8}{6}\big[(q-4)(q-9)-3(q-8)\big],
+\]
+since $b(a-2)-3(a-1)$ increases in $a,b$ here. Both lower bounds exceed $n$. Indeed
+\[
+ 24n<T+282\le(q+1)^3+282
+\]
+and each lower bound times 24 is at least the right side, by expansion in $q-28\ge0$. The connected sets include or meet the generating paths, so their union with those paths permits growth to $n$.
+
+\section{The finite certificate}
+It remains to cover the integer pairs
+\[
+ 12\le n\le852,\qquad
+ \max(6n+20,24n-281)\le T\le \min(F(n),20172).
+\]
+The upper bound on $n$ is $\lfloor(20172+281)/24\rfloor$. The program \texttt{checks/finite.py} treats these $7\,629\,313$ pairs as follows.
+
+For $7\le s\le74$ try $a,c\ge2$, $b=s-1-a-c\ge1$. Register $T_0$ at size $s$. When both cyclic constructions apply, register $T_0,T_0-1,T_0-2$ through the larger of $s$ and the simplex count from Section~3, using zero for $L=-1$. For each staircase register \eqref{step} through the largest of $s$, the sum in \eqref{reach} and $s$ plus the extra triangle count. Registration means marking the entire interval of sizes from $s$ through this limit, inclusive. No completeness of these families is assumed.
+
+The implementation stores bit $T$ in the bucket indexed by the final size, capped at $852$. It inserts the size-$s$ data when $n=s$. Thus at each $n$ we need only read buckets indexed at least $n$. For fixed $a,b,c$, the staircase values are consecutive blocks of $b+1$ bits spaced $B=b+3$ apart. The geometric sum producing these blocks has no carries. This covers $7\,628\,443$ pairs.
+
+For all $870$ remaining pairs, with $12\le n\le27$, \texttt{checks/witnesses.json} supplies the actual lower corners. The verifier checks their count, connectivity and exact $\smash{T}$ by \eqref{vol}. It enumerates supporting planes from noncollinear triples and adds signed pyramid volumes using projected facet areas. Each plane is counted once. Facets through the origin give zero. All arithmetic is integral. Removing these pairs leaves the empty set and completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{kurz} S. Kurz, \emph{Polyominoes with maximum convex hull. A diploma thesis and beyond}, December 2026. \href{https://arxiv.org/abs/2612.18485v1}{arXiv:2612.18485v1} [math.CO].
+\end{thebibliography}
+\end{document}

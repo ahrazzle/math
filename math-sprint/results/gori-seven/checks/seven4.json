@@ -1,0 +1,24 @@
+{
+  "trees": 23,
+  "surfaces": {
+    "5": 56,
+    "6": 700,
+    "7": 17160,
+    "8": 519897
+  },
+  "pairs": 12369699,
+  "small": 12369574,
+  "large": {
+    "31": 72,
+    "32": 34,
+    "33": 13,
+    "34": 4,
+    "35": 2
+  },
+  "bounds": {
+    "ordered": 1,
+    "plane": 74,
+    "single_forced_by_facet": 36,
+    "single_via_relations": 14
+  }
+}

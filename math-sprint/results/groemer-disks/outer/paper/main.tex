@@ -1,0 +1,350 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A necessary boundary structure at the corner radius},pdfauthor={Shishir Pai}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\textbf{A necessary boundary structure at the corner radius}\thanks{The proofs and the Lean formalization were produced with the AI system Astra 6.3. The note has not been peer reviewed.}}
+\author{Shishir Pai}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider Sch\"urmann's Problem 1~\cite{S} at radius $R=(1+\sqrt3)/2$, omitting the constant $\pi R^2$ in the area of the parallel body. This computer-assisted reduction strengthens~\cite{R}. It leaves open whether any configuration satisfying these restrictions can attain the inequality of Theorem~\ref{main}.
+\end{abstract}
+
+\section*{Introduction}
+Let $C$ be the convex hull of $n$ points at mutual distances at least two in the plane. Set
+\[
+ R=(1+\sqrt3)/2,\quad L=\lceil\sqrt{12n-3}\rceil-3,\quad D=(L+3)^2+3-12n.
+\]
+Consider Sch\"urmann's Problem 1 \cite{S} at radius $R$, omitting the constant $\pi R^2$ in the area of the parallel body. Call a size exceptional if $D=9^i(3s+2)$ for integers $i\ge1$, $s\ge0$. The Groemer comparison value at such a size is $2\sqrt3(n-1)+L+1$ by \cite{B,P}.
+
+\paragraph{Conventions.}
+Start with any Delaunay triangulation of a noncollinear set. Delete an exterior edge and its triangle whenever the opposite angle is at least $90^\circ$, keeping both legs. Repeat until no such edge remains. Let $b$ count the exterior steps, including both occurrences of each bridge. Form a tree by peeling all exterior vertices, with one child for each remaining connected component. At a node let $K$ be the sum of $6-\deg v$ over internal vertices there. Let $h$ count edges between exterior vertices absent from the exterior walk. Use $k=(K-h)_+$ and $r_0=\sum k$. A fan is the sequence of incident triangles at one exterior occurrence. Call a fan high if it has at least four triangles.
+
+\begin{theorem}\label{main}
+At an exceptional size suppose $b=L-j$ with $j\ge1$ and
+\[
+              A(C)+RP(C)\le 2\sqrt3(n-1)+L+1 .
+\]
+Then $1\le j=r_0\le13$. Every removed angle exceeds $142^\circ$. The retained boundary is a simple cycle without chords, with exactly six fans of size two and all others of size three. Its root has $K=0$ and exactly one child.
+
+On every path from the root to a first node with $K>h$, either some fan is high, or some intervening node has $K<h$.
+\end{theorem}
+\noindent
+This computer-assisted reduction strengthens \cite{R}. It leaves open whether any configuration satisfying these restrictions can attain the displayed inequality. The cases $b\ge L$ are treated in \cite[\S\S15--19]{P}.
+
+\section{The budget for a possible improvement}
+Write $\tau=\pi/3$, $\alpha=2-\sqrt3$, $\beta=2\alpha/\tau$, $\gamma=2\beta$, $q=2-\beta$. Thus $\gamma\tau=4\alpha>1.0716$ and $1.02<\gamma<1.024$. For a deletion with opposite angle $\pi-v$ let $x,y$ be the legs and $l$ the removed edge. Define
+\[
+ T=\tfrac12xy\sin v-R(x+y-l),\qquad f(v)=2\sin v-4R(1-\cos(v/2)).
+\]
+Here $0<v\le\pi/2$. The expression
+\[
+ T/(xy)=\tfrac12\sin v-2R(1-\cos v)/(x+y+l)
+\]
+is nondecreasing in the legs. Thus $T\ge xy f(v)/4>0$ by concavity of $f$, with $f(0)=0$ and $f(\pi/2)>0.399$. Writing $A_*,P_*$ for the retained area and metric walk length, put
+\[
+ E=A_*-(2n-2-b)\sqrt3+R(P_*-2b).
+\]
+Euler's formula and the change at each deletion give
+\begin{equation}\label{budget}
+ A(C)+RP(C)=2\sqrt3(n-1)+b+E+\sum T,\qquad E+\sum T\le j+1.
+\end{equation}
+
+\paragraph{Capped sums.}
+For a triangle, cap the coefficient of $\cot X$ opposite a side $a$ at a number $z$, using $\min(a^2/4,z)$. Denote the sum by $M$, or by $Q$ if all caps are $q$. With no caps this is the area. Consistent caps at an internal edge can only decrease the total since the opposite cotangents have nonnegative sum. Exposed edges have positive opposite cotangents. Subtract $\sqrt3$ on each triangle to measure surplus. Any coefficients in $[1,2]$ give nonnegative surplus. For acute triangles use $\sum\cot X\ge\sqrt3$ by $\sum_{\rm cyc}\cot X\cot Y=1$. For a largest angle $\pi/2+t$, the lower bound is $2\sec t\ge2$, since the other cotangents sum to at least $2\tan((\pi/2+t)/2)$.
+
+At each peel call a triangle with one internal vertex a $J$ triangle, writing $J$ for that angle. Call one with two internal vertices an $I$ triangle, with $I$ at the exterior tip. Write $w=J-\tau$, $d=\tau-I$. At this node $\sum w+\sum d=K\tau$ by the internal angle sums. The two sides meeting at the named angle are radial. The opposite side is the base.
+
+\section{Where the count is tight}
+We use the following results of \cite[\S\S2,4,14,15]{P}. These are paper inputs to this supplement.
+\begin{itemize}
+\item $n\le F(b+r_0)$, where $F(u)=((u+3)^2+3)/12$. In particular $b+r_0\ge L$.
+\item For caps $q$, the surplus covers $\gamma$ times the deficit of the smallest angle below $\tau$, or $\beta$ times the largest absolute angle deviation.
+\item With cap 2 on a common base and $q$ on the legs, a $J$ triangle with $w>0$ and an opposite triangle with angle $I$ together cover $\gamma(w+d_+)$. If $J$ faces the exterior, the perimeter term at the base suffices in place of the opposite triangle. For $w>0$ the first triangle alone pays at least $\beta w$ up to $90^\circ$, and at least $\alpha+t^2$ at $J=\pi/2+t$.
+\end{itemize}
+Charge nodes with $K>h$ using $\gamma w_+$ and $\gamma d_+$. Raise a base cap to 2 only for positive $w$ on the walk of that node. Below the root this pairs the face with a parent $I$. Each chord may lose at most $4\alpha$, since its positive $w$'s sum to at most $2\tau$ and still receive rate $\beta$. All radial caps remain $q$. This proves $E\ge4\alpha r_0$.
+
+By \eqref{budget}, $r_0=j$, $j\le13$, and $\sum T<0.929$. For the first peel let $s$ be the number of distinct exterior vertices, $e$ the number of edges between them, $t$ the number of children and $b'$ the sum of their walk lengths. There is an internal vertex since $n>b$. Counting edges gives
+\[
+ b'+3(t-1)=b-6+K-h-(e-3s+2b-h),\qquad e\ge3s-2b+h.
+\]
+If $s<b$, then $e\ge s-1+h>3s-2b+h$. Also $F(x)+F(y)\le F(x+y+2)$ for $x,y\ge0$. A repeat, $K<h$, or $t>1$ would thus save at least one unit when combining the child bounds, giving
+\[
+             n\le b+F(L-7)\le F(L-1)< n .
+\]
+Indeed the total allowance from descendants is $r_0-k$ and $F(z)-F(z-6)=z$. Thus the cycle is simple, $K\ge h$ and the child is connected.
+
+
+\section{Chords and a price shared by two layers}
+\paragraph{Removing the chord loss at the root.}
+A chord separates the disk. Only one side can contain an internal vertex, since the child is connected. Thus if a $J$ faces that chord, the other face has three exterior vertices. No such face can be opposite two chord $J$'s, since the two regions beyond its sides cannot be joined through internal vertices. Charge the root also when $K=h$. Raise the cap at each positive chord demand to 2 and use the shared estimate on this pair. The other edges of its exterior face keep cap $q$. We obtain
+\[
+              E\ge 4\alpha(K+r_0-k)=4\alpha(j+h).
+\]
+Hence $h=0$ by \eqref{budget}. The argument still works if one exposed edge has an obtuse or right opposite angle, provided its own face pays the stated demand by a separate estimate. We will use this observation after a restoration.
+
+\paragraph{A signed inequality.}
+Set $c=1.91$ and
+\[
+        p(x)=0.57\min(x-2,0.63),\qquad Z(a)=\min(1.04(a-2),1.49).
+\]
+The number $c\tau$ is strictly greater than 2. The following estimate lets the argument pass through a layer without an exposed perimeter term.
+\begin{lemma}\label{transfer}
+For a triangle with sides $a,x,y\ge2$ let $A$ be opposite $a$. With cap 2 on $a$ and $q$ on $x,y$,
+\[
+           M-\sqrt3\ \ge\
+           \left|c(A-\tau)+p(x)+p(y)-Z(a)\right|.
+\]
+\end{lemma}
+\noindent
+The interval proof is in Section 9 below. For $J$ take the positive sign inside the absolute value. For $I$ take the opposite sign. Thus a parent $I$ passes precisely $Z(a)$ to the child $J$ across $a$. At an exposed root edge use $R(a-2)\ge Z(a)$.
+
+At a chord keep cap $q$. Then $Q-\sqrt3+2\ge cw+p(x)+p(y)$. For $J\le\pi/2$ this follows from $c\pi/6+0.7182<2$. Otherwise set $J=\pi/2+t$. Its opposite coefficient is $q$. The other cotangents give $Q\ge 2\sec t+\beta\tan t\ge2+t^2+\beta t$. Now $\alpha+2-c\pi/6-(c-\beta)^2/4>0.7182$.
+
+\section{Passing the estimate down a path}
+Suppose a path from the root through its first node with $K>h$ has all fans of size at most three and $K\ge h$ at each node. This includes a path consisting of the root alone. On the path give cap 2 to the base of every $I$ triangle and to every nonchord $J$ base. Other edges keep cap $q$, subject to the ordinary charges in subtrees off the path.
+
+Each $I$ needs $p(x)+p(y)$ by Lemma~\ref{transfer}. Each such radial side has a $J$ on its other side. Indeed two successive $I$'s would lie strictly between the first and last triangles of the same fan, which takes at least four triangles. Similarly two $J$'s facing the same chord would both be strictly inside a fan at its endpoint. In particular the cost 2 occurs at most once per chord. These arguments use occurrences and also apply when the walk repeats vertices.
+
+The base of a nonroot, nonchord $J$ lies on its node's walk, so its other face is a parent $I$. If a parent $I$ has no $J$ to pay across its base, discard the unused $Z$. For example an edge becoming a bridge may have $I$ on both sides. A triangle with only exterior vertices is never needed and can tolerate several raised caps. For a subtree off the path use the usual $4\alpha$ bound per unit of $k$. When its first $J$ requests a payment from a path $I$ for $w>0$, Lemma~\ref{transfer} and $Z$ supply at least $cw\ge\gamma w$ there. A nonpositive $w$ in that subtree needs only nonnegative surplus. Thus no shared side has incompatible coefficients. Inside a node all radial sides still have cap $q$.
+
+The signed sum over a path node contributes at least $c\tau K-2h$ after cancellation. For $k_*$ the positive $k$ at the last node,
+\[
+       E\ge c\tau k_*+4\alpha(r_0-k_*)>j+1 .
+\]
+This proves the path assertion. In particular, for $K>0$ at the chord-free root, at least one fan must be high.
+
+\paragraph{Why further work is needed.}
+Two consecutive $I$'s use the same radial side. Neither provides the $p$ term required by the other. At the root we can instead use the sum of the angles at their common tip. Deeper inside, the exterior angle there has no direct bound from the original convex hull.
+
+\section{Three local estimates for high fans}
+In the simple chord-free root each vertex has a fan of the form $J,I,\ldots,I,J$, possibly with no $I$'s. Indeed a triangle incident to a boundary edge must be a $J$, since $b>3$ and there are no chords. All other triangles at that vertex are $I$'s.
+
+Write $V,X$ for the two exterior angles of a $J$ triangle, meaning the angles inside the triangle at its exterior vertices. Let $x$ be the radial side incident to $V$ and $y$ the one incident to $X$. Put $B(x)=\min(0.50,0.36(x-2))$. At an ordinary exposed base $a$ with $J\le\pi/2$ the estimates proved in Section 9 are
+\begin{align}
+ Q-\sqrt3+R(a-2)&\ge cw+1.4(\tau-V)+B(x)+p(y),\label{tip}\\
+ Q-\sqrt3+R(a-2)&\ge\gamma w+\lambda\sum_{U\in S}(\tau-U).\label{many}
+\end{align}
+Here $S$ selects any subset of the two tips, and $0\le\lambda\le1.4$. For \eqref{many} it suffices to check both endpoints $1.02,1.03$ in place of $\gamma$ and the two endpoints for $\lambda$.
+
+For a triangle of type $I$ with $I\le\tau$ replace the coefficient opposite $I$ by one and denote the sum by $N$. Let $x,y$ be its radial sides in either order. With the indicated radial caps, Section 9 gives
+\[
+\begin{array}{c|l}
+  (q,1)& N-\sqrt3+B(x)\ge 3.31d-0.70\tau\\
+  (q,q)& N-\sqrt3\ge2.43d-0.494,\quad N-\sqrt3\ge1.53d-0.156 .
+\end{array}
+\]
+For $(1,1)$ use $N\ge\cot I+2\tan(I/2)=\csc I+\tan(I/2)\ge1/I+I/2$. Then $N-\sqrt3\ge3.31d-1.4\tau$ since $2\sqrt{3.81}>\sqrt3+1.91\tau$.
+
+\paragraph{Paying a child.}
+Give cap 2 to all $I$ bases. For $I\le\tau$ the discarded term is at least $(u-1)/\sqrt3$, where $u=\min(a^2/4,2)$. This supplies any child demand left over on the opposite $J'$ with $w'=J'-\tau>0$. Indeed for $J'\le\pi/2$ we have $u-1\ge1-2\cos J'\ge\sqrt3 w'$ and the child already has $\beta w'$. For $J'=\pi/2+t$ we have $u=2$, and the deficit after $\alpha+t^2$ is at most $\alpha+\beta^2<0.54$.
+
+\section{Excluding high fans for small cuts}
+For $I>\tau$ and radial caps $(q,q)$ use the ordinary shared estimate. The desired signed contribution at $I$ is nonpositive. For reduced caps the triangle has nonnegative surplus and the child's unpaid amount is below $0.54$ in either case, covered by the allowance $0.70\tau$ or $1.4\tau$. Thus all the preceding $I$ estimates work in a sum with descendants. In the $(q,q)$ inequalities one can replace $2.43,1.53$ by $\gamma+1.4,\gamma+0.5$ respectively, using $d\ge0$ in their derivation.
+
+For now suppose every deletion has $v<38^\circ$. Then $T\ge f(v)\ge1.4v$ by concavity and $f(38^\circ)>0.933$. At an exterior vertex with $m$ triangles write $D_v$ for $m\tau$ minus the sum of the angles there. There is a number $u_v$ equal to zero or one deleted shortfall, such that
+\[
+                D_v\ge(m-3)\tau-u_v .
+\]
+Originally each exterior gap was at least $\pi$. The deletion opens a gap of $\pi-v$ at its opposite vertex and enlarges the gaps at the two endpoints. Existing gaps can only grow or merge. Hence distinct exterior vertices use distinct nonzero shortfalls. In particular $\sum T\ge1.4\sum u_v$.
+
+\paragraph{Two or more high fans.}
+Use \eqref{many} with $\lambda=1.4$ at all high tips and the $(q,q)$ estimates there. Charge ordinary $I$'s at rate $\gamma$ and use the standard descendant payments. Beyond $4\alpha j$, each high fan and its assigned trim contribute at least
+\[
+                1.4(m-3)\tau-0.494(m-2)>0.478 .
+\]
+Twice this exceeds $0.929$, impossible.
+
+\paragraph{One high fan, $K>0$.}
+Use rate $c$ at the root. A $J$ at the high tip uses \eqref{tip}. Other $J$'s and ordinary $I$'s use Lemma~\ref{transfer}. Give cap 1 to each radial side between two $I$'s at the high vertex. Each of the two end $I$'s gets $B$ from its neighboring $J$, while the other $I$'s have both radial caps 1. All ordinary radial requests still receive $p$. Total allowances at the high vertex are
+\[
+                2(0.70\tau)+(m-4)1.4\tau=1.4(m-3)\tau.
+\]
+They are covered by $1.4D_v+T$ with the assigned trim, taking zero if absent. Thus $E+\sum T\ge c\tau K+4\alpha(j-K)>j+1$.
+
+
+\section{Restoring a triangle after a large cut}
+\paragraph{One high fan, $K=0$.}
+In this last small-cut case ignore the root count. Charge $\gamma$ times each signed tip deficit at the high vertex alone. For $J$ use the smallest-angle bound, and for $I$ the ordinary shared estimate. There is just one tip demand per face. The bonus including the assigned trim is at least $\gamma(m-3)\tau\ge4\alpha$, impossible. With no high fan, Section 4 forces $K=0$. Summing exterior turns gives $\sum(3-m)=6-K=6$, so precisely six fans have size two.
+
+\paragraph{Which cuts remain?}
+By concavity, $f(38^\circ)>0.933$ and $f(66^\circ)>0.94$ exclude $38^\circ\le v\le66^\circ$. For the endpoint estimates expand around $30^\circ$ or $60^\circ$ and use $\sin x\ge x-x^3/6$, $\sin x\le x$, $\cos x\ge1-x^2/2$ for positive remainders. See also \texttt{low\_endpoint} and \texttt{high\_endpoint} in the Lean file.
+
+Suppose one cut has $66^\circ\le v\le90^\circ$. Both legs are shorter than $2\sqrt2$. Indeed $T$ increases in each leg and is concave in $v$ at fixed legs since $l=\sqrt{x^2+y^2+2xy\cos v}$ is concave there. At $x=2\sqrt2,y=2$ both endpoint costs exceed $0.96$ (at $66^\circ$ even $xy f(v)/4$ suffices). No later cut can delete either leg, because each removed side is at least $2\sqrt2$. Both are exposed in the retained simple cycle. Restore just this triangle and its base. Its tip becomes interior, hence it is a $J$ with $w=2\tau-v$. Its base is the only exceptional exposed edge. With primes for the restored disk we have
+\[
+        b'=b-1,\qquad j'=j+1,\qquad E'=E+T+1,\qquad
+        E'+\sum_{\rm other} T\le j'+1 .
+\]
+All internal edges still have their two original Delaunay triangles.
+
+\paragraph{An uncapped base.}
+Leave the restored base coefficient $l^2/4$ unchanged, with caps $q$ on the legs. Its surplus including perimeter, denoted $G$, satisfies
+\begin{equation}\label{restore}
+ G\ge 1+f(v)+0.57(x+y-4).
+\end{equation}
+Indeed with both legs two the surplus is $1+f(v)$. The two adjacent cotangents sum to at least $2\cot(v/2)$, their sum in the symmetric case. Each is at least $1/\sqrt2$, since for example $\cot V=(x+y\cos v)/(y\sin v)$.
+
+\subsection{The reserve left by the restored face}
+For each leg $x$, the coefficient gain $\min(x^2/4,q)-1$ is at least $0.588(x-2)$ by $x\le2\sqrt2$ and $q>1.488$. Meanwhile $l\le4\sqrt2\cos33^\circ<4.75$ and $\cot v<0.446$. Thus
+\[
+ \frac{d}{dl}\big(Rl-(l^2/4)\cot v\big)>0.306,\qquad
+ \frac{\partial l}{\partial x},\frac{\partial l}{\partial y}\ge1/\sqrt3 .
+\]
+For the latter use $(x+y\cos v)/l$ and its symmetric version, minimized at $\cos v=0$ for fixed legs. The numerical bounds follow for instance by the same small-angle estimates as above, with $\cos z\le1-z^2/2+z^4/24$. Since $0.588/\sqrt2+0.306/\sqrt3>0.57$, this proves \eqref{restore}.
+
+Two consequences of concavity and the endpoint values at $66^\circ,90^\circ$ are
+\begin{align}
+          1+f(v)&> c(2\tau-v),\label{s1}\\
+          1+f(v)-\gamma(2\tau-v)+v/4-0.312&>0.929.\label{s2}
+\end{align}
+In particular the ordinary payment $\gamma w$ is available. Apply Sections 2 and 3 to the restored graph. It has $r'_0=j'$, $h'=0$, $K'\ge0$. The remaining trims total less than $\pi/8-0.312<0.081$ by \eqref{s2}, after taking the unused surplus of this face in addition to $4\alpha j'$. Hence every remaining shortfall is below $38^\circ$ since $f\ge0.399$ above that threshold. The gap argument still applies to all remaining exterior vertices. The restored tip is now internal and the two base endpoints lose only the angular increments from this deletion. Equivalently omit the deletion in forming the exterior gaps at those endpoints.
+
+If $K'=0$, ignore root demands. The restored $G>1$ is entirely spare, impossible. If no fan is high and $K'>0$, apply Section 4 at the root, using \eqref{restore} and \eqref{s1} on the restored face. It pays both $p$'s. This too is impossible.
+
+\subsection{A marked vertex on the restored boundary}
+It remains to consider $K'>0$ with some high fan. Select just one such vertex. Use \eqref{many} with $\lambda=0.5$ on ordinary $J$'s and the corresponding $(q,q)$ estimate on its $I$'s. At the restored $J$ pay only $\gamma w$ initially. For a marked endpoint of that triangle let $V$ be its angle there. If the marked vertex is elsewhere put $V=\tau$. Set $z=x+y-4$. We have
+\[
+                        V\ge v/2-z/4.
+\]
+For an endpoint this follows from the sine law,
+\[
+           |\tan(V-v/2)|=\frac{|x-y|}{x+y}\tan(v/2)\le z/4.
+\]
+For $V=\tau$ it is immediate. Thus the bonus from the marked fan, apart from the restored face and including its assigned trim, is at least
+\[
+       0.5\big((m-3)\tau-(\tau-V)\big)-0.156(m-2)
+       \ \ge\ v/4-0.312-0.125z .
+\]
+The minimum on the left occurs at $m=4$. Adding $G-\gamma w$ and using \eqref{restore} and \eqref{s2} gives strictly more than $0.929$ beyond $4\alpha j'$. This contradicts the restored budget and completes the proof of Theorem~\ref{main}, subject to the local estimates below.
+
+\paragraph{A consequence for the next layer.}
+If the child of the root has a high fan, its tip has degree at least seven in the retained disk. In fact the complementary sector contains at least two parent $I$'s, along the two exterior sides of that child fan, and at least one parent $J$. To see this, take the exterior occurrence at that vertex in the child. The missing sector facing the parent consists of the two flanking $I$'s and possibly intervening $J$'s. Without an intervening $J$ those two $I$'s would be consecutive around one parent exterior vertex. This is impossible by the root fan sizes. If the vertex occurs repeatedly, one such sector still suffices. In particular, $K=0$ then forces a compensating vertex of degree at most five somewhere in the retained interior.
+
+\paragraph{Remaining difficulty.}
+A path with a high fan below the root need not give a large exterior gap there. Nor can one discard a negative signed count $K-h$ in the path estimate. The theorem handles neither possibility in general.
+
+
+\section{How long must the shared edges be?}
+The path conclusion has a quantitative strengthening. A prefix is any set of nodes containing the root and all ancestors of each of its nodes. Let $k_*$ sum $(K-h)_+$ on a prefix, and $s_*$ sum $(h-K)_+$ there. Count chords over its nodes according to the number $i$ of incident $J$ triangles at the same node, writing $h_i$ for the three counts. Within each node let $P_{II}$ and $P_{JJ}$ sum $p(x)$ on radial sides between two $I$'s or two $J$'s respectively. Add these sums over the prefix. Put
+\[
+     g=1.96\tau,\qquad W=g h_0+0.05 h_1+0.40 h_2 .
+\]
+\begin{theorem}\label{network}
+Under the hypotheses of Theorem~\ref{main}, every prefix with $k_*\ge1$ satisfies
+\[
+ 2P_{II}+g s_*\ \ge\
+ (g-4\alpha)k_*+(4\alpha-1)j-1+ W+2P_{JJ}.
+\]
+For $s_*=0$ there must be an $I,I$ edge. If there is only one, its length exceeds $2.046$. More generally the number $H$ of these edges satisfies
+\[
+           0.7182 H>0.9805 k_*+0.0716 j-1\qquad (s_*=0).
+\]
+\end{theorem}
+\noindent
+For example, a prefix covering two units of charge with $s_*=0$ needs at least two such edges. Covering all thirteen units when $j=13$ requires at least eighteen.
+
+\paragraph{Local prices.}
+The interval proof in Section 9 also gives Lemma~\ref{transfer} with $1.96$ in place of $c$ and with
+\[
+          Z_*(a)=\min(1.08(a-2),\,0.40a+0.10,\,1.54)
+\]
+in place of $Z$. Again $R(a-2)\ge Z_*(a)$. For all caps $q$ we additionally verify
+\begin{equation}\label{chord}
+       Q-\sqrt3+0.70(\pi/2-A)\ \ge\ p(x)+p(y)+0.20 .
+\end{equation}
+This last inequality uses the angle opposite $a$, without any restriction on whether it is obtuse. At an edge with two $J$ triangles its advantage comes from $J+J'\le\pi$.
+
+\subsection{Proof of the prefix estimate}
+\begin{proof}
+Give each chord a total allowance of $g$. If it has two $J$'s, summing \eqref{chord} yields
+\[
+   (Q+Q'-2\sqrt3)-\sum_{\rm four\ legs}p
+      \ \ge\ 0.40+0.70(w+w'-\tau)
+      \ \ge\ 0.40+1.96(w+w')-g .
+\]
+Thus $0.40$ is unused. For a single $J$ at the chord, the argument of Section 3 leaves at least $0.05$ unused. For $J\le\pi/2$ this follows from $g-1.96\pi/6-0.7182>0.05$, and above $\pi/2$ from
+\[
+       \alpha+1.96\pi/6-(1.96-\beta)^2/4-0.7182>0.05
+\]
+using $\beta>0.511$. A chord with no $J$ leaves the entire allowance.
+
+Use the cap assignments and aggregation of Section 4 on the whole prefix. Every $I,J$ radial side cancels. On a $J,J$ side the price occurs twice with a plus sign, on an $I,I$ side twice with a minus sign. Every radial side has both incident faces in its node because one endpoint is internal. The $Z_*$ contributions cancel along the edges from a node to its children in the prefix. At the lower boundary of the prefix each $Z_*$ pays any remaining demand of the corresponding child as in Section 4. The subtrees beyond this boundary supply $4\alpha(j-k_*)$. This proves
+\[
+ E\ge g(k_*-s_*)+W+2(P_{JJ}-P_{II})+4\alpha(j-k_*).
+\]
+The budget now gives the first inequality of Theorem~\ref{network}. Since $k_*,j\ge1$, the first three terms of its right side are at least $g-2>0.0525$. Use $2p(x)\le1.14(x-2)$ for a lone edge and $2p(x)\le0.7182$ generally, with $g>2.0525$ and $1.0716<4\alpha<1.072$. This proves both remaining claims.
+\end{proof}
+
+\paragraph{Relation to the path obstruction.}
+Take the prefix to be a path to its first positive node. If $K\ge h$ throughout, a high fan must contain consecutive $I$'s. Merely having two $J$'s on a chord cannot produce the required loss. Any useful construction must account also for the opposite sign on $J,J$ sides.
+
+\section{Interval proof of the local estimates}
+This section and the two short Python programs constitute a finite interval proof. The main checks use only integer arithmetic. Exact decimal constants denote rationals. The programs fail if a required inequality on a terminal box cannot be established.
+
+\paragraph{Small angles.}
+If an angle $s<0.2$ has a coefficient at least one, put $u$ equal to the cotangent of the smaller remaining angle. Let $k$ be the coefficient on the larger remaining angle. With $a=\cot s$, the capped sum is at least
+\[
+         (a+u)+k(1+a^2)/(a+u)-ka
+        \ \ge\ (2\sqrt{k}-k)/s .
+\]
+Use the cotangent addition formula, $a+u>0$, $\sin s\le s$ and $\cot s\le1/s$. The numerator is greater than $0.82$ for $1\le k\le2$ and greater than $0.95$ up to $q$. Thus Lemma~\ref{transfer} is immediate for any angle below $0.1$, since the absolute value is at most $\max(2(1.96)\tau+0.7182,1.96\tau+1.54)$ for either choice of prices. This also settles \eqref{chord} for these small angles. For \eqref{tip} and \eqref{many} a minimum angle below $0.15$ suffices, using $w\le\tau/2$. For the $I$ tests any angle below $0.2$ suffices since $\sqrt3+2.61\tau<4.75$.
+
+\paragraph{A neighborhood of the equilateral triangle.}
+For Lemma~\ref{transfer}, \eqref{tip} and \eqref{many}, if all sides lie in $[2,2.1]$ there are no active caps. Throughout this cube the cosine law gives $0.50<\cot A<0.66$ and $\sin A>0.83$ for every angle. Indeed the cosine lies between $1-2.1^2/8$ and $1-2/2.1^2$. The derivative of area in a side is that side times half its opposite cotangent, hence greater than $0.50$. The derivative of the opposite angle lies in $[1/2.1,0.61]$ by the sine law. Each adjacent angle has derivative in $[-0.33,-0.50/2.1]$, by differentiating the cosine law.
+
+Every residual is zero at $(2,2,2)$ and nondecreasing in each side. For both price systems of Sections 3 and 8 the base derivative bounds are
+\[
+       0.50-0.61(1.96)+1.04,\qquad 0.50+1.91/2.1-1.08.
+\]
+For radial derivatives use $0.50+c(0.50/2.1)-0.57$ and $0.50-0.33(1.96)+0.57$. For \eqref{chord}, $A<1.11$ on this cube, so $0.70(\pi/2-A)>0.314\ge0.20+p(x)+p(y)$.
+
+\subsection{Completing the cover}
+For \eqref{tip} the base derivative is at least $0.50+R-0.61c-0.33(1.4)$. For $x$ subtract $0.36+0.33(1.4)$ from $0.50+c(0.50/2.1)$, for $y$ only $0.57$. For \eqref{many} the base bound is $0.50+R-0.61(1.03)-0.33(2.8)$ and each radial bound is at least $0.50-0.33(1.4)$. All are positive.
+
+\paragraph{Domains.}
+For \eqref{tip} and \eqref{many}, scale down until the shortest side is two. Increasing scale cannot decrease $Q$, since a side with negative cotangent stays capped. Under a logarithmic increase of scale the derivative of $p(y)+B(x)$ where defined is at most $0.57(2.63)+0.36(2)+0.50<2R$. The perimeter term suffices. Thus use angles $J,V,X\ge0.15$, $J\le\pi/2$ and sides twice each sine divided by the minimum sine. For the $I$ tests cover $0.2\le I\le\tau$, $X,Y\ge0.1$. The side opposite $X$ is at least $\max(2,2\sin X/\sin I)$. For a negative cotangent use the full cap for a lower bound. The functions \texttt{Jcost} and \texttt{Icost} in \texttt{bounds.py} use these rules.
+
+For Lemma~\ref{transfer}, \texttt{bridge.py} covers $A,X,Y\ge0.1$, $X\ge Y$ by symmetry. Use $r=2/a\in(0,1]$, $x=2\sin X/(r\sin A)$ and likewise for $y$. Intersect the upper endpoint of $r$ with the bounds from $x,y\ge2$. When a box reaches $r=0$, replace infinite side upper bounds by 8 only inside functions already constant by that length, including the cube test's decision to keep subdividing.
+
+\paragraph{Interval arithmetic.}
+Angles have grid $2^{-23}$, function values $2^{-32}$. Outward rounding uses integer floor and ceiling. Machin's identity with consecutive partial sums of the alternating arctangent series encloses $\pi$. Squaring rational endpoints encloses $\sqrt3$ and hence $q$ follows by substitution. Sine and cosine at an angle endpoint use Horner evaluation through degree 27. In units of the function grid the Taylor remainder is at most $2^{32}4^{27}/27!<1$. Each division loses less than one unit and their propagated errors sum to at most $\exp(4)<55$. We allow 60. Use sine extrema including a possible internal maximum, and decreasing cotangent.
+
+\subsection{Reproduction and scope}
+For each box, intersect every angle interval with $\pi$ minus the other two. Drop impossible boxes. Bound all residuals below by interval arithmetic, rounding products with a negative cotangent using the upper coefficient. If the lower bounds suffice or the cube argument applies, close the box. Otherwise bisect one coordinate with the midpoint in both halves. The scale coordinate receives weight two in the choice of width. The process terminates successfully with the counts of boxes tested in Table~\ref{tab:boxes}, after the initial angle exclusions.
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Family & Residuals per box & Boxes tested\\
+\midrule
+Exposed $J$ & 7 & 4,145\\
+Exterior tip $I$ & 3 & 23,729\\
+Shared base and chord & 5 & 121,400\\
+\bottomrule
+\end{tabular}
+\caption{Boxes tested in the interval proof, by family.}\label{tab:boxes}
+\end{table}
+The counts include internal boxes of the subdivision tree. The two programs can be run directly from the supplement directory.
+
+\begin{verbatim}
+python3 -B checks/bounds.py
+python3 -B checks/bridge.py
+\end{verbatim}
+The auxiliary file \texttt{lean/Outer.lean} proves the endpoint profile estimates, their consequences by concavity, scalar comparisons for the fans, the combinatorial capacity comparisons and the telescoping inequality for a list of layers supplied with local bounds. It also checks the scalar consequences of the prefix estimate. The incidence arguments, the interval programs, the mapping to geometric configurations and the full theorem are outside this formalization. See \texttt{REVIEW.md} for the dependencies and checks.
+
+\begin{thebibliography}{4}
+\bibitem{S} A. Sch\"urmann. \href{https://doi.org/10.1007/s00454-002-0747-6}{On extremal finite packings}, 2002. Problem 1.
+\bibitem{B} K. B\"or\"oczky Jr. and I. Z. Ruzsa. \href{https://doi.org/10.1007/s00454-006-1277-4}{Note on an inequality of Wegner}, 2007.
+\bibitem{P} \emph{Minimum hulls of equal disks via angular defect}, companion draft, 15 December 2026. Sections 2--4 and 14--19, supplied as \texttt{../../paper/main.tex} relative to the source of this note.
+\bibitem{R} \emph{A sharper estimate for the outer layer}, first supplement, 15 December 2026, supplied as \texttt{../../paper/radial.tex}.
+\end{thebibliography}
+\end{document}
