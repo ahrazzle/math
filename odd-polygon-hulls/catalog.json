@@ -3,20 +3,52 @@
     {
       "id": "odd-polygon-hulls",
       "title": "Sharp asymptotic hull area for odd-sided regular polygons",
+      "date": "2026-12-15",
+      "authors": [
+        "Shishir Pai"
+      ],
       "subject": "Discrete geometry",
+      "keywords": [
+        "convex hull",
+        "regular polygons",
+        "pentagons",
+        "polyforms",
+        "edge-to-edge tilings",
+        "Kurz conjecture",
+        "asymptotic area",
+        "Lean 4",
+        "Mathlib",
+        "formal verification"
+      ],
+      "question": "How much area can connected pentagons enclose?",
+      "summary": "Join congruent regular polygons along whole sides, without overlapping their interiors. Stretch a rubber band around them. For a fixed odd number of sides, how fast can the enclosed area grow with the number of polygons?",
+      "abstract": "Write $M_k(n)$ for the maximum area of the convex hull of the union of $n$ congruent regular $k$-gons joined edge to edge, divided by the area of one polygon. The interiors must be disjoint and the graph of full-side contacts must be connected. For every fixed odd $k\\ge5$, as $n\\to\\infty$, we show that $M_k(n)=\\alpha_k n^2+O_k(n)$ with $\\alpha_k=\\cos^2(\\pi/(2k))\\cot(\\pi/k)\\cot(\\pi/(2k))/k^2$. This proves the asymptotic conjecture of Kurz. For pentagons this closes the gap between $0.15326$ and $0.16944$ in favor of the smaller coefficient. The accompanying Lean 4 project proves the main asymptotic theorem. The results of Section 5 are outside its scope.",
+      "result": "M_k(n)=\\alpha_k n^2+O_k(n),\\qquad \\alpha_k=\\frac{\\cos^2(\\pi/(2k))\\cot(\\pi/k)\\cot(\\pi/(2k))}{k^2}",
+      "headline": "Sharp leading coefficient for every fixed odd $k \\ge 5$",
       "problem": "https://arxiv.org/abs/2612.18485v1",
+      "problem_title": "Polyominoes with maximum convex hull",
+      "problem_author": "Sascha Kurz",
       "location": "Part II, §II.9, p. 112 and §II.11, problem 3 (leading coefficient)",
       "review": "unrefereed",
       "formalized": "main asymptotic theorem for fixed odd k >= 5",
-      "excluded": ["exact finite optimum", "structural corollary in section 5"],
+      "excluded": [
+        "exact finite optimum",
+        "structural corollary in section 5"
+      ],
+      "license": "MIT",
+      "doi": "10.5281/zenodo.25248163",
       "paper": "paper/paper.pdf",
       "source": "paper/main.tex",
+      "figure": "paper/zigzags.svg",
+      "figure_alt": "Zigzags of 17 pentagons and 23 heptagons. Joining the side midpoints gives five and seven straight runs respectively.",
       "lean": "lean/OddHulls.lean",
       "theorem": "OddHulls.asymptotic",
       "audit": "lean/Audit.lean",
+      "review_notes": "REVIEW.md",
       "toolchain": "leanprover/lean4:v4.36.0",
       "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
-      "examples": "checks/zigzag.py"
+      "examples": "checks/zigzag.py",
+      "tool": "Astra 6.3"
     }
   ]
 }

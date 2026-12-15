@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use these results, cite the note and its Lean formalization as below."
+title: "Mathematical research notes"
+type: software
+authors:
+  - family-names: Pai
+    given-names: Shishir
+    website: "https://shishirpai.com"
+repository-code: "https://github.com/mgpai22/math"
+url: "https://shishirpai.com/math"
+license: MIT
+doi: "10.5281/zenodo.25248163"
+keywords:
+  - discrete geometry
+  - convex hull
+  - regular polygons
+  - Kurz conjecture
+  - Lean 4
+  - formal verification
+preferred-citation:
+  type: article
+  title: "Sharp asymptotic hull area for odd-sided regular polygons"
+  authors:
+    - family-names: Pai
+      given-names: Shishir
+  date-released: "2026-12-15"
+  url: "https://shishirpai.com/math/odd-polygon-hulls"
+  notes: "Unrefereed. The proofs and the Lean formalization were produced with the AI system Astra 6.3. The main asymptotic theorem is formalized in Lean 4 as OddHulls.asymptotic."

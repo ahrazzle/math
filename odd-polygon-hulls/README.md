@@ -1,6 +1,6 @@
 # Convex hulls of odd regular polygons
 
-[Read the paper](results/odd-polygon-hulls/paper/paper.pdf) · [Inspect the theorem](results/odd-polygon-hulls/lean/Audit.lean) · [Verify locally](VERIFY.md) · [Agent instructions](AGENTS.md)
+[Read on shishirpai.com](https://shishirpai.com/math/odd-polygon-hulls) · [Read the paper](results/odd-polygon-hulls/paper/paper.pdf) · [Inspect the theorem](results/odd-polygon-hulls/lean/Audit.lean) · [Verify locally](VERIFY.md) · [Agent instructions](AGENTS.md)
 
 ## How much area can connected pentagons enclose?
 

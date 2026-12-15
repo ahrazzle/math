@@ -1,0 +1,25 @@
+name: publish
+
+# A push to main publishes every result to shishirpai.com/math. See .github/publish.py.
+on:
+  push:
+    branches: [main]
+    paths: ["odd-polygon-hulls/catalog.json", "odd-polygon-hulls/results/**", ".github/publish.py", ".github/workflows/publish.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/publish.py
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SITE_DEPLOY_HOOK: ${{ secrets.SITE_DEPLOY_HOOK }}
