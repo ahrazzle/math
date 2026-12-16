@@ -2,6 +2,7 @@ module
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Data.Nat.Find
+public import UpperSpectrum.FiniteCover
 
 /-!
 # Integer parameters for the upper volume spectrum
@@ -146,5 +147,124 @@ theorem fixed_interval {S B K T : ℤ} (hB : 6 ≤ B) (hK : 3 ≤ K)
   · refine ⟨S/2,B-3,S-S/2,by omega,by omega,by omega,by omega,?_⟩
     unfold height at hhi ht
     apply first_gaps (by omega) (by omega) (by omega) <;> linarith
+
+/-! ## Transfer of the cover in `UpperSpectrum.FiniteCover`
+
+The cover is proved over natural numbers using only `Init`. The lemmas below identify
+its definitions with `Gap` and `HasParameters`, match its band lemma with
+`fixed_interval` and its top range with `top_interval`. -/
+
+theorem cover_gap {a b c d : ℕ} (h : FiniteCover.Gap a b c d) : Gap a b c d := by
+  rcases h with h | ⟨x,y,z,u,v,w,hx,hy,hz,hu,hv,hw,rfl,rfl,rfl,rfl,hd⟩ |
+      ⟨k,t,u,w,rfl,rfl,hk,ht,rfl⟩
+  · exact Or.inl (by rw [h]; rfl)
+  · have h' : ((x*y*z : ℕ) : ℤ) ≤ ((u*v*w : ℕ) : ℤ) := Int.ofNat_le.mpr hd
+    refine Or.inr (Or.inl ⟨x,y,z,by omega,by omega,by omega,by omega,by omega,by omega,
+      by push_cast; ring,?_⟩)
+    push_cast at h' ⊢
+    linarith
+  · have h' : (((u+1)*k : ℕ) : ℤ) ≤ ((u*w : ℕ) : ℤ) := Int.ofNat_le.mpr hk
+    refine Or.inr (Or.inr ⟨k,t,by omega,?_,by omega,by omega,by push_cast; ring⟩)
+    push_cast at h' ⊢
+    linarith
+
+theorem cover_parameters {n T : ℕ} (h : FiniteCover.HasParameters n T) :
+    HasParameters n T := by
+  obtain ⟨a,b,c,d,ha,hb,hc,hn,hT,hg⟩ := h
+  refine ⟨a,b,c,by omega,by omega,by omega,by omega,?_⟩
+  have e : (((a+3)*(b+3)*(c+3) : ℕ) : ℤ) - T = d := by
+    rw [show (a+3)*(b+3)*(c+3) = T+d by rw [hT]; ring]
+    push_cast
+    ring
+  push_cast at e
+  rw [e]
+  exact cover_gap hg
+
+/-- The shifted lower end U(n) + 9(n+2) of Kurz, with ℓ = ⌊n/12⌋. -/
+def lowerT (n : ℤ) : ℤ := 6*(n/12+1)^2*(n-8*(n/12)-10) - 6*n + 9*(n+2)
+
+/-- The balanced product M(n) + 9(n+2). -/
+def upperT (n : ℤ) : ℤ := (n+8)/3*((n+9)/3)*((n+10)/3)
+
+/-- For every n ≥ 143, every shifted target from U(n) + 9(n+2) to the balanced
+product has parameters. -/
+theorem upper_cover {n T : ℤ} (hn : 143 ≤ n) (hl : lowerT n ≤ T) (hu : T ≤ upperT n) :
+    HasParameters n T := by
+  obtain ⟨n,rfl⟩ := Int.eq_ofNat_of_zero_le (by omega : 0 ≤ n)
+  obtain ⟨e,he⟩ : ∃ e, e = n/12 := ⟨_,rfl⟩
+  obtain ⟨u,hu'⟩ : ∃ u, u = n-8*e-10 := ⟨_,rfl⟩
+  obtain ⟨x,hx⟩ : ∃ x, x = (n+8)/3 := ⟨_,rfl⟩
+  obtain ⟨y,hy⟩ : ∃ y, y = (n+9)/3 := ⟨_,rfl⟩
+  obtain ⟨z,hz⟩ : ∃ z, z = (n+10)/3 := ⟨_,rfl⟩
+  have ce : (n:ℤ)/12 = e := by omega
+  have cu : (n:ℤ)-8*e-10 = u := by omega
+  have cl : lowerT n = ((6*(e+1)*(e+1)*u+3*n+18 : ℕ) : ℤ) := by
+    unfold lowerT
+    rw [ce,cu]
+    push_cast
+    ring
+  have ch : upperT n = ((x*y*z : ℕ) : ℤ) := by
+    unfold upperT
+    rw [show ((n:ℤ)+8)/3 = x by omega, show ((n:ℤ)+9)/3 = y by omega,
+      show ((n:ℤ)+10)/3 = z by omega]
+    push_cast
+    ring
+  rw [cl] at hl
+  rw [ch] at hu
+  obtain ⟨T,rfl⟩ := Int.eq_ofNat_of_zero_le (le_trans (Int.natCast_nonneg _) hl)
+  have w : FiniteCover.Window n (6*(e+1)*(e+1)*u+3*n+18) (x*y*z) :=
+    ⟨e,u,x,y,z,⟨by omega,by omega⟩,by omega,rfl,⟨by omega,by omega⟩,⟨by omega,by omega⟩,
+      ⟨by omega,by omega⟩,rfl⟩
+  exact cover_parameters (FiniteCover.exactRange (FiniteCover.upper_cover (by omega)) w T
+    (by exact_mod_cast hl) (by exact_mod_cast hu))
+
+/-- The range 143 ≤ n ≤ 511, previously the finite calculation in `checks/cover.py`. -/
+theorem finite_cover {n T : ℤ} (hn : 143 ≤ n) (_ : n ≤ 511) (hl : lowerT n ≤ T)
+    (hu : T ≤ upperT n) : HasParameters n T :=
+  upper_cover hn hl hu
+
+/-- The range n ≥ 512, previously the estimates of the paper. -/
+theorem asymptotic_cover {n T : ℤ} (hn : 512 ≤ n) (hl : lowerT n ≤ T)
+    (hu : T ≤ upperT n) : HasParameters n T :=
+  upper_cover (by omega) hl hu
+
+/-- The top range of `top_interval`, obtained from `FiniteCover.balanced_top`. -/
+theorem cover_top {n d : ℕ} (hn : 9 ≤ n) (hd : d ≤ (n+1)/3+3) :
+    ∃ a b c : ℤ, 2 ≤ a ∧ a ≤ c ∧ c ≤ b ∧ b ≤ a+1 ∧ a+b+c = n-1 ∧ Gap a b c d := by
+  obtain ⟨a,b,c,ha,ac,cb,ba,sum,⟨f1,f2⟩,g⟩ := FiniteCover.balanced_top hn
+  exact ⟨a,b,c,by omega,by omega,by omega,by omega,by omega,cover_gap (g d (by omega))⟩
+
+/-- On a balanced split, the band of `FiniteCover.fixed_interval` used by the
+certificates is an instance of `fixed_interval`. -/
+theorem cover_band {a b c K w T : ℕ} (hb : 3 ≤ b) (hk : 3 ≤ K) (fit : K ≤ a)
+    (bal : c = a ∨ c = a+1) (sum : K+w = a+c) (sq : a+c ≤ K*K+1)
+    (lo : (b+3)*((K+2)*(w+4)) ≤ T) (hi : T ≤ (b+3)*((a+3)*(c+3)))
+    (ok : FiniteCover.Good (b+3) T ∨ (b+3)*((a+3)*(c+3)) ≤ T+2) :
+    HasParameters (a+b+c+1 : ℕ) T := by
+  have hS : ((a+c : ℕ) : ℤ)/2 = a := by omega
+  have hc : ((a+c : ℕ) : ℤ) - a = c := by omega
+  have ht : height (a+c : ℕ) (b+3 : ℕ) (((a+c : ℕ) : ℤ)/2) = (((b+3)*((a+3)*(c+3)) : ℕ) : ℤ) := by
+    unfold height
+    rw [hS,hc]
+    push_cast
+    ring
+  have hK : (K:ℤ)*K = ((K*K : ℕ) : ℤ) := by push_cast; ring
+  have e : (((a+c : ℕ) : ℤ)+((b+3 : ℕ) : ℤ)-2) = ((a+b+c+1 : ℕ) : ℤ) := by push_cast; ring
+  rw [← e]
+  apply fixed_interval (K := K) (by omega) (by omega) (by omega) (by rw [hK]; omega)
+  · have h' : (((b+3)*((K+2)*(w+4)) : ℕ) : ℤ) ≤ T := Int.ofNat_le.mpr lo
+    rw [show ((a+c : ℕ) : ℤ) - K + 4 = ((w+4 : ℕ) : ℤ) by push_cast; omega]
+    push_cast at h' ⊢
+    linarith
+  · rw [ht]
+    exact_mod_cast hi
+  · rw [ht]
+    rcases ok with ⟨g1,g2⟩ | top
+    · left
+      constructor <;> intro h <;> [apply g1; apply g2] <;>
+        exact Int.natCast_dvd_natCast.mp (by exact_mod_cast h)
+    · right
+      have : (((b+3)*((a+3)*(c+3)) : ℕ) : ℤ) ≤ T+2 := by exact_mod_cast top
+      omega
 
 end UpperSpectrum
