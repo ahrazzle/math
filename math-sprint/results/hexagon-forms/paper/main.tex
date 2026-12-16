@@ -306,10 +306,10 @@ In Lean 4.36.0 see \texttt{bijection} and \texttt{identity} in the namespace \te
   \omega(D)\,\#\{s:P(s)=D\}
      = 6\sum_i\frac{2}{|\Aut(F_i)|}.
 \]
-In the formal bijection the seed selects the side. Simultaneously negating $a,b$ switches sides. The declaration \texttt{same\_orbit\_iff} identifies equivalence on frames with unit conjugation on their second triples. The content theorem is \texttt{HexagonForms.content}.
+The declarations \texttt{bijection\_reduced} and \texttt{identity\_reduced} remove the assumption on $F$. They take for $F$ the Gauss reduced forms of discriminant $-D$, and \texttt{reduced\_representatives} proves that these form a complete irredundant system. In the formal bijection the seed selects the side. Simultaneously negating $a,b$ switches sides. The declaration \texttt{same\_orbit\_iff} identifies equivalence on frames with unit conjugation on their second triples. The content theorem is \texttt{HexagonForms.content}.
 
 \paragraph{External inputs.}
-The Lean proof includes the lift from any diagonal representation to a primitive seed, Euclidean division, both frame constructions, wedge inversion and the cardinality calculation. Dickson's diagonal representation theorem, existence of a complete finite list of representatives, the conventional classification of exceptional weights, the geometric interpretation of lattice hexagons and correctness of the Python implementation are outside the formal development. No class number identity is assumed. The audit restates the numerical conclusion with both counts expanded.
+The Lean proof includes Gauss reduction of positive binary forms, the lift from any diagonal representation to a primitive seed, Euclidean division, both frame constructions, wedge inversion and the cardinality calculation. Dickson's diagonal representation theorem, the conventional classification of exceptional weights, the geometric interpretation of lattice hexagons and correctness of the Python implementation are outside the formal development. No class number identity is assumed. The audit restates the numerical conclusion with both counts expanded.
 
 \paragraph{Attribution.}
 Kurz derives the identity via optimal embeddings and the Eichler trace formula. Our proof uses a chosen seed and explicit integral operations on the two triples. It adopts the quaternion coordinates of Kurz and the Klein map viewpoint of earlier work. We claim no priority for the correspondence without further literature review.

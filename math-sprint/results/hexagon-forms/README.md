@@ -42,4 +42,4 @@ bash lean/replay.sh
 
 Require exit status zero and JSON with `ok` true and `mode` equal to `all` from the second command. The last two commands are extra checks. For the exact Python census alone run `python3 -B checks/roundtrip.py`.
 
-Lean verifies the correspondence, the primitive lift, the content refinement and the weighted identity given the classical inputs in [REVIEW.md](REVIEW.md). This project has 23 audited declarations. The code and geometric interpretation remain separate review tasks.
+Lean verifies the correspondence, the primitive lift, the content refinement and the weighted identity given Dickson's diagonal representation. Lean also proves that the Gauss reduced forms are a complete system of proper representatives, so no class list is assumed. See [REVIEW.md](REVIEW.md). This project has 29 audited declarations. The code and geometric interpretation remain separate review tasks.

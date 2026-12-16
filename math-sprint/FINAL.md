@@ -131,9 +131,9 @@ Part II §II.8 p. 109, leaf excess and lonely leaves
 
 Part II §II.11 problem 5, p. 123 and §II.10, pp. 115–121  
 
-**Lean coverage**  The bijection and exact weighted identity for a positive D congruent to 0 or 3 mod 4 with 9 not dividing D, given any Dickson representation and any complete system of proper representatives. Includes imprimitive forms, content, the lift to a primitive seed and exact fiber counts.  
+**Lean coverage**  The bijection and exact weighted identity for a positive D congruent to 0 or 3 mod 4 with 9 not dividing D, given any Dickson representation. The Gauss reduced forms are proved to be a complete system of proper representatives, so no class list is assumed. Includes imprimitive forms, content, the lift to a primitive seed and exact fiber counts.  
 
-**Outside this formalization**  Dickson's existence theorem for the diagonal ternary form · existence of a finite list of proper binary form representatives · conversion between triples and geometric hexagons · Python implementation and independent peer review
+**Outside this formalization**  Dickson's existence theorem for the diagonal ternary form · conversion between triples and geometric hexagons · Python implementation and independent peer review
 
 ### [Minimum hulls of equal disks via angular defect](results/groemer-disks/paper/paper.pdf)
 

@@ -286,7 +286,7 @@
         "checks/roundtrip.py"
       ],
       "lean": {
-        "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "version": "Lean (version 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
         "audits": {
           "HexagonForms.division": "propext, Classical.choice, Quot.sound",
           "HexagonForms.gcd_exists": "propext, Classical.choice, Quot.sound",
@@ -318,7 +318,7 @@
           "HexagonForms.identity_reduced": "propext, Classical.choice, Quot.sound",
           "_private.Audit.0.expanded_identity_reduced": "propext, Classical.choice, Quot.sound"
         },
-        "scope": "The bijection and exact weighted identity for a positive D congruent to 0 or 3 mod 4 with 9 not dividing D, given any Dickson representation and any complete system of proper representatives. Includes imprimitive forms, content, the lift to a primitive seed and exact fiber counts."
+        "scope": "The bijection and exact weighted identity for a positive D congruent to 0 or 3 mod 4 with 9 not dividing D, given any Dickson representation. The Gauss reduced forms are proved to be a complete system of proper representatives, so no class list is assumed. Includes imprimitive forms, content, the lift to a primitive seed and exact fiber counts."
       },
       "paper": {
         "matching_extracted_text": true,
